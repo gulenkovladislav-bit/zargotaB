@@ -42,7 +42,7 @@
   function next(){if(stopped)return;var a=actions[index++];if(!a){done();return;}if(a.enabled===false){next();return;}
    if(a.type==='coachForestRide' || a.type==='coachStop'){
     if(typeof ctx[a.type]!=='function'){next();return;}
-    const cancel=a.type==='coachStop'?ctx.coachStop(next):ctx.coachForestRide(Math.max(1,Number(a.durationMs)||11000),next);
+    const cancel=a.type==='coachStop'?ctx.coachStop(next):ctx.coachForestRide(a.rideStages || Math.max(1,Number(a.durationMs)||11000),next);
     if(cancel)cleanups.push(cancel);
     return;
    }

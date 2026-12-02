@@ -455,11 +455,11 @@ function startZoneClock(){
     else delete state.stoppedWagonScenes[state.sceneId];
     w.ZargotaStoryWagonMotion?.setMoving(root.querySelector('[data-play-world]'),!stopped);
   }
-  function coachForestRide(duration,done){
+  function coachForestRide(timing,done){
     const wagon=w.ZargotaStoryWagonMotion;
     if(!scene.story?.passengerView || !wagon?.forestRide || state.forestWagonScenes?.[state.sceneId]){done();return;}
     setWagonStopped(false);
-    return wagon.forestRide(root.querySelector('[data-play-world]'),duration,function(){
+    return wagon.forestRide(root.querySelector('[data-play-world]'),timing,function(){
       state.forestWagonScenes ||= {};
       state.forestWagonScenes[state.sceneId]=true;
       done();

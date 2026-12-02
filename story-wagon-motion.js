@@ -31,10 +31,11 @@
 
  // A single window-sized canvas is retained through prop/quest redraws.
  function roadView(world,layers,boardWidth,boardHeight,moving,alreadyInForest=false){
-  if(!layers.length){roads.delete(world);return null;}
+  if(!layers.length){roads.get(world)?.cancelJourney?.();roads.delete(world);return null;}
   const key=JSON.stringify([boardWidth,boardHeight,layers]);
   let road=roads.get(world);
   if(road?.key===key)return road.canvas;
+  road?.cancelJourney?.();
   const canvas=document.createElement('canvas');
   canvas.className='zg-coach-road-view';
   canvas.setAttribute('aria-hidden','true');
@@ -50,7 +51,7 @@
   const strips=layers.map(stripFor);
   const byName=new Map(strips.map(strip=>[strip.layer.image.split('/').pop().replace(/^country-|\.webp$/g,''),strip]));
   const fields=forestBands.map(band=>band.id==='deepwood'?[byName.get('sky'),byName.get('clouds')]:[byName.get(band.id)]);
-  let forest,forestReady,forestProgress=0,journey=0,estateGate,brakeAt=null,blend;
+  let forest,forestReady,forestProgress=0,gateProgress=0,estateGate,brakeAt=null,blend;
   road={key,canvas,moving,time:0,offset:0,draw,enterForest};
   roads.set(world,road);
 
@@ -89,13 +90,12 @@
    return surface.getContext('2d');
   }
   function drawGate(){
-   if(journey<=.70 || !estateGate?.naturalWidth)return;
+   if(gateProgress<=0 || !estateGate?.naturalWidth)return;
    // The garden moves into view from the lane. Foreground leaves pass in
    // front of the masonry, and the last few inches follow the wheel inertia.
-   const approach=(journey-.70)/.30;
    const coast=brakeAt===null?0:Math.min(.16,Math.max(0,road.time-brakeAt)*.25);
    const h=canvas.height*1.26;
-   const x=canvas.width*(1.02-1.15*approach-coast);
+   const x=canvas.width*(1.02-1.15*gateProgress-coast);
    ctx.globalAlpha=1;
    ctx.drawImage(estateGate,x,-.22*canvas.height+road.offset*.83,h*estateGate.naturalWidth/estateGate.naturalHeight,h);
   }
@@ -125,8 +125,16 @@
     ctx.globalAlpha=1;ctx.drawImage(outgoing.canvas,0,0);
    }
   }
-  function enterForest(duration,done){
-   let cancelled=false,frame=0,last;
+  function enterForest(timing,done){
+   road.cancelJourney?.();
+   const staged=timing!==null && typeof timing==='object';
+   const milliseconds=value=>Number.isFinite(value)?Math.max(0,value):0;
+   const fieldsMs=staged?milliseconds(timing.fieldsMs):0;
+   const transitionMs=staged?milliseconds(timing.transitionMs):milliseconds(timing)*.70;
+   const forestMs=staged?milliseconds(timing.forestMs):0;
+   const gateMs=staged?milliseconds(timing.gateMs):milliseconds(timing)*.30;
+   const gateStart=fieldsMs+transitionMs+forestMs, duration=gateStart+gateMs;
+   let cancelled=false,frame=0,last,elapsed=0;
    if(!forest){
     const panWidth=layers[0].panWidth;
     forest=forestBands.map(band=>stripFor({panWidth,panSeconds:band.seconds,roadDepth:band.depth,
@@ -136,22 +144,45 @@
     forestReady=Promise.all([...forest.map(decode),estateGate.decode().catch(()=>{})]);
    }
    const reduced=w.matchMedia('(prefers-reduced-motion: reduce)');
+   function resetClock(){last=undefined;}
+   function cancel(){
+    if(cancelled)return;
+    cancelled=true;
+    w.cancelAnimationFrame(frame);
+    document.removeEventListener('visibilitychange',resetClock);
+    road.cancelJourney=null;
+   }
+   road.cancelJourney=cancel;
+   document.addEventListener('visibilitychange',resetClock);
+   function progress(start,length){
+    if(elapsed<start)return 0;
+    return length?Math.min(1,(elapsed-start)/length):1;
+   }
    function step(now){
-    if(cancelled || roads.get(world)!==road)return;
-    if(reduced.matches || duration<=0)journey=1;
-    else if(last!==undefined && !document.hidden)journey=Math.min(1,journey+Math.min(120,now-last)/duration);
-    last=now;forestProgress=Math.min(1,journey/.70);
-    // Normally the active wagon repaints on its own animation frame. The reduced
-    // motion setting and a restored stationary wagon still need the final view.
-    if(journey===1){
+    if(cancelled)return;
+    if(roads.get(world)!==road){cancel();return;}
+    if(!staged && reduced.matches)elapsed=duration;
+    else if(!document.hidden && last!==undefined)elapsed+=Math.max(0,now-last);
+    last=document.hidden?undefined:now;
+    const previousForest=forestProgress,previousGate=gateProgress;
+    forestProgress=progress(fieldsMs,transitionMs);
+    if(staged && forestProgress>0 && forestProgress<1){
+     // Span the first foreground feather through the last background dissolve.
+     const first=forestBands[forestBands.length-1].start, lastBand=forestBands[0].end;
+     forestProgress=first+(lastBand-first)*forestProgress;
+    }
+    gateProgress=progress(gateStart,gateMs);
+    if(elapsed>=duration){
      const settled=(reduced.matches || duration<=0) ? .58 : 0;
      brakeAt=road.time-settled;
-     blend=null;draw(road.time,road.offset);done();return;
+     cancel();blend=null;draw(road.time,road.offset);done();return;
     }
+    // Reduced motion keeps the view still while the scenery changes on schedule.
+    if(reduced.matches && (previousForest!==forestProgress || previousGate!==gateProgress))draw(road.time,road.offset);
     frame=w.requestAnimationFrame(step);
    }
-   forestReady.then(()=>{if(!cancelled && roads.get(world)===road)frame=w.requestAnimationFrame(step);});
-   return ()=>{cancelled=true;w.cancelAnimationFrame(frame);};
+   forestReady.then(()=>{if(!cancelled)frame=w.requestAnimationFrame(step);});
+   return cancel;
   }
   if(alreadyInForest){
    // A saved coach at the gate should never briefly show the old sunny fields.
@@ -352,11 +383,11 @@
   ride.dispose=()=>{clearViewport();ride.rig?.dispose();w.cancelAnimationFrame(frame);reduced.removeEventListener('change',preference);world.style.removeProperty('scale');world.style.removeProperty('translate');world.style.removeProperty('rotate');ride.lantern?.style.removeProperty('rotate');ride.panoramas.forEach(strip=>strip.style.removeProperty('translate'));};
   active.set(world,ride);reduced.addEventListener('change',preference);preference();
  }
- function stop(world){const ride=active.get(world);if(ride){ride.dispose();active.delete(world);}roads.delete(world);}
- function forestRide(world,duration,done){
+ function stop(world){const ride=active.get(world);if(ride){ride.dispose();active.delete(world);}roads.get(world)?.cancelJourney?.();roads.delete(world);}
+ function forestRide(world,timing,done){
   const road=roads.get(world);
   if(!road){done();return;}
-  return road.enterForest(duration,done);
+  return road.enterForest(timing,done);
  }
  function whenStopped(world,done){
   const ride=active.get(world);

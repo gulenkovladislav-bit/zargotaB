@@ -48,7 +48,25 @@
    if(a.type==='sound'&&!a.sound)el('p',t('⚠ Аудиофайл ещё не выбран','⚠ Аудіофайл ще не обрано'),box);
    if(a.type==='music'&&w.ZargotaStoryAudioEditor)w.ZargotaStoryAudioEditor.edit(data,a.musicEvent,box,function(v){put(index,{musicEvent:v});});
    if(a.type==='fx'){var fx=a.screenFx||{type:'damage',intensity:.55,durationMs:1800};field(box,t('Эффект','Ефект'),fx.type,function(v){put(index,{screenFx:Object.assign({},fx,{type:v})});},[['damage',t('Удар','Удар')],['shake',t('Сотрясение','Струс')],['sleep',t('Сон','Сон')],['monochrome',t('Чёрно-белый','Чорно-білий')],['fire',t('Пламя','Полум’я')]]);field(box,t('Сила · 0–1','Сила · 0–1'),fx.intensity,function(v){put(index,{screenFx:Object.assign({},fx,{intensity:Math.max(0,Math.min(1,v))})});},null,'number');field(box,t('Длительность · секунды','Тривалість · секунди'),fx.durationMs/1000,function(v){put(index,{screenFx:Object.assign({},fx,{durationMs:Math.max(.3,Math.min(30,v))*1000})});},null,'number');}
-   if(a.type==='move'||a.type==='wait'||a.type==='coachForestRide')field(box,t('Длительность · секунды','Тривалість · секунди'),(a.durationMs||(a.type==='coachForestRide'?11000:2400))/1000,function(v){put(index,{durationMs:Math.max(.08,Math.min(120,v))*1000});},null,'number');
+   if(a.type==='coachForestRide' && a.rideStages && typeof a.rideStages==='object'){
+    const stages={...a.rideStages};
+    const stageLabels=[
+     ['fieldsMs',t('Поездка по полям · секунды','Поїздка полями · секунди')],
+     ['transitionMs',t('Переход от полей к лесу · секунды','Перехід від полів до лісу · секунди')],
+     ['forestMs',t('Поездка по лесу · секунды','Поїздка лісом · секунди')],
+     ['gateMs',t('Подъезд к воротам · секунды','Під’їзд до воріт · секунди')]
+    ];
+    for(const [key,label] of stageLabels){
+     const input=field(box,label,(stages[key]||0)/1000,function(seconds){
+      const ms=Math.round(Math.max(0,seconds)*1000);
+      if(!Number.isSafeInteger(ms))return;
+      stages[key]=ms;
+      const durationMs=stageLabels.reduce((sum,[stage])=>sum+(Number(stages[stage])||0),0);
+      put(index,{rideStages:{...stages},durationMs});
+     },null,'number');
+     input.min=0;input.step='any';
+    }
+   }else if(a.type==='move'||a.type==='wait'||a.type==='coachForestRide')field(box,t('Длительность · секунды','Тривалість · секунди'),(a.durationMs||(a.type==='coachForestRide'?11000:2400))/1000,function(v){put(index,{durationMs:Math.max(.08,Math.min(120,v))*1000});},null,'number');
    if(a.type==='follow'){
     field(box,t('Следовать','Слідувати'),a.followScope||'all',function(v){put(index,{followScope:v,followSceneIds:a.followSceneIds||[a.sceneId]});},[['all',t('Во всех локациях','У всіх локаціях')],['current',t('Только в локации действия','Лише в локації дії')],['selected',t('В выбранных локациях','У вибраних локаціях')]]);
     if(a.followScope==='selected')records.forEach(function(r){field(box,r.name||r.id,(a.followSceneIds||[]).includes(r.id),function(v){put(index,{followSceneIds:v?Array.from(new Set((a.followSceneIds||[]).concat(r.id))):(a.followSceneIds||[]).filter(function(id){return id!==r.id;})});},null,'checkbox');});

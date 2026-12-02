@@ -90,15 +90,16 @@ async function checkWindowSurface(){
     constructor(){this.naturalWidth=3072;this.naturalHeight=261;images.push(this);}
     decode(){return new Promise(resolve=>{this.loaded=resolve;});}
   }
-  const document={createElement(type){
+  const document=Object.assign(new EventTarget(),{hidden:false,createElement(type){
     assert.equal(type,'canvas');
     const calls=[];
-    const context={clearRect(){calls.length=0;},drawImage(...args){calls.push(args);}};
-    return {style:{},setAttribute(){},getContext:()=>context,calls};
-  }};
+    const context={clearRect(){calls.length=0;},drawImage(...args){calls.push(args);},fillRect(){},createLinearGradient(){return {addColorStop(){}};}};
+    return context.canvas={style:{},setAttribute(){},getContext:()=>context,calls};
+  }});
+  const preference={matches:false,addEventListener(){},removeEventListener(){}};
   let frame=()=>{};
   const window={innerWidth:1440,innerHeight:810,
-    matchMedia:()=>({matches:false,addEventListener(){},removeEventListener(){}}),
+    matchMedia:()=>preference,
     requestAnimationFrame(fn){frame=fn;return 1;},cancelAnimationFrame(){}};
   vm.runInNewContext(fs.readFileSync('story-wagon-motion.js','utf8'),{window,document,Image:DelayedImage,Math});
   const api=window.ZargotaStoryWagonMotion,world={style:mockStyle(),parentElement:{style:mockStyle()},querySelector:()=>null};
@@ -134,5 +135,32 @@ async function checkWindowSurface(){
   frame(0);
   api.stop(world);
   console.log('PASS six independent parallax layers share a window-sized surface across redraws.');
+
+  preference.matches=true;
+  const startImages=images.length;
+  const still=api.roadView(world,layers,2048,1152,false);
+  let arrivals=0;
+  api.forestRide(world,{fieldsMs:150000,transitionMs:120000,forestMs:60000,gateMs:6000},()=>arrivals++);
+  images.slice(startImages).filter(image=>image.loaded).forEach(image=>image.loaded());
+  await new Promise(setImmediate);
+  const drawing=name=>still.calls.some(([source])=>source.src?.includes(name));
+  frame(0);frame(150000);
+  assert.ok(drawing('/view-sky.webp'),'the original fields last the full 150 seconds');
+  document.hidden=true;document.dispatchEvent(new Event('visibilitychange'));
+  frame(151000);
+  document.hidden=false;document.dispatchEvent(new Event('visibilitychange'));
+  frame(210000);
+  assert.ok(drawing('/view-sky.webp'),'time away from the tab does not advance the ride');
+  frame(220000);
+  assert.ok(drawing('/view-sky.webp'),'foreground trees arrive before the sky disappears');
+  assert.ok(still.calls.some(([source])=>source.calls),'some layers are already dissolving');
+  frame(330000);
+  assert.ok(drawing('/estate-forest/deepwood.webp'));
+  assert.ok(!drawing('estate-garden-gate'),'the forest is complete, with no gate yet');
+  frame(390000);assert.ok(!drawing('estate-garden-gate'));
+  frame(393000);assert.ok(drawing('estate-garden-gate'));assert.equal(arrivals,0);
+  frame(396000);assert.equal(arrivals,1,'reduced motion preserves all four narrative intervals');
+  api.stop(world);
+  console.log('PASS solitary field ride, layered transition, forest hold, gate approach and background-tab pause.');
 }
 checkWindowSurface().catch(err=>{console.error(err);process.exitCode=1;});

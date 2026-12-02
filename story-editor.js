@@ -20,13 +20,39 @@
   function local(value,key){if(key==='name'&&['Новий персонаж','Нова емоція'].includes(value.nameUk)&&value.name&&!['Новый персонаж','Новая эмоция'].includes(value.name))return String(value.name);return String(uk()&&value[key+'Uk']||value[key]||'');}
   function initialProject(){if(activeKey==='vrotik-prologue'&&w.ZargotaStoryPrologue)return JSON.parse(JSON.stringify(w.ZargotaStoryPrologue));if(activeKey==='vrotik-lookout-test'&&w.ZargotaStoryLookout)return JSON.parse(JSON.stringify(w.ZargotaStoryLookout));return activeKey==='vrotik-episode-1'&&w.ZargotaStoryCampaign?JSON.parse(JSON.stringify(w.ZargotaStoryCampaign)):seed();}
   function seed(){return{title:'Новый эпизод',titleUk:'Новий епізод',entryId:'dialog-1',activeSceneId:'',clockVisible:false,scene:{boardWidth:24,boardHeight:16,gridSize:64,layers:[],tokens:[],story:{}},nodes:[{id:'dialog-1',title:'Начало',titleUk:'Початок',speaker:'',text:'',x:70,y:70,links:[]}]};}
-  function episodeOptions(){var all=loadAll();if(w.ZargotaStoryPrologue&&!all['vrotik-prologue'])all['vrotik-prologue']=w.ZargotaStoryPrologue;if(!all['workshop-story'])all['workshop-story']={title:'Свободный проект',titleUk:'Вільний проєкт'};if(!all['vrotik-episode-1'])all['vrotik-episode-1']=w.ZargotaStoryCampaign||{title:'Вротик · Эпизод 1',titleUk:'Вротік · Епізод 1'};return Object.keys(all).filter(function(key){return !all[key]._deleted;}).map(function(key){return '<option value="'+esc(key)+'">'+esc(local(all[key],'title')||key)+'</option>';}).join('');}
+  var emptyWorkshop=seed(),preparedTemplates=new WeakMap();
+  function episodeTemplates(){
+    return {'workshop-story':emptyWorkshop,'vrotik-episode-1':w.ZargotaStoryCampaign,
+      'vrotik-lookout-test':w.ZargotaStoryLookout,'vrotik-prologue':w.ZargotaStoryPrologue};
+  }
+  function workingEpisodeIds(stored){
+    var templates=episodeTemplates();
+    return Object.keys(stored).filter(function(key){
+      var episode=stored[key],base=Object.hasOwn(templates,key)&&templates[key];
+      if(!episode||episode._deleted)return false;
+      if(!base)return true;
+      if(sameEpisodeData(episode,base))return false;
+      // Opening a template installs the stock portraits even before the first author edit.
+      if(!preparedTemplates.has(base)){
+        var prepared=JSON.parse(JSON.stringify(base));
+        addDefaultPortraits(prepared);
+        preparedTemplates.set(base,prepared);
+      }
+      return !sameEpisodeData(episode,preparedTemplates.get(base));
+    });
+  }
+  function episodeOptions(){
+    var stored=loadAll(),all=Object.assign(episodeTemplates(),stored),keys=workingEpisodeIds(stored);
+    if(!keys.length)keys=Object.keys(all).filter(function(key){return all[key]&&!all[key]._deleted;});
+    if(all[activeKey]&&!all[activeKey]._deleted&&!keys.includes(activeKey))keys.push(activeKey);
+    return keys.map(function(key){return '<option value="'+esc(key)+'">'+esc(local(all[key],'title')||key)+'</option>';}).join('');
+  }
   function removeEpisode(key){
-    var stored=loadAll(),fallback={'workshop-story':seed(),'vrotik-episode-1':w.ZargotaStoryCampaign,'vrotik-prologue':w.ZargotaStoryPrologue};
+    var stored=loadAll(),fallback=episodeTemplates();
     var episode=stored[key]||fallback[key];if(!episode)return false;
     stored[key]=JSON.parse(JSON.stringify(episode));stored[key]._deleted=true;saveAll(stored);
     if(!loadAll()[key]?._deleted)return false;
-    if(key===activeKey)switchProject(Object.keys(stored).find(function(id){return !stored[id]._deleted;})||uid('episode'));
+    if(key===activeKey)switchProject(defaultEpisodeId());
     renderSceneControls();return true;
   }
   function purgeDeletedEpisodes(snapshot){
@@ -91,7 +117,12 @@
       }catch(error){importStatus.textContent=error.message;}
       finally{restoreFile.value='';restoreButton.disabled=false;}
     };
-    var all=loadAll();all['workshop-story']=all['workshop-story']||seed();all['vrotik-episode-1']=all['vrotik-episode-1']||w.ZargotaStoryCampaign;all['vrotik-lookout-test']=all['vrotik-lookout-test']||w.ZargotaStoryLookout;all['vrotik-prologue']=all['vrotik-prologue']||w.ZargotaStoryPrologue;
+    var storedEpisodes=loadAll(),working=new Set(workingEpisodeIds(storedEpisodes));
+    var all=Object.assign({},storedEpisodes);
+    for(var [id,template] of Object.entries(episodeTemplates()))if(!Object.hasOwn(all,id)&&template)all[id]=template;
+    var extras=document.createElement('details'),summary=document.createElement('summary');
+    summary.textContent=t('Шаблоны и архив','Шаблони й архів');
+    extras.appendChild(summary);
     var trash=Object.fromEntries(Object.entries(all).filter(function(pair){return pair[0]!==activeKey&&pair[1]?._deleted;}));
     if(Object.keys(trash).length){
       var archive=action(t('↓ Архив удалённых · ','↓ Архів видалених · ')+Object.keys(trash).length,function(){
@@ -99,9 +130,13 @@
         archive.disabled=true;
         var confirm=action(t('Архив сохранён — очистить удалённые','Архів збережено — очистити видалені'),function(){var count=purgeDeletedEpisodes(trash);if(!count){importStatus.textContent=t('Очистка не выполнена: запись запрещена или эпизоды изменились.','Очищення не виконано: запис заборонено або епізоди змінилися.');return;}dialog.close();dialog.remove();episodeLibrary();if(w.showToast)w.showToast(t('Очищено удалённых эпизодов: ','Очищено видалених епізодів: ')+count);});archive.after(confirm);
         importStatus.textContent=t('Сначала проверьте скачанный архив. После очистки восстановление возможно из него; активные эпизоды останутся.','Спершу перевірте завантажений архів. Після очищення відновлення можливе з нього; активні епізоди залишаться.');
-      });dialog.appendChild(archive);
+      });extras.appendChild(archive);
     }
-    Object.keys(all).forEach(function(key){if(!all[key])return;if(all[key]._deleted){dialog.appendChild(action(t('Восстановить: ','Відновити: ')+local(all[key],'title'),function(){var stored=loadAll();delete stored[key]._deleted;saveAll(stored);dialog.close();episodeLibrary();}));return;}var row=document.createElement('div');row.className='zg-episode-row';var title=document.createElement('input');title.value=local(all[key],'title')||key;title.setAttribute('aria-label',t('Название эпизода','Назва епізоду'));title.maxLength=100;row.append(title,action(t('Сохранить название','Зберегти назву'),function(){if(!title.value.trim())return;var stored=loadAll();stored[key]=stored[key]||JSON.parse(JSON.stringify(all[key]));stored[key][uk()?'titleUk':'title']=title.value.trim();saveAll(stored);render();}),action(key===activeKey?t('Открыт','Відкрито'):t('Открыть','Відкрити'),function(){switchProject(key);showWorkspace('scene');dialog.close();dialog.remove();}));var armed=false;var remove=action(t('Удалить','Видалити'),function(){if(!armed){armed=true;remove.textContent=t('Подтвердить удаление','Підтвердити видалення');return;}var stored=loadAll();stored[key]=stored[key]||JSON.parse(JSON.stringify(all[key]));stored[key]._deleted=true;saveAll(stored);if(key===activeKey){activeKey=Object.keys(stored).find(function(k){return !stored[k]._deleted;})||uid('episode');project();if(w.zgStorySceneLoad)w.zgStorySceneLoad(project().scene);refreshStoryScenes(function(){showWorkspace('scene');});}dialog.close();episodeLibrary();});row.appendChild(remove);dialog.appendChild(row);});
+    Object.keys(all).forEach(function(key){if(!all[key])return;if(all[key]._deleted){extras.appendChild(action(t('Восстановить: ','Відновити: ')+local(all[key],'title'),function(){var stored=loadAll();delete stored[key]._deleted;saveAll(stored);dialog.close();episodeLibrary();}));return;}var row=document.createElement('div');row.className='zg-episode-row';var title=document.createElement('input');title.value=local(all[key],'title')||key;title.setAttribute('aria-label',t('Название эпизода','Назва епізоду'));title.maxLength=100;row.append(title,action(t('Сохранить название','Зберегти назву'),function(){if(!title.value.trim())return;var stored=loadAll();stored[key]=stored[key]||JSON.parse(JSON.stringify(all[key]));stored[key][uk()?'titleUk':'title']=title.value.trim();saveAll(stored);render();}),action(key===activeKey?t('Открыт','Відкрито'):t('Открыть','Відкрити'),function(){switchProject(key);showWorkspace('scene');dialog.close();dialog.remove();}));var armed=false;var remove=action(t('Удалить','Видалити'),function(){if(!armed){armed=true;remove.textContent=t('Подтвердить удаление','Підтвердити видалення');return;}var stored=loadAll();stored[key]=stored[key]||JSON.parse(JSON.stringify(all[key]));stored[key]._deleted=true;saveAll(stored);if(key===activeKey){activeKey=defaultEpisodeId();project();if(w.zgStorySceneLoad)w.zgStorySceneLoad(project().scene);refreshStoryScenes(function(){showWorkspace('scene');});}dialog.close();episodeLibrary();});row.appendChild(remove);(working.has(key)?dialog:extras).appendChild(row);});
+    if(extras.childElementCount>1){
+      extras.open=working.size===0;
+      dialog.appendChild(extras);
+    }
     var form=document.createElement('form');form.style.marginTop='20px';var input=document.createElement('input');input.required=true;input.maxLength=100;input.placeholder=t('Название нового эпизода','Назва нового епізоду');input.setAttribute('aria-label',input.placeholder);input.style.cssText='width:65%;padding:12px';var create=document.createElement('button');create.textContent=t('Создать эпизод','Створити епізод');form.append(input,create);form.onsubmit=function(e){e.preventDefault();var title=input.value.trim();if(!title)return;captureScene();var records=loadAll(),key=uid('episode'),draft=seed();draft.title=title;draft.titleUk=title;records[key]=draft;saveAll(records);if(!loadAll()[key])return;switchProject(key);dialog.close();dialog.remove();};dialog.appendChild(form);document.body.appendChild(dialog);dialog.showModal();
   }
   function loadAll(strict){
@@ -152,7 +187,19 @@
     data[marker]=true;
     return true;
   }
-  function project(){var all=loadAll();if(!all[activeKey]){all[activeKey]=initialProject();saveAll(all);}var data=all[activeKey],changed=addTabaxiHunter(data);if(addSatyrGirl(data))changed=true;if(addPortraitCharacter(data,'gnomeEngineerPortraitsV1','gnome-engineer','Гном-инженер','Гном-інженер','gnome-engineer'))changed=true;if(addPortraitCharacter(data,'settlementElderPortraitsV1','settlement-elder','Старейшина поселения','Старійшина поселення','settlement-elder'))changed=true;if(addPortraitCharacter(data,'goblinMessengerPortraitsV1','goblin-messenger','Гоблин-гонец','Гоблін-гонець','goblin-messenger'))changed=true;if(addPortraitCharacter(data,'karvenDragonbornPortraitsV1','karven-dragonborn','Карвен','Карвен','karven-dragonborn'))changed=true;if(addGuestPortraitCharacter(data,'fairyGuestPortraitsV1','fairy-guest','Фея-гостья','Фея-гостя','fairy-guest'))changed=true;if(addGuestPortraitCharacter(data,'myconidGuestPortraitsV1','myconid-guest','Миконид-музыкант','Міконід-музикант','myconid-guest'))changed=true;if(addGuestPortraitCharacter(data,'minotaurGuestPortraitsV1','minotaur-guest','Минотавр-пивовар','Мінотавр-бровар','minotaur-guest'))changed=true;if(activeKey==='vrotik-episode-1'&&w.ZargotaStoryCampaign){if(!data.walkable){data.walkable=JSON.parse(JSON.stringify(w.ZargotaStoryCampaign.walkable));changed=true;}(data.nodes||[]).forEach(function(node){var original=w.ZargotaStoryCampaign.nodes.find(function(n){return n.id===node.id;});if(node.complete==null&&original){node.complete=original.complete;changed=true;}});if(data.interactions&&data.interactions['story-brother']&&data.interactions['story-brother'].main==null){data.interactions['story-brother'].main=true;changed=true;}}if(changed)saveAll(all);return data;}
+  function addDefaultPortraits(data){
+    var changed=addTabaxiHunter(data);
+    if(addSatyrGirl(data))changed=true;
+    if(addPortraitCharacter(data,'gnomeEngineerPortraitsV1','gnome-engineer','Гном-инженер','Гном-інженер','gnome-engineer'))changed=true;
+    if(addPortraitCharacter(data,'settlementElderPortraitsV1','settlement-elder','Старейшина поселения','Старійшина поселення','settlement-elder'))changed=true;
+    if(addPortraitCharacter(data,'goblinMessengerPortraitsV1','goblin-messenger','Гоблин-гонец','Гоблін-гонець','goblin-messenger'))changed=true;
+    if(addPortraitCharacter(data,'karvenDragonbornPortraitsV1','karven-dragonborn','Карвен','Карвен','karven-dragonborn'))changed=true;
+    if(addGuestPortraitCharacter(data,'fairyGuestPortraitsV1','fairy-guest','Фея-гостья','Фея-гостя','fairy-guest'))changed=true;
+    if(addGuestPortraitCharacter(data,'myconidGuestPortraitsV1','myconid-guest','Миконид-музыкант','Міконід-музикант','myconid-guest'))changed=true;
+    if(addGuestPortraitCharacter(data,'minotaurGuestPortraitsV1','minotaur-guest','Минотавр-пивовар','Мінотавр-бровар','minotaur-guest'))changed=true;
+    return changed;
+  }
+  function project(){var all=loadAll();if(!all[activeKey]){all[activeKey]=initialProject();saveAll(all);}var data=all[activeKey];var changed=addDefaultPortraits(data);if(activeKey==='vrotik-episode-1'&&w.ZargotaStoryCampaign){if(!data.walkable){data.walkable=JSON.parse(JSON.stringify(w.ZargotaStoryCampaign.walkable));changed=true;}(data.nodes||[]).forEach(function(node){var original=w.ZargotaStoryCampaign.nodes.find(function(n){return n.id===node.id;});if(node.complete==null&&original){node.complete=original.complete;changed=true;}});if(data.interactions&&data.interactions['story-brother']&&data.interactions['story-brother'].main==null){data.interactions['story-brother'].main=true;changed=true;}}if(changed)saveAll(all);return data;}
   function update(mutator,quiet){var restore=w.ZargotaStoryViewState?w.ZargotaStoryViewState.capture(document.getElementById("zg-story-editor")):function(){};var all=loadAll(),data=all[activeKey]||initialProject();mutator(data);if(data.activeSceneId){data.scenes=data.scenes||[];var current=data.scenes.find(function(r){return r.id===data.activeSceneId;});if(!current){current={id:data.activeSceneId};data.scenes.push(current);}current.name=data.scene.name||current.name||data.title;current.scene=JSON.parse(JSON.stringify(data.scene));sceneRecords=sceneRecords.map(function(r){return r.id===current.id?Object.assign({},r,current):r;});}all[activeKey]=data;saveAll(all);if(quiet)renderSceneControls();else render();restore();requestAnimationFrame(restore);}
   function captureScene(){/* The story draft is authoritative; workshop snapshots omit story-only fields. */}
   function switchProject(key){captureScene();activeKey=key;w.ZargotaStoryEditorResume?.remember(activeKey,workspaceTab);sceneRecords=[];selectedNodeId='';selectedLinkId='';var data=project();if(w.zgStorySceneLoad)w.zgStorySceneLoad(data.scene||null);applyChrome(true);render();refreshStoryScenes(function(){if(workspaceTab==='scene')openStageSettings();else if(workspaceTab==='actors')openActors();});}
@@ -272,7 +319,21 @@
   function render(){if(pointerPending){renderPending=true;return;}var data=project();if(w.ZargotaStoryBranch&&w.ZargotaStoryBranch.batch)return w.ZargotaStoryBranch.batch(data,function(){renderNow(data);});renderNow(data);}
   function renderNow(data){var root=ensureUi();if(!root.classList.contains('open'))return;var visible=w.ZargotaStoryLocationDialogues?w.ZargotaStoryLocationDialogues.nodes(data,data.activeSceneId||''):data.nodes;if(!visible.some(function(n){return n.id===selectedNodeId;}))selectedNodeId=visible[0]?.id||'';var projectSelect=root.querySelector('[data-story-project-select]');if(projectSelect)projectSelect.value=activeKey;if(!selectedNodeId||!nodeById(data,selectedNodeId))selectedNodeId=visible[0]?.id||'';root.querySelector('#zg-story-heading').textContent=t('Создание сюжета','Створення сюжету');root.querySelector('#zg-story-project').textContent=local(data,'title')+' · '+t('локально, вне игровой сессии','локально, поза ігровою сесією');root.querySelector('[data-story-add]').textContent='＋ '+t('Реплика','Репліка');var exit=root.querySelector('[data-story-close]');exit.title=t('В главное меню','До головного меню');exit.setAttribute('aria-label',exit.title);root.querySelector('[data-story-scene]').textContent='🗺 '+t('Редактор сцены','Редактор сцени');root.querySelector('#zg-story-nodes').innerHTML=visible.map(function(node){var preview=local(node,'text').trim()||t('Текст пока не задан','Текст ще не заданий');return'<article class="zg-story-node'+(node.id===selectedNodeId?' selected':'')+'" data-node-id="'+esc(node.id)+'" style="left:'+Math.max(12,Number(node.x)||0)+'px;top:'+Math.max(12,Number(node.y)||0)+'px"><b>'+esc(local(node,'title')||node.id)+'</b><span>'+esc(preview.slice(0,90))+(preview.length>90?'…':'')+'</span><small>'+esc(node.id)+' · '+(node.links||[]).length+' '+esc(t('связ.','зв’яз.'))+'</small></article>';}).join('');drawLinks(Object.assign({},data,{nodes:visible}));root.querySelector('#zg-story-inspector').innerHTML=inspector(data,nodeById(data,selectedNodeId));enhanceInspector(data);renderSceneControls();}
   function reopenButton(){var button=document.getElementById('zg-story-reopen');if(button)return button;button=document.createElement('button');button.id='zg-story-reopen';button.className='zg-story-reopen';button.type='button';button.onclick=function(){w.zgStoryEditorOpen(activeKey);};document.body.appendChild(button);return button;}
-  w.zgStoryEditorOpen=function(key){var resume=w.ZargotaStoryEditorResume?.take();if(resume){key=resume.projectId;workspaceTab=resume.tab;}var previousKey=activeKey;activeKey=String(key||'workshop-story');w.ZargotaStoryEditorResume?.remember(activeKey,workspaceTab);var wasOpen=document.getElementById('zg-story-editor'),fresh=previousKey!==activeKey||pendingExchangeRefresh===activeKey||!wasOpen||!document.getElementById('zg-game-overlay').classList.contains('story-mode');if(pendingExchangeRefresh===activeKey)pendingExchangeRefresh='';var root=ensureUi(),button=reopenButton();button.textContent='⌘ '+t('Диалоги','Діалоги');button.classList.remove('open');root.classList.add('open');applyChrome(true);render();if(fresh){var saved=project();if(saved.scene&&w.zgStorySceneLoad)w.zgStorySceneLoad(saved.scene);refreshStoryScenes(function(){if(!saved.scene)loadRememberedStoryScene();if(resume)showWorkspace(resume.tab);});}else{captureScene();refreshStoryScenes();}return true;};
+  function defaultEpisodeId(remembered){
+    var all=loadAll(),working=workingEpisodeIds(all);
+    if(working.includes(remembered))return remembered;
+    if(working.length)return working[0];
+    if(remembered&&all[remembered]&&!all[remembered]._deleted)return remembered;
+    return Object.keys(all).find(id=>all[id]&&!all[id]._deleted)||(all['workshop-story']?._deleted?uid('episode'):'workshop-story');
+  }
+  w.zgStoryEditorOpen=function(key){
+    var resume=w.ZargotaStoryEditorResume?.take();
+    if(!key){
+      if(resume)workspaceTab=resume.tab;
+      var remembered=resume?.projectId||w.ZargotaStoryEditorResume?.read()?.projectId;
+      key=resume && remembered!=='workshop-story'?remembered:defaultEpisodeId(remembered);
+    }
+    var previousKey=activeKey;activeKey=String(key);w.ZargotaStoryEditorResume?.remember(activeKey,workspaceTab);var wasOpen=document.getElementById('zg-story-editor'),fresh=previousKey!==activeKey||pendingExchangeRefresh===activeKey||!wasOpen||!document.getElementById('zg-game-overlay').classList.contains('story-mode');if(pendingExchangeRefresh===activeKey)pendingExchangeRefresh='';var root=ensureUi(),button=reopenButton();button.textContent='⌘ '+t('Диалоги','Діалоги');button.classList.remove('open');root.classList.add('open');applyChrome(true);render();if(fresh){var saved=project();if(saved.scene&&w.zgStorySceneLoad)w.zgStorySceneLoad(saved.scene);refreshStoryScenes(function(){if(!saved.scene)loadRememberedStoryScene();if(resume)showWorkspace(resume.tab);});}else{captureScene();refreshStoryScenes();}return true;};
   w.zgStoryEditorClose=function(){if(w.ZargotaStoryActors)w.ZargotaStoryActors.close();if(w.ZargotaStoryStageEditor)w.ZargotaStoryStageEditor.close();var root=document.getElementById('zg-story-editor'),button=reopenButton();if(root)root.classList.remove('open');if(w.zgWorkshopMode==='story')button.classList.add('open');};
   w.zgStoryEditorDeactivate=function(){if(w.ZargotaStoryActors)w.ZargotaStoryActors.close();if(w.ZargotaStoryStageEditor)w.ZargotaStoryStageEditor.close();var root=document.getElementById('zg-story-editor'),button=document.getElementById('zg-story-reopen');if(root)root.classList.remove('open');if(button)button.classList.remove('open');applyChrome(false);if(w.ZargotaStoryPlayer)w.ZargotaStoryPlayer.stop();};
   w.zgStoryEditorProject=function(){return JSON.parse(JSON.stringify(project()));};

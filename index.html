@@ -161,7 +161,7 @@
 <link rel="stylesheet" href="story-esteros-resolve.css?v=2026-11-20-choice-polish-1">
 <script src="story-esteros-resolve-core.js?v=2026-10-23.1"></script><script src="story-esteros-resolve.js?v=2026-11-21-tally-audio-2"></script>
 <script src="story-coach-passenger-rig.js?v=2026-12-01-rigid-head"></script>
-<script src="story-wagon-motion.js?v=2026-12-02-verelay-arrival"></script><link rel="stylesheet" href="story-dread-encounter.css?v=2026-11-15.26">
+<script src="story-wagon-motion.js?v=2026-12-03-verelay-ride"></script><link rel="stylesheet" href="story-dread-encounter.css?v=2026-11-15.26">
 <script src="story-whisper-contact.js?v=2026-11-06.20"></script>
 <script src="story-grove-respite.js?v=2026-11-15.27"></script>
 <link rel="stylesheet" href="story-grove-watch.css?v=2026-11-21-grove-bag-anchor-1">
@@ -199,14 +199,14 @@
 <script src="story-sketchbook.js?v=2026-12-01-book-aspect"></script>
 <script src="story-quill.js?v=2026-11-28-boblin"></script>
 <script src="story-object-lift.js?v=2026-11-28-pocket-album"></script>
-<script src="story-player.js?v=2026-12-02-verelay-arrival"></script>
+<script src="story-player.js?v=2026-12-03-verelay-ride"></script>
 <script src="story-toy-stage-editor.js?v=2026-11-07.2"></script>
   <script src="story-lookout.js?v=2026-09-10.1"></script>
   <script src="story-prologue.js?v=2026-09-10.18"></script>
   <script src="story-camera-events.js?v=2026-10-24-entry-fix"></script>
 <script src="story-sequence.js?v=2026-12-01-hedge-ride"></script>
 <script src="story-test-entry.js?v=2026-11-21-finale-entries-1"></script>
-<script src="story-location-dialogues.js?v=2026-09-13.1"></script><script src="story-quest-actions.js?v=2026-12-02-verelay-arrival"></script><script src="story-quest-actions-editor.js?v=2026-12-02-verelay-arrival"></script><script src="story-quests.js?v=2026-11-06.23"></script><script src="story-view-state.js?v=2026-09-12.3"></script><link rel="stylesheet" href="story-direct-edit.css?v=2026-10-10.16"><script src="story-exchange.js?v=2026-12-03.1"></script><script src="story-direct-edit.js?v=2026-12-01-exchange"></script><script src="story-editor-resume.js?v=2026-10-10.22"></script><script src="story-editor.js?v=2026-12-01-episode-recovery"></script>
+<script src="story-location-dialogues.js?v=2026-09-13.1"></script><script src="story-quest-actions.js?v=2026-12-03-verelay-ride"></script><script src="story-quest-actions-editor.js?v=2026-12-03-verelay-ride"></script><script src="story-quests.js?v=2026-11-06.23"></script><script src="story-view-state.js?v=2026-09-12.3"></script><link rel="stylesheet" href="story-direct-edit.css?v=2026-10-10.16"><script src="story-exchange.js?v=2026-12-03.1"></script><script src="story-direct-edit.js?v=2026-12-01-exchange"></script><script src="story-editor-resume.js?v=2026-10-10.22"></script><script src="story-editor.js?v=2026-12-03-working-episodes"></script>
 <script>
 (function(w){
   var startedAt=Date.now(),marks=Object.create(null),networkProvider=null,playbackProvider=null,vfxProvider=null,tabId='tab-'+Math.random().toString(36).slice(2,9),peers=Object.create(null),channel=null,heartbeat=0;
@@ -10504,10 +10504,11 @@ window.addEventListener('load', function(){
 //  Формат: YYYY-MM-DD.N (N = номер выгрузки в этот день, начиная с 1)
 //  Друг видит её в шапке и может понять «дошло ли до меня обновление от Кинзы».
 // ═══════════════════════════════════════════════════════════════════
-var ZG_APP_VERSION = '2026-12-03.1';
+var ZG_APP_VERSION = '2026-12-03.2';
 // Enable only after the production character backend and administrator are provisioned.
 var ZG_PERSISTENT_BACKEND_ENABLED = true;
 var ZG_APP_CHANGELOG = [
+  {v:'2026-12-03.2', notes:'Сюжетный редактор при входе возвращается к рабочему эпизоду. В сцене поездки на дилижансе можно отдельно настроить время пути по полям, перехода к лесу, пути через лес и подъезда к воротам.', notesUk:'Сюжетний редактор при вході повертається до робочого епізоду. У сцені поїздки диліжансом можна окремо налаштувати тривалість дороги полями, переходу до лісу, дороги лісом і під’їзду до воріт.'},
   {v:'2026-12-03.1', notes:'Со стола мастера можно открыть карту поселения, посмотреть снаряжение противника и передать добычу герою. Пустые каталог заклинаний и атлас восстанавливаются из опубликованных данных.', notesUk:'Зі столу майстра можна відкрити мапу поселення, переглянути спорядження супротивника й передати здобич герою. Порожні каталог заклинань і атлас відновлюються з опублікованих даних.'},
   {v:'2026-12-02.5', notes:'Каталог заклинаний и атлас открываются прямо из файла и восстанавливаются из сохранённой копии мира.', notesUk:'Каталог заклинань і атлас відкриваються прямо з файлу та відновлюються зі збереженої копії світу.'},
   {v:'2026-12-02.4', notes:'У подвального кота, дикого пса и обычной крысы появились разные боевые приёмы. В карточках указано, как провести встречу с одним героем или с отрядом.', notesUk:'Підвальний кіт, дикий пес і звичайний щур отримали різні бойові прийоми. У картках вказано, як провести зустріч з одним героєм або із загоном.'},
@@ -19720,7 +19721,7 @@ document.addEventListener('DOMContentLoaded', function(){
     if(w.zgGmWorkspaceMode)w.zgGmWorkspaceMode('edit');
     if(w.zgQaSessionModeRender)w.zgQaSessionModeRender();
     var settings=el('zg-game-settings');if(settings)settings.classList.remove('open');
-    if(w.zgStoryEditorOpen)w.zgStoryEditorOpen('workshop-story');
+    if(w.zgStoryEditorOpen)w.zgStoryEditorOpen();
     return true;
   };
   w.zgQaWorkshopBackground=function(kind){

@@ -52,8 +52,10 @@ function revise(episode) {
   if (arrival.links?.some(link => link.id !== 'linin-leave-coach-at-home')) throw Error('Estate arrival already has another exit');
   if (arrival.text !== 'У ворот, пожалуйста. Здесь я сойду.' && arrival.text !== 'Уже приехали?')
     throw Error('Estate arrival has a newer authored line');
+  const rideStages = {fieldsMs:150000,transitionMs:120000,forestMs:60000,gateMs:6000};
   const sequence = [
-    {type:'coachForestRide',durationMs:11000,actionId:'linin-estate-forest-approach'},
+    {type:'coachForestRide',rideStages,durationMs:Object.values(rideStages).reduce((total,ms)=>total+ms,0),
+      actionId:'linin-estate-forest-approach'},
     {type:'coachStop',actionId:'linin-estate-wheels-settle'}
   ];
   const exitActions = [
