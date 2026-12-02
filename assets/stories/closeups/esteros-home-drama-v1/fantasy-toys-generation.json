@@ -1,0 +1,10 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-06",
+  "file": "mothers-table-fantasy-v2.png",
+  "replaces": "mothers-table.png",
+  "reference": "mothers-table.png",
+  "prompt": "Use case: precise-object-edit. Edit this existing medieval dark-fantasy game inspection illustration. Preserve the original wide composition, rustic poor household, candle lighting, wood tabletop and log wall, straw bundles, thread spools, scissors, rabbit, BOTH straw horses, bed edge, bowl and charcoal. Especially preserve the approved childlike drawing on bark on the upper wall: bird, sun and blue wavy lines. Change ONLY the two small upright humanoid toy soldiers at the back right of the table, currently wearing peaked military caps and crossed uniform belts. Replace them IN THE SAME TWO POSITIONS with handmade fantasy toys made by a poor mother from bundled straw, twine, a few tiny wooden scraps and frayed cloth. Left figure: clearly a little medieval KNIGHT, a simple straw helmet with a modest visor, small straight wooden toy sword held at its side, small rounded wooden shield tied to the other arm. Right figure: an ominous fairytale WIZARD toy, a rough dark faded cloth hood/cloak over a visibly straw body, tiny crooked wooden staff, quiet stern child-made face. Keep both figures comparable size and the same natural handmade construction as the existing straw horses; modest and believable toys, not living miniatures or shiny collectibles. No peaked caps, modern military uniforms, crossed bandoliers, firearms, factory plastic or metal armor. Keep the fantasy figures distinct and readable when shown small. Do not add extra figures or change any other object or the drawing. Painterly realism exactly matching the input, warm candlelit brown and ochre palette, soft realistic contact shadows. No text, no UI, no border.",
+  "generatedSource": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-937381fe-8789-430e-bd52-a51a5c4b7a96.png",
+  "scope": "Replace two toy soldiers with handmade straw knight and wizard; keep surrounding tabletop, animals and bark drawing."
+}

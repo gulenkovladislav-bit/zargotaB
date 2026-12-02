@@ -1,0 +1,35 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-06",
+  "prompts": [
+    {
+      "key": "table",
+      "transparent_background": false,
+      "prompt": "Production game environment texture, cinematic realistic painterly dark Slavic medieval peasant hut, orthographic close top-down view of one empty rough dark oak plank tabletop, landscape 3:2. Warm dim amber candle light from offscreen upper left, cool deep shadows around corners, worn scratches and tiny flour spots, humble poor household, natural tactile grain. Table fills entire frame edge to edge, center clear uncluttered to place pot and three bowls with UI separately. NO objects, NO dishes, NO food, NO text, NO UI, NO decorative border. Detailed premium dark fantasy game art. Wide composition."
+    },
+    {
+      "key": "pot",
+      "transparent_background": true,
+      "prompt": "One production isolated game sprite on transparent background: squat dark soot-stained earthenware cooking pot with two short side handles, full view, 3/4 top-down camera about60degrees so broad elliptical soup surface visible. Thin modest gray-brown watery broth with a few tiny cooked root pieces, no rich garnish. Rustic poor medieval Slavic hut, painterly photorealistic dark fantasy videogame asset, warm amber highlights from upper left, real handmade clay texture. Pot centered, all handles inside margins, no lid no spoon no steam (steam animated separately), no floor shadow or backdrop, no text. One object only. Square."
+    },
+    {
+      "key": "ladle",
+      "transparent_background": true,
+      "prompt": "One production isolated game sprite on transparent background: humble medieval wooden soup ladle, long rough dark oak handle pointing upper right, large deep round cup at lower left, view from above at60degrees, all object inside generous margins. Cup holds a little thin brown broth. Warm amber highlights upperleft, detailed painterly photorealism dark fantasygameasset, rough worn wood, no hands no pot no background no shadow no text, one ladle only, square composition."
+    }
+  ],
+  "files": [
+    {
+      "file": "table.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-a2527aac-5ccd-4cf0-bec6-2b7737c37c67.png"
+    },
+    {
+      "file": "pot.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-7af8cb87-8b7a-4051-9885-03bc0628ad99.png"
+    },
+    {
+      "file": "ladle.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-5a78fbc1-6698-4a4f-b302-9616176a8bcd.png"
+    }
+  ]
+}

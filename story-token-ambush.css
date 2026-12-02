@@ -1,0 +1,23 @@
+.zg-story-play-token.is-ambush-creature{z-index:105!important;border-color:#9b8060;box-shadow:0 4px 12px #000b,0 0 0 3px #211914b0;will-change:transform;transition:none!important}
+.is-ambush-creature .zg-story-token-name{display:none}
+.zg-ambush-shadow,.zg-ambush-landing{position:absolute;pointer-events:none;width:112px;height:42px;border-radius:50%;transform:translate(-50%,45px);z-index:9;background:radial-gradient(ellipse,#090a08b0,transparent 70%)}
+.zg-ambush-landing{width:100px;height:30px;background:radial-gradient(ellipse,#18190f80,transparent 72%);outline:1px solid #b0a27b66;outline-offset:-8px;z-index:12}
+/* A local struggle control: the scene stays visible and the water remains the threat. */
+.zg-ambush-struggle{position:absolute;z-index:420;left:50%;bottom:max(7vh,36px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:auto;--struggle-progress:0;animation:zg-grab-enter .26s ease-out both}
+.zg-ambush-struggle-button{position:relative;display:flex;align-items:center;gap:14px;min-height:78px;padding:12px 27px 12px 15px;border:1px solid #b99859;border-radius:46px;background:linear-gradient(155deg,#30251df2,#10120ff2);color:#f1dfb1;font:600 clamp(21px,2vw,28px) Georgia,serif;letter-spacing:.025em;box-shadow:0 6px 30px #000c,inset 0 0 0 3px #211b13,inset 0 0 20px #a9833522;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.zg-ambush-struggle-button:focus-visible{outline:2px solid #efd49b;outline-offset:5px}
+.zg-ambush-struggle-button:hover{background:linear-gradient(155deg,#3b2e22f2,#161711f2)}
+.zg-ambush-struggle-icon{display:grid;place-items:center;width:54px;height:54px;flex-shrink:0;border-radius:50%;background:conic-gradient(#d4af69 calc(var(--struggle-progress)*1turn),#786c493c 0);box-shadow:0 0 10px #c49b3522}
+.zg-ambush-struggle-icon svg{width:46px;height:46px;border-radius:50%;background:#191b14;stroke:#e1c38a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.zg-ambush-struggle-hint{color:#e1cfac;font:16px Georgia,serif;text-shadow:0 2px 5px #000,0 0 12px #000;background:#11120d99;padding:5px 12px;border-radius:3px}
+.zg-ambush-grip{position:absolute;top:0;left:0;height:3px;z-index:104;pointer-events:none;transform-origin:0 50%;background:linear-gradient(90deg,#8f5c4380,#2f271d,#8f5c4380);box-shadow:0 1px 5px #0009}
+.is-reeds-grabbed .zg-story-play-token.is-hero{box-shadow:0 0 0 3px #733e30a0,0 0 20px #4b14176b}
+@keyframes zg-grab-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.zg-ambush-struggle{animation:none}}
+.zg-ambush-struggle-shade{position:absolute;inset:0;z-index:410;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 34%,#6a17122b 59%,#63161099 84%,#510d0dc9 100%);animation:zg-grab-pressure 1.7s ease-in-out infinite alternate}
+.zg-ambush-struggle-particle{position:absolute;left:41px;top:38px;width:4px;height:3px;border-radius:1px;background:#b0afa1;box-shadow:0 1px 1px #2228;pointer-events:none;will-change:transform,opacity}
+.is-reeds-pursuit .zg-story-play-token.is-hero>img{animation:zg-reeds-tremble .18s linear infinite alternate}
+.is-reeds-pursuit:has(.zg-play-settings[open]) .zg-story-play-token.is-hero>img{animation-play-state:paused}
+@keyframes zg-grab-pressure{from{opacity:.74}to{opacity:1}}
+@keyframes zg-reeds-tremble{0%{translate:-.7px .3px;rotate:-.15deg}50%{translate:.3px -.4px;rotate:.08deg}100%{translate:.7px .2px;rotate:.15deg}}
+@media(prefers-reduced-motion:reduce){.zg-ambush-struggle-shade,.is-reeds-pursuit .zg-story-play-token.is-hero>img{animation:none}}

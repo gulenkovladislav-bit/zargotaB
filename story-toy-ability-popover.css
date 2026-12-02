@@ -1,0 +1,18 @@
+/* One portrait-scale description floats outside the scrolling skill shelf. */
+.zg-toy-stage.has-ability-popover .zg-toy-stage-skill-tooltip{display:none!important}
+.zg-toy-ability-popover{--tip-border:#a17d4d;--tip-title:#e5c993;position:fixed;z-index:2147482000;box-sizing:border-box;width:292px;padding:17px 20px 18px;border:1px solid var(--tip-border);border-radius:8px 11px 7px 10px;background:radial-gradient(ellipse at 16% 0%,#67503336,transparent 72%),linear-gradient(155deg,#242019fa,#14120ffb);box-shadow:inset 0 0 0 3px #0b08053d,inset 0 1px #d4b27821,0 8px 22px #0009;color:#d1c3a8;font:15px/1.5 Georgia,serif;text-align:left;pointer-events:none;opacity:0;transform:translateY(5px);transition:opacity .16s ease,transform .16s ease;overflow:hidden;user-select:none;-webkit-user-select:none}
+.zg-toy-ability-popover[hidden]{display:none}
+.zg-toy-ability-popover.is-visible{opacity:1;transform:translateY(0)}
+.zg-toy-ability-popover[data-placement=below]{transform:translateY(-5px)}
+.zg-toy-ability-popover[data-placement=below].is-visible{transform:translateY(0)}
+.zg-toy-ability-popover::before{content:'';position:absolute;left:calc(var(--tip-pin,50%) - 17px);bottom:0;width:34px;height:2px;background:linear-gradient(90deg,transparent,var(--tip-border),transparent);opacity:.9}
+.zg-toy-ability-popover[data-placement=below]::before{top:0;bottom:auto}
+.zg-toy-ability-popover>strong{display:block;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid #b9965d38;color:var(--tip-title);font:21px/1.15 Georgia,serif;text-shadow:0 1px 2px #000}
+.zg-toy-ability-popover>p{margin:0;font:inherit;color:inherit;white-space:normal;overflow-wrap:anywhere}
+.zg-toy-ability-popover-status{display:block;margin-top:10px;padding-top:9px;border-top:1px solid #a1845833;color:#ac9c84;font:12px/1.4 Georgia,serif}
+.zg-toy-ability-popover-status[hidden]{display:none}
+.zg-toy-ability-popover[data-team=wizard]{--tip-border:#8f709a;--tip-title:#d2b9d9;background:radial-gradient(ellipse at 16% 0%,#86638b2e,transparent 72%),linear-gradient(155deg,#28212cfa,#17131bfb)}
+.zg-toy-ability-popover[data-team=wizard]>strong{border-bottom-color:#b48abd35}
+.zg-toy-ability-popover[data-unavailable=true]>p{color:#b6a993}
+@media(max-width:500px){.zg-toy-ability-popover{width:252px;padding:13px 16px;font-size:14px}.zg-toy-ability-popover>strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-ability-popover{transition:none;transform:none!important}}

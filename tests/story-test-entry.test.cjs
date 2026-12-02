@@ -52,3 +52,13 @@ assert.equal(guarded.state.character.inventoryItems.some(i=>i.itemId==='alternat
 assert.equal(guarded.state.quests.done.includes('q2'),false);
 assert.equal(api.defaultQuest(stale,'target'),'q1');
 console.log('PASS target runtime branches protected from stale editor ownership and premature rewards.');
+const bedside=JSON.parse(unionSnapshot);
+bedside.quests.find(q=>q.id==='q2').testPreparation={sceneId:'target',entryNodeId:'target-node',startPosition:[46,61],nodeIds:['target-node']};
+const entry=api.prepareAll(bedside,'target','q2');
+assert.equal(entry.entryNodeId,'target-node');assert.deepEqual(Array.from(entry.startPosition),[46,61]);
+assert.equal(entry.state.completedDialogues['target-node'],undefined);
+assert.equal(entry.state.quests.done.includes('q2'),false);
+assert.equal(bedside.scenes[1].scene.story,undefined);
+bedside.quests.find(q=>q.id==='q2').testPreparation.entryNodeId='good';
+assert.equal(api.prepareAll(bedside,'target','q2').entryNodeId,'');
+console.log('PASS saved test entry: local dialogue and starting position, no premature completion or source mutation, foreign scene rejected.');

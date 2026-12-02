@@ -21,7 +21,7 @@ for(const n of e.nodes.filter(n=>n.id.startsWith('food-'))){
  for(const r of n.repeatRoutes||[])assert.ok(nodes.has(r.to));
 }
 for(const scene of [...scenes.values()].filter(s=>s.layers?.some(l=>l.image.includes('esteros-food-v1')))){
- assert.ok(scene.story.walkable.length>3);for(const t of scene.tokens){if(t.entryId)assert.ok(nodes.has(t.entryId),t.entryId);if(t.image)assert.ok(fs.existsSync(path.join(root,t.image)));}
+ assert.equal(scene.story.walkable,undefined);assert.equal(scene.story.zones.filter(z=>z.blocked&&!z.occlusion&&z.points?.length>3).length,2);for(const t of scene.tokens){if(t.entryId)assert.ok(nodes.has(t.entryId),t.entryId);if(t.image)assert.ok(fs.existsSync(path.join(root,t.image)));}
  for(const l of scene.layers)assert.ok(fs.existsSync(path.join(root,l.image)),l.image);
 }
 const map=e.storyItems.find(i=>i.itemId==='esteros-mothers-map');

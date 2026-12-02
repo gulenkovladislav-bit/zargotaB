@@ -17,3 +17,10 @@ cancel();assert.equal(finished,1);
 const stopTyping=w.ZargotaCardEvents.dialogue(p,node,host,{action(){},flags:{}},()=>finished++);assert(tick);stopTyping();assert.equal(tick,null);assert.equal(host.children.length,0);assert.equal(finished,1);
 assert(!fs.readFileSync('story-card-game.css','utf8').includes('.zg-card-dialogue>img'));
 console.log('Shared dialogue skin: portrait/emotion, presentation and layout delegation, pages, finish and resize cleanup passed.');
+
+const localNode={id:'localized',speaker:'f',emotion:'happy',text:'Text',textUk:'Текст',slides:[]};
+const localStop=w.ZargotaCardEvents.dialogue(p,localNode,host,{lang:'uk',flags:{}},()=>finished++);
+assert.equal(host.querySelector('section').attributes['aria-label'],'Розмова за столом');
+host.querySelector('button').onclick();assert.equal(host.querySelector('p').textContent,'Текст');
+localStop();assert.equal(host.children.length,0);assert.equal(tick,null);
+console.log('Dialogue without card actions supports explicit locale and cleans up.');

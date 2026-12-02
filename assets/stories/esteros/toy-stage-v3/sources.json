@@ -1,0 +1,46 @@
+{
+  "generator": "built-in image_gen",
+  "reference": "assets/stories/esteros/toy-stage-v1/approved-figures.png",
+  "assets": [
+    {
+      "file": "skill-cast.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "6d2f1a7738e449fb7df74a175d1097e2ba2904aaa213f4a90b5e96aff0125c00"
+    },
+    {
+      "file": "skill-guard.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "2e6551ffaffa2b21c7875a21ec1ae425d5324ae0fa1e7dffa33c1ea1dc52b874"
+    },
+    {
+      "file": "skill-move.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "fecc46f820d48b4b2d71d2722bdc184a2d84e051d6cab5eeef505c3979282163"
+    },
+    {
+      "file": "skill-strike.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "7abbf90a0e428186b4e7756485fa639c9619c98d245331d45802a8c8e5f5c24f"
+    },
+    {
+      "file": "skill-summon.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "sha256": "6ec1e639fe8f0ad471ffcfc952907f5995126be230d5aa1985acf51cba76d9ae"
+    }
+  ]
+}

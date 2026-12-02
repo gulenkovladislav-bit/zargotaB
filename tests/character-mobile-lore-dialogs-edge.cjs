@@ -23,13 +23,13 @@ const url=process.env.ZG_TEST_URL||'http://127.0.0.1:8880';
    async function person(){await about();await action('tree').first().tap();await page.locator('.zgml-tree [data-key]').first().tap();}
    const scenes={
     path:async()=>{await about();await action('path').tap();},
-    'path-edit':async()=>{await about();await action('path').tap();await action('edit-path').tap();},
+    'path-edit':async()=>{await about();await action('path').tap();await page.locator('.zgml-settings summary').tap();await action('edit-path').tap();},
     'world-fame':async()=>{await about();await page.locator('[data-fame=fameMundo]').tap();},
     'local-fame':async()=>{await about();await page.locator('[data-fame=fameZargoty]').tap();},
     tree:async()=>{await about();await action('tree').first().tap();},
     person,
     'person-status':async()=>{await person();await action('life-picker').tap();},
-    'person-edit':async()=>{await person();await action('edit-person').tap();},
+    'person-edit':async()=>{await person();await page.locator('.zgml-settings summary').tap();await action('edit-person').tap();},
     'people-card':async()=>{await page.locator('[data-zgml=tab][data-tab=people]').tap();await action('person').first().tap();},
     story:async()=>{await about();await action('story').tap();},
     'story-edit':async()=>{await about();await action('story').tap();await action('biography').tap();},

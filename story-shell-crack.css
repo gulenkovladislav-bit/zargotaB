@@ -1,0 +1,32 @@
+.zg-shell-crack{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#211e17 center/cover no-repeat;color:#e4d6b7;font:18px/1.4 Georgia,serif;overflow:hidden}
+.zg-shell-crack::backdrop{background:#000b}.zg-shell-guide{position:absolute;top:20px;left:20px;max-width:min(720px,calc(100% - 220px));margin:0;padding:12px 16px;background:#0b0e0bc7;border-radius:8px}
+.zg-shell-exit{position:absolute;right:20px;top:20px;background:#1a211ce6;color:inherit;border:1px solid #a78e57;border-radius:8px;padding:12px 20px;font:inherit;z-index:2}
+.zg-shell-stage{position:absolute;left:50%;top:56%;translate:-50% -50%;width:min(56vw,520px,59dvh);aspect-ratio:1}
+.zg-shell-target{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:none;touch-action:none;cursor:default;-webkit-user-select:none;user-select:none}
+.zg-shell-hammer{position:absolute;left:89%;top:48%;width:23%;height:auto;padding:0;border:0;background:none;touch-action:none;cursor:grab;user-select:none;transform-origin:25% 70%;z-index:1}
+.zg-shell-hammer img{display:block;width:100%;pointer-events:none;filter:drop-shadow(3px 7px 3px #0009)}
+.is-aiming .zg-shell-hammer{cursor:grabbing}.is-aiming .zg-shell-hammer img{filter:drop-shadow(5px 12px 5px #0007)}
+.zg-shell-hammer:focus-visible{outline:1px dashed #dccb96;outline-offset:3px;border-radius:40%}.zg-shell-hammer:disabled{opacity:1;cursor:default}
+.zg-shell-chips{position:absolute;left:72%;top:66%;pointer-events:none}
+.zg-shell-chips i{position:absolute;width:3px;height:2px;background:#c2b18d;border-radius:1px;animation:zg-shell-chip .42s ease-out both}
+@keyframes zg-shell-chip{0%{opacity:0;transform:translate(0,0)}15%{opacity:.65}100%{opacity:0;transform:translate(var(--chip-x),var(--chip-y)) rotate(var(--chip-r))}}
+.zg-shell-target img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 12px 10px #0008)}.zg-shell-target:disabled{cursor:default;opacity:1}.zg-shell-target:focus-visible{outline:1px dashed #dccb96;outline-offset:-15px;border-radius:50%}
+.zg-shell-crack footer{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(430px,85vw);padding:10px 18px 18px;border-radius:8px;background:#0b0e0bc7;pointer-events:none}
+.zg-shell-status{margin:0;text-align:center;min-height:1.4em}
+.is-open .zg-shell-hammer{opacity:.65;transition:opacity .4s}
+@media(max-width:600px){.zg-shell-guide{top:66px;left:12px;max-width:calc(100% - 56px);font-size:15px}.zg-shell-exit{top:12px;right:12px;font-size:16px}.zg-shell-stage{top:55%;width:min(76vw,54dvh)}.zg-shell-crack footer{font-size:16px;bottom:max(18px,env(safe-area-inset-bottom))}}
+@media(max-height:500px){.zg-shell-guide{top:8px;left:8px;font-size:13px;padding:7px 10px;max-width:calc(100% - 150px)}.zg-shell-stage{top:52%;width:57dvh}.zg-shell-crack footer{bottom:8px;padding:5px 12px 10px;font-size:13px}.zg-shell-status{margin-bottom:6px}}
+@media(prefers-reduced-motion:reduce){.zg-shell-chips{display:none}.zg-shell-hammer{transition:none}}
+/* Scene objects must not inherit the site's hover/press button transforms. */
+.zg-shell-crack .zg-shell-hammer,.zg-shell-crack .zg-shell-target{transition:none}
+.zg-shell-crack .zg-shell-hammer:hover:not(:disabled),.zg-shell-crack .zg-shell-hammer:active:not(:disabled),.zg-shell-crack .zg-shell-target:hover:not(:disabled),.zg-shell-crack .zg-shell-target:active:not(:disabled){transform:none;transition:none}
+.zg-shell-crack[data-pointer-input] .zg-shell-hammer{outline:none}
+
+/* A restrained edge light separates the resting tool from wet stone. */
+.zg-shell-crack:not(.is-aiming):not(.is-open) .zg-shell-hammer img{filter:drop-shadow(0 0 2px #f4dfab) drop-shadow(0 0 8px #dbc38a88) drop-shadow(3px 7px 3px #0009)}
+.zg-shell-cross{position:absolute;width:32px;height:32px;translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 1px 2px #180000);transition:opacity .12s;rotate:-7deg}
+.zg-shell-cross svg{width:100%;height:100%;overflow:visible}
+.zg-shell-crack[data-force="ready"] .zg-shell-hammer img{filter:drop-shadow(0 0 3px #dbc38a77) drop-shadow(5px 12px 5px #0007)}
+.zg-shell-crack[data-hit] .zg-shell-cross{opacity:.2}
+.zg-shell-crack[data-hit="no"] .zg-shell-status{color:#e4a596}
+.zg-shell-crack.is-open .zg-shell-cross{display:none}

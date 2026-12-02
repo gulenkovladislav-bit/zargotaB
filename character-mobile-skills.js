@@ -8,7 +8,14 @@
  function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function text(c,s,spell){return spell?w.catalogEntryText(spell,s||''):w.characterEntryText(c,s||'');}
  function char(){return (w.characters||[]).find(function(c){return String(c.id)===String(current);});}
- function view(){return views[current]||(views[current]={group:'learned',filter:'equipped',pages:{}});}
+ function view(){
+  if(!views[current]){
+   var group='personal';
+   try{var saved=localStorage.getItem('zg-skills-group:'+current);if(['personal','learned','features'].includes(saved))group=saved;}catch(_){}
+   views[current]={group:group,filter:'equipped',pages:{}};
+  }
+  return views[current];
+ }
  function labels(){return {personal:t('Личные','Особисті'),learned:t('Каталог','Каталог'),features:t('Черты и мастерство','Риси й майстерність')};}
  function category(item,field){
   // Legacy traits live in both arrays. Positions/styles remain in Mastery.
@@ -253,7 +260,7 @@
  document.addEventListener('click',function(ev){
   var b=ev.target.closest('[data-zgms]');if(!b){if(!ev.target.closest('.zgms-menu')){document.querySelector('.zgms-menu')?.remove();document.querySelectorAll('[data-zgms][aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');});}return;}
   if(b.disabled)return;var action=b.dataset.zgms;if(action!=='menu'&&action!=='detail-menu'){document.querySelector('.zgms-menu')?.remove();document.querySelectorAll('[data-zgms][aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');});}
-  if(action==='group'){view().group=b.dataset.group;refresh();}
+  if(action==='group'){view().group=b.dataset.group;try{localStorage.setItem('zg-skills-group:'+current,b.dataset.group);}catch(_){}refresh();}
   else if(action==='filter'){view().filter=b.dataset.filter;refresh();}
   else if(action==='all'){view().filter='all';refresh();}
   else if(action==='unlearned'){view().filter='unlearned';refresh();}

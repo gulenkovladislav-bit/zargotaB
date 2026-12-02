@@ -56,5 +56,22 @@ async function client(name){const app=initializeApp({projectId:'demo-zargota-per
  const latest=JSON.parse(granted.state.characterJson);await player.call({...request,expectedRevision:3,operationId:'player_newer_update',character:{...latest,hpCur:6}});
  await master.call({action:'review',sheetId,revision:2});const activity=(await get(ref(secondMaster.db,path+'activity'))).val();assert.equal(activity.lastPlayerRevision,4);assert.equal(activity.seenRevision,2,'reading an older history cannot mark a newer change seen');
  await secondMaster.call({action:'review',sheetId,revision:4});assert.equal((await get(ref(master.db,path+'activity'))).val().seenRevision,4,'read status is shared between admin devices');
+ // A paid order uses the same authorized callable transaction as a table grant.
+ const buyer={...character,id:713,coins:{platinum:1,silver:2,copper:3}};
+ const orderSheet=sheetId+'_shop';
+ const shop=await master.call({action:'create',sheetId:orderSheet,character:buyer});
+ const shopper=await client('shopper');
+ const account=await shopper.call({action:'login',code:shop.code});
+ await signInWithCustomToken(shopper.auth,account.token);
+ const goods=require('../character-item-grants');
+ const line={item:{id:'tea',name:'Чай',price:{zl:2,md:1}},qty:2};
+ assert.ok(goods.purchase(buyer,[line],'emulator_paid_order',require('../item-economy').definitionToInventorySnapshot).changed);
+ const order={action:'save',sheetId:orderSheet,expectedRevision:1,operationId:'emulator_paid_order',character:buyer};
+ assert.equal((await master.call(order)).state.revision,2);
+ assert.equal((await master.call(order)).state.revision,2);
+ const received=JSON.parse((await get(ref(shopper.db,'persistentCharacters/'+orderSheet+'/state'))).val().characterJson);
+ assert.deepEqual(received.coins,{platinum:0,gold:6,silver:2,copper:1});
+ assert.equal(goods.pending(received)[0].qty,2);
+ console.log('PASS paid order via Firebase callable, player readback and duplicate acknowledgement');
  console.log('PASS: two identities, persistent code, bidirectional saves, master recovery, exact history, conflicts and private/read-only permissions');
 }finally{await Promise.all(apps.map(deleteApp));}})().then(()=>process.exit(0),e=>{console.error(e);process.exit(1);});

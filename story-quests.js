@@ -4,10 +4,42 @@
  function local(o,k){return t(o[k]||o[k+'Uk']||'',o[k+'Uk']||o[k]||'');}
  function display(quest,run){var variant=(quest.displayStates||[]).find(function(v){return (!v.sceneId||v.sceneId===run.sceneId)&&(!v.requires||run.flags&&run.flags[v.requires]);});return variant?Object.assign({},quest,{title:variant.title,titleUk:variant.titleUk,objective:variant.objective,objectiveUk:variant.objectiveUk}):quest;}
  function create(data){return{active:data.initialQuestId||'',done:[]};}
- function enter(data,state,sceneId){if(!state||state.active)return null;var q=(data.quests||[]).find(function(q){return q.startSceneId===sceneId&&!(state.done||[]).includes(q.id)&&(!q.requiresQuestId||(state.done||[]).includes(q.requiresQuestId));});if(!q)return null;state.active=q.id;return q;}
+ // Checkpoints retire only explicitly named objectives. They do not grant rewards
+ // or pretend that a skipped gathering/travel task was completed.
+ function checkpoint(data,state,sceneId){
+  var quests=data.quests||[],point=(data.questCheckpoints||[]).find(function(p){return (p.sceneIds||[]).includes(sceneId)&&(!state.active||(p.supersedes||[]).includes(state.active));});
+  if(!point)return;var q=quests.find(function(q){return q.id===point.questId;}),seen=new Set();
+  while(q&&state.done.includes(q.id)&&!seen.has(q.id)){seen.add(q.id);q=quests.find(function(next){return next.id===q.nextId;});}
+  if(!q||seen.has(q.id))return;
+  (point.supersedes||[]).forEach(function(id){if(id===q.id||state.done.includes(id)||!quests.some(function(q){return q.id===id;}))return;state.skipped=state.skipped||[];if(!state.skipped.includes(id))state.skipped.push(id);});
+  state.active=q.id;
+ }
+ function recoverReveals(data,state,q){
+  var actions=w.ZargotaStoryQuestActions?w.ZargotaStoryQuestActions.list(q):q.actions||(q.reveal?[Object.assign({type:'reveal'},q.reveal)]:[]);
+  actions.filter(function(a){return a.type==='reveal'&&a.enabled!==false;}).forEach(function(a){
+   var kind=a.kind||'tokens',key=JSON.stringify([a.sceneId||'',kind,a.id]);
+   // Later actions (for example logs already burned in the stove) take priority.
+   if(state.actionObjects&&state.actionObjects[key])return;
+   var record=(data.scenes||[]).find(function(r){return r.id===a.sceneId;}),base=record?record.scene:a.sceneId===data.activeSceneId?data.scene:null,item=base&&objects(base).find(function(o){return o.kind===kind&&o.item.id===a.id;});
+   if(!item)return;state.actionObjects=state.actionObjects||{};state.actionObjects[key]={sceneId:a.sceneId||'',kind:kind,id:a.id,values:{visible:true,enabled:true,hidden:false,opacity:item.item.opacity!=null?item.item.opacity:1}};
+  });
+ }
+ function enter(data,state,sceneId,run){
+  if(!state)return null;state.done=state.done||[];var previous=state.active,quests=data.quests||[];
+  checkpoint(data,state,sceneId);
+  var q=quests.find(function(q){return q.id===state.active;}),seen=new Set();
+  // A recoveryFlag must prove a finished action. Replay no sound, movement,
+  // inventory reward or arbitrary quest action while rendering/restoring a save.
+  while(q&&q.recoveryFlag&&run&&run.flags&&run.flags[q.recoveryFlag]&&!seen.has(q.id)){
+   seen.add(q.id);if(!state.done.includes(q.id)){state.done.push(q.id);recoverReveals(data,state,q);}state.active=q.nextId||'';q=quests.find(function(q){return q.id===state.active;});
+  }
+  if(state.active)return state.active!==previous?q||null:null;
+  q=quests.find(function(q){return q.startSceneId===sceneId&&!state.done.includes(q.id)&&!(state.skipped||[]).includes(q.id)&&(!q.requiresQuestId||state.done.includes(q.requiresQuestId));});
+  if(!q)return null;state.active=q.id;return q;
+ }
  function complete(data,state,nodeId){var q=(data.quests||[]).find(function(q){return q.id===state.active;});if(!q||![q.dialogueId].concat(q.dialogueIds||[]).filter(Boolean).includes(nodeId)||state.done.includes(q.id))return null;state.done.push(q.id);state.active=q.nextId||'';return q;}
  function records(data){return(data.scenes&&data.scenes.length?data.scenes:[{id:data.activeSceneId||'',scene:data.scene,name:data.title}]).map(function(r){return Object.assign({},r,{scene:r.id===data.activeSceneId?data.scene:r.scene});});}
- function objects(scene){return ['tokens','zones','decorations'].flatMap(function(kind){return(kind==='tokens'?scene.tokens||[]:(scene.story||{})[kind]||[]).map(function(item){return{kind:kind,item:item};});});}
+ function objects(scene){return ['tokens','zones','decorations','layers'].flatMap(function(kind){return(kind==='layers'?scene.layers||[]:kind==='tokens'?scene.tokens||[]:(scene.story||{})[kind]||[]).map(function(item){return{kind:kind,item:item};});});}
  function gatedScene(data,scene,sceneId,state){var copy=JSON.parse(JSON.stringify(scene));(data.quests||[]).forEach(function(q){if(state.done.includes(q.id))return;var reveals=w.ZargotaStoryQuestActions?w.ZargotaStoryQuestActions.list(q).filter(function(a){return a.type==='reveal'&&a.enabled!==false;}):q.reveal?[q.reveal]:[];reveals.forEach(function(a){if(a.sceneId!==sceneId)return;objects(copy).forEach(function(o){if(o.kind===a.kind&&o.item.id===a.id){o.item.visible=false;o.item.enabled=false;}});});});return w.ZargotaStoryQuestActions?w.ZargotaStoryQuestActions.apply(copy,sceneId,state):copy;}
  function edit(data,save,host){
   var opened=Array.from(host.querySelectorAll('details[open][data-quest-id]')).map(function(e){return e.dataset.questId;}),scroll=host.querySelector('.zg-quests-editor')?.scrollTop||0;host.replaceChildren();var panel=document.createElement('section');panel.className='zg-quests-editor';host.appendChild(panel);

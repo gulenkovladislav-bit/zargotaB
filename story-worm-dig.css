@@ -1,0 +1,50 @@
+.zg-worm-dig{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#211e17 center/cover no-repeat;color:#e5d8b8;font:18px/1.4 Georgia,serif;box-shadow:inset 0 0 18vw #0009}
+.zg-worm-dig::backdrop{background:#090c09}
+.zg-worm-terrain{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.zg-worm-stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s ease-out;mask-image:radial-gradient(ellipse 29% 27% at 50% 57%,#000 72%,transparent 100%)}
+.zg-worm-stage.is-base{mask-image:none;opacity:1}
+.zg-worm-terrain::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 18vw #0009}
+.zg-worm-guide{position:absolute;top:18px;left:18px;max-width:min(660px,calc(100% - 210px));margin:0;padding:12px 16px;border-radius:8px;background:#10140fda}
+.zg-worm-exit{position:absolute;top:18px;right:18px;z-index:2;padding:11px 20px;border:1px solid #a58c52;border-radius:8px;background:#18211ce6;color:inherit;font:inherit}
+.zg-worm-area{position:absolute;left:50%;top:57%;translate:-50% -50%;width:min(65vh,65vw,620px);aspect-ratio:1}
+.zg-worm-area canvas,.zg-worm-ground{position:absolute;inset:0;width:100%;height:100%}
+.zg-worm-dig .zg-worm-ground{border:0;background:none;outline:0;box-shadow:none;transform:none!important;touch-action:none;cursor:grab;padding:0;margin:0;user-select:none}
+.zg-worm-dig .zg-worm-ground:focus-visible{outline:1px dashed #d2bd8699;outline-offset:-24px;border-radius:50%}
+.zg-worm-dig.is-digging .zg-worm-ground{cursor:grabbing}
+.zg-worm-stick{position:absolute;width:66%;height:auto;left:52%;top:55%;translate:-4% calc(-94% - var(--dig-lift,40px));rotate:var(--dig-angle,-23deg);transform-origin:4% 94%;pointer-events:none;filter:drop-shadow(5px var(--dig-shadow-y,19px) var(--dig-shadow-blur,4px) #0009);will-change:translate,rotate}
+.zg-worm-find{position:absolute;width:16%;left:37%;top:43%;opacity:0;pointer-events:none;transition:opacity .55s ease}
+.has-worms .zg-worm-find{opacity:1}.is-complete .zg-worm-stick{opacity:0;transition:opacity .4s}
+.zg-worm-dig footer{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;width:min(350px,80vw);padding:12px 18px;background:#10140fda;border-radius:8px;text-align:center;pointer-events:none}
+.zg-worm-status{margin:0 0 8px}.zg-worm-dig progress{display:block;width:100%;height:5px;border:0;border-radius:5px;background:#30372c;color:#b3a371;appearance:none}
+.zg-worm-dig progress::-webkit-progress-bar{background:#30372c;border-radius:5px}.zg-worm-dig progress::-webkit-progress-value{background:#b3a371;border-radius:5px}.zg-worm-dig progress::-moz-progress-bar{background:#b3a371}
+@media(max-width:600px){.zg-worm-guide{top:68px;left:12px;max-width:calc(100% - 56px);font-size:15px}.zg-worm-exit{top:12px;right:12px;font-size:16px}.zg-worm-area{top:57%;width:min(85vw,63vh)}.zg-worm-dig footer{font-size:15px;bottom:16px}}
+@media(max-height:500px){.zg-worm-guide{top:8px;font-size:13px;padding:6px 10px}.zg-worm-exit{top:8px;padding:6px 12px;font-size:14px}.zg-worm-area{width:68vh;top:54%}.zg-worm-dig footer{bottom:8px;font-size:13px;padding:6px 12px}}
+@media(prefers-reduced-motion:reduce){.zg-worm-stick{--dig-lift:10px}.zg-worm-find,.zg-worm-stick,.zg-worm-stage{transition:none}}
+
+.zg-worm-area canvas{pointer-events:none}
+.has-worms .zg-worm-find{pointer-events:auto;cursor:pointer;z-index:2;filter:drop-shadow(0 0 4px #d4c19a77)}
+.zg-worm-find:focus-visible{outline:1px dashed #dccb96}
+.zg-worm-debris{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.zg-worm-debris i{position:absolute;width:4px;height:3px;background:#795b3d;border-radius:33% 61% 28% 47%;box-shadow:inset 1px 1px 1px #98734d;animation:zg-dig-clod .46s ease-out both}
+@keyframes zg-dig-clod{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}55%{transform:translate(calc(var(--dx)*.7),var(--rise,-27px)) rotate(var(--turn))}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn))}}
+
+.zg-worm-terrain-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+
+.zg-worm-tool-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.zg-worm-dig .zg-worm-ground{pointer-events:auto}
+
+.zg-worm-dig:not(.is-digging):not(.is-complete) .zg-worm-stick{pointer-events:auto;cursor:grab}
+.zg-worm-dig.has-tool-cursor,.zg-worm-dig.has-tool-cursor *{cursor:none!important}
+.zg-worm-dig.has-tool-cursor .zg-worm-exit{cursor:pointer!important}
+
+.zg-worm-dig.is-grove-search{user-select:none;-webkit-user-select:none}
+.zg-worm-dig.is-grove-search .zg-worm-ground:focus-visible{outline:0}
+.zg-worm-dig.is-grove-search:has(.zg-worm-ground:focus-visible) .zg-worm-guide{box-shadow:inset 0 -1px #d2bd8666}
+.zg-worm-dig.is-grove-search[data-search-phase="brush"] .zg-worm-stick,
+.zg-worm-dig.is-grove-search[data-search-phase="sift"] .zg-worm-stick{opacity:0;visibility:hidden;pointer-events:none}
+.zg-worm-dig.is-grove-search[data-search-phase="brush"] .zg-worm-ground,
+.zg-worm-dig.is-grove-search[data-search-phase="sift"] .zg-worm-ground{cursor:grab}
+.zg-worm-dig.is-grove-search.is-digging[data-search-phase="brush"] .zg-worm-ground,
+.zg-worm-dig.is-grove-search.is-digging[data-search-phase="sift"] .zg-worm-ground{cursor:grabbing}
+.zg-worm-dig.is-grove-search .zg-worm-guide{font-size:16px;max-width:min(720px,calc(100% - 210px));background:#10140fc7}
+@media(max-width:600px){.zg-worm-dig.is-grove-search .zg-worm-guide{font-size:14px;max-width:calc(100% - 56px)}}

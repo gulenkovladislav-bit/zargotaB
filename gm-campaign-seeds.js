@@ -1,4 +1,4 @@
-/* Campaign people available in GM storage. */
+/* Public-source preparation templates. No automatic player grants. */
 window.ZargotaCampaignSeeds=[
   {
     "key": "person:ebg-pluviy",
@@ -438,5 +438,173 @@ window.ZargotaCampaignSeeds=[
     "previousPortraits": [
       "images/npcs/courier.jpg"
     ]
+  },
+  {
+    "key": "document:ebg-map-v1",
+    "_special": "document",
+    "ability": {
+      "name": "Ебатьэтогденск",
+      "nameUk": "Ебатьєтогденськ",
+      "description": "Карта деревни и знакомые места.",
+      "descriptionUk": "Мапа села та знайомі місця.",
+      "iconAsset": "images/maps/ebatyetogdensk-author.png",
+      "kind": "place",
+      "paper": "parchment"
+    },
+    "label": "Ебатьэтогденск",
+    "labelUk": "Ебатьєтогденськ",
+    "description": "Карта деревни и знакомые места.",
+    "descriptionUk": "Мапа села та знайомі місця.",
+    "iconPath": "images/maps/ebatyetogdensk-author.png",
+    "document": {
+      "kind": "place",
+      "title": "Ебатьэтогденск",
+      "titleUk": "Ебатьєтогденськ",
+      "text": "Карта деревни и знакомые места.",
+      "textUk": "Мапа села та знайомі місця.",
+      "image": "images/maps/ebatyetogdensk-author.png",
+      "map": {
+        "version": 1,
+        "pins": [
+          {
+            "id": "watch",
+            "name": "Дом Старшего Дозорного",
+            "nameUk": "Дім Старшого Дозорного",
+            "x": 0.185,
+            "y": 0.36,
+            "symbol": "♜",
+            "description": "",
+            "descriptionUk": "",
+            "people": [
+              "person:ebg-morgan"
+            ]
+          },
+          {
+            "id": "elder",
+            "name": "Дом Старосты",
+            "nameUk": "Дім Старости",
+            "x": 0.425,
+            "y": 0.3,
+            "symbol": "⌂",
+            "description": "",
+            "descriptionUk": "",
+            "people": [
+              "person:ebg-khariton"
+            ]
+          },
+          {
+            "id": "grain",
+            "name": "Хранилище Зерна",
+            "nameUk": "Сховище Зерна",
+            "x": 0.412,
+            "y": 0.415,
+            "symbol": "▤",
+            "description": "",
+            "descriptionUk": "",
+            "people": []
+          },
+          {
+            "id": "shop",
+            "name": "Лавка Лукавого",
+            "nameUk": "Крамниця Лукавого",
+            "x": 0.35,
+            "y": 0.445,
+            "symbol": "◇",
+            "description": "",
+            "descriptionUk": "",
+            "people": [
+              "person:ebg-furiy"
+            ]
+          },
+          {
+            "id": "tavern",
+            "name": "Таверна «Сладкий Кайф»",
+            "nameUk": "Таверна «Солодкий Кайф»",
+            "x": 0.414,
+            "y": 0.5,
+            "symbol": "♧",
+            "description": "",
+            "descriptionUk": "",
+            "people": [
+              "person:ebg-pluviy"
+            ]
+          },
+          {
+            "id": "temple",
+            "name": "Безымянный Храм",
+            "nameUk": "Безіменний Храм",
+            "x": 0.59,
+            "y": 0.425,
+            "symbol": "♜",
+            "description": "",
+            "descriptionUk": "",
+            "people": [
+              "person:ebg-khariton"
+            ]
+          },
+          {
+            "id": "hunt",
+            "name": "Охотничьи Угодья",
+            "nameUk": "Мисливські Угіддя",
+            "x": 0.845,
+            "y": 0.34,
+            "symbol": "➶",
+            "description": "",
+            "descriptionUk": "",
+            "people": []
+          },
+          {
+            "id": "farms",
+            "name": "Поля и Фермы",
+            "nameUk": "Поля та Ферми",
+            "x": 0.72,
+            "y": 0.59,
+            "symbol": "♧",
+            "description": "",
+            "descriptionUk": "",
+            "people": []
+          }
+        ]
+      }
+    }
   }
 ];
+
+/* Approved visual layout. Keep the author map available to player documents.
+   Existing custom positions/art are never migrated onto another base image. */
+(function(w){
+ var map=w.ZargotaCampaignSeeds.find(d=>d.key==='document:ebg-map-v1'),oldPositions=Object.fromEntries(map.document.map.pins.map(p=>[p.id,[p.x,p.y]]));
+ var positions={watch:[.17,.37],elder:[.5,.24],grain:[.405,.416],shop:[.338,.445],tavern:[.42,.515],temple:[.605,.42],hunt:[.872,.326],farms:[.73,.63]};
+ var art='images/maps/ebatyetogdensk-painted-v1.webp';
+ var labels={watch:['Дозорный','Дозорний'],elder:['Староста','Староста'],grain:['Зерно','Зерно'],shop:['Лавка','Крамниця'],tavern:['Таверна','Таверна'],temple:['Храм','Храм'],hunt:['Угодья','Угіддя'],farms:['Фермы','Ферми']};
+ function update(def){def.document.map.image=art;def.document.map.version=2;def.iconPath=art;def.document.map.pins.forEach(p=>{var xy=positions[p.id];p.x=xy[0];p.y=xy[1];p.shortName=labels[p.id][0];p.shortNameUk=labels[p.id][1];if(p.id==='tavern'&&!p.image)p.image='images/maps/ebg-tavern-showcase-v1.webp';});}
+ function tavernCues(def){
+  var pin=def?.document?.map?.pins?.find(p=>p.id==='tavern');
+  if(def?.document?.map?.image!==art||!pin||pin.name!==map.document.map.pins.find(p=>p.id==='tavern').name)return;
+  var previous={sight:'Картину в дальнем конце зала от входа не разглядеть.',sightUk:'Картину в дальньому кінці зали від входу не розгледіти.',sound:'«О-о, новые рожи…» — окликает Плувий.',soundUk:'«О-о, нові пики…» — гукає Плувій.'};
+  var brief={sight:'Картина в глубине зала',sightUk:'Картина в глибині зали',sound:'Стук кружек о стойку',soundUk:'Стукіт кухлів об шинквас',social:'Плувий окликает вошедших',socialUk:'Плувій гукає до прибулих'};
+  if(!Object.hasOwn(pin,'cues'))pin.cues=brief;
+  else if(pin.cues){
+   for(var suffix of ['','Uk']){
+    var sound='sound'+suffix,social='social'+suffix,sight='sight'+suffix;
+    if(pin.cues[sound]===previous[sound]||pin.cues[sound]===(suffix?'Оклик Плувія':'Оклик Плувия')){
+     pin.cues[sound]=brief[sound];if(!Object.hasOwn(pin.cues,social))pin.cues[social]=brief[social];
+    }
+    if(pin.cues[sight]===previous[sight])pin.cues[sight]=brief[sight];
+   }
+  }
+ }
+ // Session dressing for the GM. Prices and artwork resolve from the shop catalog.
+ function prepareFuriyShop(def){
+  var pin=def?.document?.map?.pins?.find(p=>p.id==='shop');
+  if(def?.document?.map?.image!==art||pin?.name!=='Лавка Лукавого')return;
+  if(!Object.hasOwn(pin,'items'))pin.items=['shp_consumable_01','shp_consumable_02','shp_consumable_04'].map(key=>({key}));
+  if(!Object.hasOwn(pin,'cues'))pin.cues={
+   sound:'За прилавком звякают склянки',soundUk:'За прилавком дзенькають слоїки',
+   scent:'Сосновая смола, сухие травы',scentUk:'Соснова смола, сухі трави',
+   social:'Фурий спрашивает, кому понадобился бинт',socialUk:'Фурій питає, кому знадобився бинт'
+  };
+ }
+ w.ZargotaUpgradeMapPresentation=function(list){var def=list.find(d=>d.key===map.key),m=def?.document?.map;if(m&&!m.image&&def.document.image==='images/maps/ebatyetogdensk-author.png'&&m.pins?.length===8&&m.pins.every(p=>oldPositions[p.id]?.[0]===p.x&&oldPositions[p.id]?.[1]===p.y))update(def);tavernCues(def);prepareFuriyShop(def);return list;};
+ update(map);tavernCues(map);prepareFuriyShop(map);
+})(window);

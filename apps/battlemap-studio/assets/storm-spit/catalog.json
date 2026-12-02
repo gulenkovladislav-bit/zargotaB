@@ -1,0 +1,96 @@
+{
+  "name": "Штормовая коса",
+  "nameUk": "Штормова коса",
+  "caption": "Морелесье. От ворот через косу к маяку.",
+  "captionUk": "Морелісся. Від брами через косу до маяка.",
+  "variants": [
+    {
+      "name": "День у маяка",
+      "nameUk": "День біля маяка",
+      "caption": "От ворот к маяку ведёт тропа. На берегу стоят постройки.",
+      "captionUk": "Від брами до маяка веде стежка. Біля берега стоять будівлі.",
+      "sourceId": "2474ae8146",
+      "sourceSha256": "f2160ada19e01ac5aeb269989d3b3b1a94efa7cc119c45b481e883487d41bed7",
+      "project": {
+        "id": "scene-storm-spit-day",
+        "name": "Штормовая коса — День у маяка",
+        "nameUk": "Штормова коса — День біля маяка",
+        "asset": {
+          "id": "3f3dd398fce6aa26260d9702860f0857ee1309483e07c83bdd6ec0ce786d494a",
+          "name": "storm-spit-day.webp",
+          "mime": "image/webp",
+          "width": 1248,
+          "height": 1248,
+          "src": "/media/3f3dd398fce6aa26260d9702860f0857ee1309483e07c83bdd6ec0ce786d494a"
+        }
+      },
+      "layersFile": "layers-day.json"
+    },
+    {
+      "name": "После пира",
+      "nameUk": "Після бенкету",
+      "caption": "У подножия маяка видны свадебная арка и разбросанные столы.",
+      "captionUk": "Біля підніжжя маяка видно весільну арку й розкидані столи.",
+      "sourceId": "5a2b7325cd",
+      "sourceSha256": "6f46cfa5a151aa662e46ec4123a6c5e3fa2662a2c50e930dd1c3169bb885c8de",
+      "project": {
+        "id": "scene-storm-spit-feast",
+        "name": "Штормовая коса — После пира",
+        "nameUk": "Штормова коса — Після бенкету",
+        "asset": {
+          "id": "301771a632556c89cfc748afb0913c747fc254d02869d2ccd0ade97a2b965955",
+          "name": "storm-spit-feast.webp",
+          "mime": "image/webp",
+          "width": 1248,
+          "height": 1248,
+          "src": "/media/301771a632556c89cfc748afb0913c747fc254d02869d2ccd0ade97a2b965955"
+        }
+      },
+      "layersFile": "layers-feast.json"
+    },
+    {
+      "name": "Сумерки",
+      "nameUk": "Сутінки",
+      "caption": "Мокрая тропа блестит в сумерках. В окнах и на маяке горит свет.",
+      "captionUk": "Мокра стежка блищить у сутінках. У вікнах і на маяку горить світло.",
+      "sourceId": "07cb5d1d0e",
+      "sourceSha256": "e01980f0120b2f6f123ce9f6e850df425321069d4364deebd39158f0dcbaa8e8",
+      "project": {
+        "id": "scene-storm-spit-dusk",
+        "name": "Штормовая коса — Сумерки",
+        "nameUk": "Штормова коса — Сутінки",
+        "asset": {
+          "id": "f1d9301faf55eb75b56952276c3bd3cf9010e6e113d03e33f0a7a10821e0ac87",
+          "name": "storm-spit-dusk.webp",
+          "mime": "image/webp",
+          "width": 2880,
+          "height": 2880,
+          "src": "/media/f1d9301faf55eb75b56952276c3bd3cf9010e6e113d03e33f0a7a10821e0ac87"
+        }
+      },
+      "layersFile": "layers-dusk.json"
+    },
+    {
+      "name": "Ночь",
+      "nameUk": "Ніч",
+      "caption": "Туман стелется у лодки, свадебной площадки и лестницы маяка. Каждую завесу можно рассеять отдельно.",
+      "captionUk": "Туман стелиться біля човна, весільного майданчика та сходів маяка. Кожну завісу можна розсіяти окремо.",
+      "sourceId": "211e79066c",
+      "sourceSha256": "22f6a005e515855e3045249b6466a6e7f28e3dce63feac0188c064726254904b",
+      "project": {
+        "id": "scene-storm-spit-night",
+        "name": "Штормовая коса — Ночь",
+        "nameUk": "Штормова коса — Ніч",
+        "asset": {
+          "id": "22f6a005e515855e3045249b6466a6e7f28e3dce63feac0188c064726254904b",
+          "name": "2026-11-24_104215_pravka-nikakogo-osvescheniya-noch-na-dvo_211e79066c.png",
+          "mime": "image/png",
+          "width": 2880,
+          "height": 2880,
+          "src": "/media/22f6a005e515855e3045249b6466a6e7f28e3dce63feac0188c064726254904b"
+        }
+      },
+      "layersFile": "layers-night.json"
+    }
+  ]
+}

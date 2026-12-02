@@ -12,7 +12,7 @@
   });
   actor.equipmentPortraits={itemId:id,portrait:folder+'02_neutral.png',emotions};
   data.player=data.player||{};data.player.inventoryItems=data.player.inventoryItems||[];
-  if(!data.player.inventoryItems.some(i=>i.itemId===id))data.player.inventoryItems.push({itemId:id,name:'Плащ',nameUk:'Плащ',description:'Плащ меняет портреты персонажа, пока экипирован.',descriptionUk:'Плащ змінює портрети персонажа, поки споряджений.',image:'assets/stories/objects/kenku-cloak.png',qty:1,equipped:false});
+  if(!data.player.inventoryItems.some(i=>i.itemId===id))data.player.inventoryItems.push({itemId:id,category:'clothing',slot:'cloak',name:'Плащ',nameUk:'Плащ',description:'Плащ меняет портреты персонажа, пока экипирован.',descriptionUk:'Плащ змінює портрети персонажа, поки споряджений.',image:'assets/stories/objects/kenku-cloak.png',qty:1,equipped:false});
  }
  function resolve(data,node,character,result){
   const key=node.speaker==='@player'?data.playerSpeakerId:node.speaker;

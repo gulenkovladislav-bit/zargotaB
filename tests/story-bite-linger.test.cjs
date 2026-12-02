@@ -1,0 +1,14 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('story-snake-reach.js','utf8');
+let now=0,removed=0,animations=[],frame,volume=0,paused=false;
+const audio={set volume(v){volume=v;},get volume(){return volume;},play:()=>Promise.resolve(),pause(){paused=true;},removeAttribute(){},load(){}};
+const context={performance:{now:()=>now},document:{body:{append(){}},createElement(){return {setAttribute(){},showPopover(){},remove(){removed++;},animate(frames,options){const a={frames,options,cancel(){}};animations.push(a);return a;}};}},w:{matchMedia:()=>({matches:false})},requestAnimationFrame(fn){frame=fn;return 1;},cancelAnimationFrame(){},getComputedStyle:()=>({opacity:'.5'})};
+vm.createContext(context);vm.runInContext(source.slice(source.indexOf('let biteEffect'),source.indexOf('const path='))+'\nthis.fx={showBiteEffect,fadeBiteEffect,stopBiteEffect};',context);
+context.fx.showBiteEffect(audio,.52,{biteHoldSeconds:8,biteFadeSeconds:16});now=1000;frame(now);assert.equal(volume,.52);
+context.fx.fadeBiteEffect('resolve');assert.equal(animations.length,1,'Resolve must not consume the walking tail');
+context.fx.fadeBiteEffect();assert.equal(animations.length,2);const fade=animations[1];assert.equal(fade.options.delay,8000);assert.equal(fade.options.duration,16000);assert.equal(fade.options.fill,'both');
+context.fx.fadeBiteEffect();assert.equal(animations.length,2,'Repeated dialogue exits must not restart the fade');
+now=6000;frame(now);assert.equal(volume,.26,'Heartbeat fades separately from the longer visual tail');
+fade.onfinish();assert.equal(removed,1);assert(paused);
+context.fx.showBiteEffect(null,0,{});context.fx.fadeBiteEffect('resolve');assert.equal(animations.at(-1).options.delay,0);assert.equal(animations.at(-1).options.duration,10000,'Existing episodes retain old timing by default');context.fx.stopBiteEffect();
+console.log('PASS: resolve hold, walking tail 8+16s, heartbeat gain/fade, repeat guard, cleanup, legacy defaults');

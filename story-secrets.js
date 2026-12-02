@@ -27,6 +27,7 @@
     const image=coinView||document.createElement('img');if(!coinView){image.src=cfg.image||w.ZargotaStoryItems.icon(result.item);image.alt=local(result.item,'name');}glow.append(image);
     const name=document.createElement('p');name.textContent=local(result.item,'name')+(result.qty>1?' ×'+result.qty:'');
     const back=document.createElement('button');back.type='button';back.textContent=local(cfg,'button')||t('Подобрать','Підібрати');back.onclick=close;
+    dialog.addEventListener('cancel',e=>{e.preventDefault();back.onclick();});
     dialog.append(heading,glow,name,back);let audio=null;
     dialog.addEventListener('keydown',e=>e.stopPropagation());
     dialog.addEventListener('close',()=>{coinView?.dispose();if(active===dialog)active=null;if(audio){audio.pause();audio.src='';}dialog.remove();if(focus?.isConnected)focus.focus();if(done)done();});

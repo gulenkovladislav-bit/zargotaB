@@ -29,6 +29,7 @@
  .zgmo-identity button{padding:4px 7px;flex-shrink:0;font-size:13px}
  .zgmo-hp{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}.zgmo-hp>button{font-size:25px}
  .zgmo-hp .zgmo-damage{border-color:#a94138;color:#ef7970}.zgmo-hp .zgmo-heal{border-color:#557b43;color:#a5d691}
+ .zgmo-hp-value .zgmo-heart{width:1.1em;height:1.1em;vertical-align:-.17em}
  .zgmo-hp-value b{font-size:22px;color:#ff7474;line-height:1.2}.zgmo-hp-value small{font-size:12px;color:#95b9e1}
  .zgmo-hp-track{display:block;height:4px;background:#3b1815;margin:4px 8px 0;border-radius:5px;overflow:hidden}.zgmo-hp-track>span{display:block;height:100%;background:#ed4949}
  .zgmo-derived{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.zgmo-derived button{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 35%,#211607)}
@@ -436,3 +437,7 @@
 /* Inspiration is a floating candle and counter, without a tile. */
 .zgmo-overview .zgmo-inspiration:before,.zgmo-overview .zgmo-inspiration:after{display:none}
 .zgmo-overview .zgmo-inspiration{background:none!important;border:0!important;box-shadow:none!important}
+
+@media(max-width:899px){
+ #char-sheet-view,.sheet-wrap,#sheet-zoom-wrap,#char-sheet,#char-sheet>.zgmo-overview{scrollbar-width:none}
+}

@@ -72,12 +72,27 @@ const iphoneUA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWe
           await page.waitForTimeout(200);
           assert.ok(await page.locator('#page-home').evaluate(el => el.classList.contains('active')));
         }
-        const note = page.locator('#page-home .mobile-arena-note');
-        assert.equal(await note.innerText(), locale === 'uk' ? 'Арена — поки лише на комп’ютері' : 'Арена — пока только на компьютере');
-        await page.locator('.home-dice-test-btn').tap();
-        await page.locator('#zg-workshop-mode.open').waitFor();
-        assert.ok(await page.locator('#zg-workshop-mode .mobile-arena-note').isVisible());
-        await page.evaluate(() => zgWorkshopModeClose());
+        // A prior sheet visit must not turn the helmet into a second personal-sheet link.
+        await page.locator('.home-card[data-target-page="characters"]').tap();
+        await page.evaluate(async () => {
+          await zgCharacterLoadPromise;
+          const hero = characters.find(c => c.type === 'hero') || characters[0];
+          openCharSheet(hero.id);
+        });
+        assert.equal(await page.evaluate(() => charView), 'sheet');
+        await page.evaluate(() => showPage('home'));
+        await page.locator('.home-card[data-target-page="characters"]').tap();
+        assert.equal(await page.evaluate(() => charView), 'list');
+        await page.evaluate(() => showPage('home'));
+        await page.locator('.home-card[data-target-page="arena"]').tap();
+        const note = page.locator('#page-arena > .mobile-arena-note');
+        assert.ok(await note.isVisible(), 'the mobile arena limitation is visible on entry');
+        await page.evaluate(() => showPage('home'));
+        await page.locator('.home-mobile-wordmark').tap();
+        await page.locator('#zg-net-monitor-btn').tap();
+        assert.ok(await page.locator('#zg-net-monitor-panel').isVisible());
+        assert.equal(await page.locator('#settings-workshop').isVisible(), false);
+        await page.keyboard.press('Escape');
       }
       await context.close();
     }

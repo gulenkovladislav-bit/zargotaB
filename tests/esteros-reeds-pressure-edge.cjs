@@ -1,0 +1,31 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict');
+const {chromium}=require('playwright');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'output/reeds-pressure-review'),episode=JSON.parse(fs.readFileSync(path.join(out,'after.exchange.json'))).episode;
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',args:['--mute-audio']});try{
+const page=await browser.newPage({viewport:{width:1500,height:950}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('http://127.0.0.1:17349/**',r=>r.abort());
+await page.addInitScript(()=>localStorage.setItem('zargota_ui_locale_v1','uk'));await page.goto('file://'+path.join(root,'index.html'));await page.locator('#zg-data-loader-splash').waitFor({state:'hidden',timeout:60000});await page.clock.install();await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now())+100));
+const advance=ms=>page.clock.runFor(ms),state=()=>page.evaluate(()=>ZargotaStoryPlayer.getState()),progress=async()=>(await state()).tokenAmbushProgress['scene-esteros-route-reeds'];
+async function start(pos={x:50,y:89},flags={},hp=10){await page.evaluate(({episode,pos,flags,hp})=>{ZargotaStoryPlayer.stop();const e=structuredClone(episode);e.intro={enabled:false};e.testLocation=true;e.startSceneId=e.activeSceneId='scene-esteros-route-reeds';e.scene=e.scenes.find(s=>s.id===e.activeSceneId).scene;e.scene.story.spawnX=pos.x;e.scene.story.spawnY=pos.y;ZargotaStoryPlayer.start(e);const s=ZargotaStoryPlayer.getState();ZargotaStoryPlayer.stop();Object.assign(s.flags,flags);s.character.hp=hp;e.testPreparedState=s;ZargotaStoryPlayer.start(e);},{episode,pos,flags,hp});await advance(1500);}
+async function closeDialogue(){for(let i=0;i<8&&(await state()).nodeId;i++){await advance(2500);await page.keyboard.press('Space');await advance(100);}}
+async function walk(x,y){const b=await page.locator('[data-play-world]').boundingBox();await page.mouse.click(b.x+b.width*x/100,b.y+b.height*y/100);}
+await start();assert.equal((await progress()).phase,'dormant');assert.equal((await state()).nodeId,null);assert(await page.locator('.zg-story-bag-button').isEnabled());
+await page.screenshot({path:path.join(out,'02-quiet.png')});
+const geometry=await page.evaluate(episode=>{const s=episode.scenes.find(r=>r.id==='scene-esteros-route-reeds').scene;return [...s.story.tokenAmbush.patrol,{x:52,y:44},{x:52,y:30},{x:49,y:18}].map(p=>({p,blocked:!!ZargotaStoryEnvironment.blockedZone(s.story.zones,p,p,{})}));},episode);console.log('geometry',geometry);assert(geometry.every(g=>!g.blocked));
+await start({x:55,y:50});await page.locator('[data-token-id="route-point-shells"]').click();await advance(2500);assert.equal((await state()).nodeId,'route-reeds-empty-shells');await advance(12000);assert.equal((await progress()).phase,'dormant','reading does not unleash attacks');await closeDialogue();
+for(let i=0;i<20&&!(await state()).flags['route-lurker-met'];i++)await advance(100);
+await advance(1000);assert.equal((await state()).nodeId,'route-reeds-road-blocked');assert(await page.locator('.zg-story-bag-button').isDisabled());assert((await state()).flags['route-grove-known']);
+await page.screenshot({path:path.join(out,'03-blocked-road.png')});const paused=await progress();await advance(10000);assert.equal((await progress()).age,paused.age);assert.equal((await state()).character.hp,10);await closeDialogue();
+console.log('before approach',(await state()).character.hp,(await progress()).phase);await walk(52,70);for(let i=0;i<60&&(await state()).character.hp===10;i++)await advance(100);
+assert.equal((await state()).character.hp,9,'contact removes exactly one HP');assert((await state()).position.y<=63,'cannot cross guarded road');assert.equal(await page.locator('.zg-snake-bite-vignette').count(),1);
+await page.screenshot({path:path.join(out,'04-hit.png')});await advance(500);assert.equal((await state()).character.hp,9,'one lunge cannot hit repeatedly');
+await walk(52,44);await advance(4500);console.log('retreat', (await state()).position,(await progress()).phase);assert((await state()).position.y<48,'northward escape stays available');await closeDialogue();
+// Reaching the skull opens the original warning; continue along the dry upper path.
+await walk(52,30);await advance(4500);await closeDialogue();assert((await state()).flags['route-grove-noticed']);
+await walk(49,18);await advance(4500);await page.locator('[data-zone-id="route-reeds-grove-passage"]').click();await advance(7000);assert.equal((await state()).sceneId,'scene-esteros-route-whisper-wood');assert(await page.locator('.zg-story-bag-button').isEnabled());assert((await state()).flags['route-lurker-fled-grove']);assert.equal(await page.locator('.zg-snake-bite-vignette').count(),0);await page.screenshot({path:path.join(out,'05-escape.png')});
+await closeDialogue();await page.locator('[data-zone-id="route-grove-reeds-passage"]').click();await advance(7000);assert.equal((await state()).sceneId,'scene-esteros-route-reeds');assert(await page.locator('.zg-story-bag-button').isDisabled());
+// A low-health save ends cleanly rather than leaving a movable zero-HP hero.
+await start({x:55,y:52},{'route-lurker-awake':true},1);await closeDialogue();for(let i=0;i<80&&!(await state()).dead;i++)await advance(100);assert((await state()).dead);assert.equal((await state()).character.hp,0);assert(await page.locator('.zg-dread-death').isVisible());
+await page.evaluate(()=>ZargotaStoryPlayer.stop());assert.equal(await page.locator('.zg-dread-death,.zg-snake-bite-vignette').count(),0);
+await page.setViewportSize({width:390,height:844});await start({x:55,y:50},{'route-lurker-awake':true});await closeDialogue();await advance(600);await page.screenshot({path:path.join(out,'06-mobile.png')});assert(await page.locator('.zg-story-bag-button').isDisabled());assert(await page.locator('[data-zone-id="route-reeds-notice-zone"]').isVisible());
+assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'validation.json'),JSON.stringify({passed:true,errors,geometry},null,2));console.log('PASS quiet entry, inspection trigger, pause, damage, recovery, guarded road, skull escape, bag lock/release, death cleanup, mobile');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

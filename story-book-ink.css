@@ -1,0 +1,114 @@
+/* The tip and its transparent writing surface share the reader's coordinate system. */
+.zg-sketch-stage canvas.zg-ink-surface {
+  position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  pointer-events:auto; touch-action:none; object-fit:fill;
+}
+.zg-ink-portrait-glow {
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  pointer-events:none; opacity:0;
+  background:radial-gradient(ellipse 16% 37% at 34.5% 44%, #ffe19824 0%, #ffe39c69 73%, #ffd48132 88%, transparent 100%);
+}
+.is-ink-writing .zg-ink-portrait-glow {animation:zg-portrait-light 1s ease-in-out}
+@keyframes zg-portrait-light {0%,100%{opacity:0} 35%,55%{opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+  .is-ink-writing .zg-ink-portrait-glow {animation:zg-portrait-still 1s step-end}
+  @keyframes zg-portrait-still {from{opacity:.7} to{opacity:0}}
+}
+.zg-sketch-reader.is-ink-guided:not(.is-ink-writing) .zg-ink-surface{pointer-events:none}
+.zg-ink-station,.zg-ink-cursor-layer {
+  /* The same physical quill that sits on the lecture desk, measured at camera scale. */
+  --zg-quill-height:clamp(140px,45.3vh,610px);
+  --zg-well-height:clamp(44px,9vh,110px);
+}
+.zg-sketch-reader .zg-ink-station {
+  position:absolute; z-index:4; right:clamp(16px,2.5vw,60px); top:8%;
+  width:calc(var(--zg-quill-height) * 2 / 3); pointer-events:none;
+  display:flex; flex-direction:column; align-items:center; gap:.35em;
+  color:#f1dfbc; font:clamp(12px,1.15vw,16px)/1.12 Georgia,serif;
+}
+/* Leave the bottle on the tabletop even beside a tall, fully opened spread. */
+.is-lecture-book .zg-sketch-stage{right:max(3%,calc(30.2vh - 5vw))}
+.zg-ink-rack {position:relative;width:100%;height:calc(var(--zg-quill-height) + var(--zg-well-height) + 7px)}
+.zg-ink-station .zg-ink-hint {
+  margin:0; padding:.4em .65em; border-inline-start:1px solid #c6a56a;
+  background:linear-gradient(90deg,#20150ce8,#20150cbf 82%,transparent);
+  color:#fae8be; font:italic clamp(14px,1.05vw,18px)/1.35 Georgia,serif;
+  text-shadow:0 1px 2px #180e06; pointer-events:none;
+}
+@media (max-height:850px) {
+  .zg-ink-station .zg-ink-hint {
+    position:absolute; inset:auto 0 0 calc(var(--zg-well-height) * .79 + 8px);
+  }
+}
+.zg-ink-station .zg-ink-hint[hidden]{display:none}
+.zg-ink-station button {cursor:pointer;color:inherit;font:inherit}
+.zg-ink-station :is(.zg-ink-well,.zg-ink-pick) {
+  position:absolute;display:grid;place-items:center;background:none;box-shadow:none;
+  border:0;padding:0;touch-action:manipulation;border-radius:20%;
+}
+.zg-ink-station button{pointer-events:auto}
+/* The mirrored outline is also the hit area. Keep its transform stable on hover and press. */
+.zg-sketch-reader .zg-ink-station button.zg-ink-pick {transform:scaleX(-1)}
+.zg-ink-pick{
+  right:0;top:0;width:100%;height:var(--zg-quill-height);
+  clip-path:polygon(0 0,15% 0,49% 18%,72% 42%,82% 64%,95% 91%,98% 100%,83% 100%,65% 77%,56% 65%,28% 49%,12% 31%,4% 14%);
+}
+.zg-ink-well{left:0;bottom:0;width:calc(var(--zg-well-height) * 403 / 512);height:var(--zg-well-height)}
+.zg-ink-pick-art,.zg-ink-well-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 4px 3px #170e0888)}
+.zg-ink-pick-art{transform-origin:87.45% 96.81%}
+@media(prefers-reduced-motion:no-preference){
+  .zg-ink-pick > .zg-ink-pick-art{animation:zg-quill-settle .52s ease-out}
+  @keyframes zg-quill-settle{
+    0%,100%{transform:rotate(0)}
+    32%{transform:rotate(1.25deg)}
+    68%{transform:rotate(-.5deg)}
+  }
+}
+.zg-sketch-reader .zg-ink-station button:is(:hover,:active) {background:none;border:0;box-shadow:none}
+.zg-sketch-reader .zg-ink-station button:focus:not(:focus-visible){outline:0}
+.zg-ink-station button:focus-visible img{filter:drop-shadow(0 0 3px #f5cc85)}
+.ink-quill-held .zg-ink-pick{clip-path:none}
+.ink-quill-held .zg-ink-pick img{opacity:.16}
+.ink-quill-held .zg-ink-pick:hover img{opacity:.33}
+.ink-quill-returning .zg-ink-pick img{visibility:hidden}
+.zg-sketch-reader.ink-quill-held,.zg-sketch-reader.ink-quill-held *,
+.zg-story-player:has(.ink-quill-held),.zg-story-player:has(.ink-quill-held) * {cursor:none!important}
+body:has(.ink-quill-held)>.zg-gold-cursor{display:none!important}
+.zg-ink-cursor-layer{position:fixed;inset:0;z-index:2147483646;pointer-events:none}
+.zg-ink-anchor{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+@property --zg-quill-grip-angle { syntax:"<angle>"; inherits:false; initial-value:0deg }
+.zg-ink-held.is-in-hand {--zg-quill-grip-angle:17deg}
+.zg-ink-cursor-layer:has(.zg-ink-front-lip:not([hidden])) .zg-ink-held {--zg-quill-grip-angle:0deg}
+@media (prefers-reduced-motion:no-preference) {
+  .zg-ink-cursor-layer .zg-ink-held {transition:--zg-quill-grip-angle 170ms ease-out}
+}
+.zg-ink-cursor-layer img.zg-ink-held {
+  position:absolute;inset:0 auto auto 0;display:block;width:auto;height:var(--zg-quill-height);
+  min-width:0;min-height:0;max-width:none;max-height:none;pointer-events:none;
+  /* The visible metal tip in the 1024 × 1536 source is at (895.5, 1487). */
+  transform-origin:87.45% 96.81%;transform:translate(-87.45%,-96.81%) rotate(calc(var(--zg-quill-grip-angle) + var(--ink-lean,0deg))) scaleX(-1);
+  filter:drop-shadow(1px 3px 2px #27190c66);
+}
+.zg-ink-cursor-layer [hidden]{display:none!important}
+@media(max-height:520px) {
+  .zg-sketch-reader .zg-ink-station{top:4%}
+}
+.zg-ink-cursor-layer img.zg-ink-front-lip {
+  position:absolute;z-index:7;pointer-events:none;clip-path:polygon(0 14%,27% 14%,35% 21%,45% 24%,58% 25%,69% 23%,77% 17%,100% 14%,100% 100%,0 100%);
+}
+.zg-ink-ripple{position:absolute;z-index:8;pointer-events:none;border-radius:50%;border:1px solid #f0c98c;box-shadow:inset 0 -1px 0 #ddae8966}
+/* Constrain the intrinsic PNG inside the clickable bottle, including the portrait-player reset. */
+.zg-sketch-reader .zg-ink-rack > button > img{position:absolute;inset:0;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:640px){
+  .zg-ink-station,.zg-ink-cursor-layer{--zg-quill-height:clamp(110px,28vw,178px)}
+  .zg-sketch-reader .zg-ink-station{right:5px;top:8%}
+}
+
+.zg-story-play-token.is-scene-object > .zg-desk-book-ink {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  pointer-events:none; transform:rotate(var(--object-rotation,0deg));
+}
+
+.zg-story-play-token[data-token-id="linin-desk-crumpled-note"]:not(.is-arriving) > img {
+  filter: drop-shadow(1px 3px 2px #251707aa) drop-shadow(0 0 5px #ffe7ad88);
+}

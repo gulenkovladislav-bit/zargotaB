@@ -1,0 +1,11 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-06",
+  "file": "mothers-table-fantasy-v2.png",
+  "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-8d78d1fa-9687-49d0-9d01-1f502cedb2d7.png",
+  "previousSource": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-937381fe-8789-430e-bd52-a51a5c4b7a96.png",
+  "prompt": "Use case: precise-object-edit. Correct ONLY the physical grounding of the SMALL STRAW HORSE at the middle-right of the tabletop, between the large straw horse and the toy knight. In this image it appears to levitate: its rear legs are missing or bent up and its front feet do not convincingly bear weight. Give this small horse FOUR clearly constructed straw-bundle legs with sensible joints and four flat little straw hooves FIRMLY resting on the SAME wooden tabletop plane. Keep the horse upright, same approximate body position, same size, left-facing head and straw tail. Make both rear legs descend to the tabletop instead of sticking backward horizontally. Add tight dark ambient-contact shadows directly beneath each hoof and a coherent soft cast shadow from the candle at left. No air gap under any supporting foot. It must visibly stand solidly on the tabletop, not on stilts or on an added base. Verify the large horse at left also looks firmly grounded with tiny contact shadows under its existing hooves; do not redesign it. Preserve everything else exactly: the straw knight with sword/shield, the straw wizard with staff and hood, rabbit, bark picture of bird/river/sun, candle, spools, bowl, scissors, scattered straw, table, wall, bed, composition and warm painterly-realistic lighting. No added objects, no added platform, no text. Preserve original landscape dimensions.",
+  "userClarification": "The right horse is missing its hindquarters, not merely contact shadows.",
+  "visualReview": "Completed straw torso and rump, both rear legs and front legs visibly rest on table. Knight, mage, drawing and tabletop composition preserved.",
+  "integration": "Replaced the same referenced asset; no episode/dialogue/marker changes."
+}

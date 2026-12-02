@@ -1,0 +1,30 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-18",
+  "assets": [
+    {
+      "id": "wide-magic",
+      "prompt": "Use case: stylized-concept. Create ONE square 1024x1024 game upgrade illustration, full-bleed, no text, no lettering, no numbers, no border or frame. Match the supplied image as STYLE reference only: grim handmade straw-and-carved-wood tabletop figurines, expressive painterly impasto on coarse burlap, dark brown charcoal ground, muted antique ochre straw and restrained magical highlights. Entire subject fits comfortably inside square, clear readable central action at small card size; keep essential motif away from outer 8 percent and bottom 15 percent. No humans with skin, no metal armor, no cartoon, no glossy 3D, no UI. Subject: expanding spell power. A carved wooden necromancer hand at upper left casts one violet magical pulse into a broad ground circle enclosing exactly three small straw enemy dolls. Branching purple threads simultaneously reach all three dolls, with one luminous central focus and softly expanding concentric shockwave. The enclosed trio and circular area must be immediately readable. Deep violet, small pale violet core, warm ochre straw. A spell-area illustration, not three separate projectiles.",
+      "reference": "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-upgrades-v2/hellfire.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-7cd7a751-d5ea-45aa-b8f9-ab5c0d93bd1b.png"
+    },
+    {
+      "id": "life-drain",
+      "prompt": "Use case: stylized-concept. Create ONE square 1024x1024 game upgrade illustration, full-bleed, no text, no lettering, no numbers, no border or frame. Match the supplied image as STYLE reference only: grim handmade straw-and-carved-wood tabletop figurines, expressive painterly impasto on coarse burlap, dark brown charcoal ground, muted antique ochre straw and restrained magical highlights. Entire subject fits comfortably inside square, clear readable central action at small card size; keep essential motif away from outer 8 percent and bottom 15 percent. No humans with skin, no metal armor, no cartoon, no glossy 3D, no UI. Subject: life siphoning. A sinister crowned straw-and-dark-wood wizard half figure on the right, one skeletal wooden hand extended to a small weakened straw doll at lower left. A single rich violet ribbon pulls a warm pale glowing ember OUT OF the doll INTO the wizard's chest, where damaged straw fibers knit together. Wizard's chest is the bright focal point, siphoning direction clearly into wizard. Very readable curved diagonal composition, atmospheric shadow, no gore, no heart symbol, no fireball.",
+      "reference": "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-upgrades-v2/hellfire.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-ee72bd61-1373-4438-9b66-258f8b4974ce.png"
+    },
+    {
+      "id": "bombard",
+      "prompt": "Use case: stylized-concept. Create ONE square 1024x1024 game upgrade illustration, full-bleed, no text, no lettering, no numbers, no border or frame. Match the supplied image as STYLE reference only: grim handmade straw-and-carved-wood tabletop figurines, expressive painterly impasto on coarse burlap, dark brown charcoal ground, muted antique ochre straw and restrained magical highlights. Entire subject fits comfortably inside square, clear readable central action at small card size; keep essential motif away from outer 8 percent and bottom 15 percent. No humans with skin, no metal armor, no cartoon, no glossy 3D, no UI. Subject: catapult strike. A recognizable miniature wooden catapult with lashed rope joints in upper-left background has launched ONE large rough stone along a visible warm pale arc toward the center foreground. Stone is arriving at a round dusty impact area with two small dark straw wraith figurines, flying wood chips and straw emphasizing area impact. Catapult and stone are legible with uncluttered silhouettes. Warm amber ochre lighting, no violet fire, no modern weapons, no text.",
+      "reference": "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-knight-abilities-v1/inspire.jpg",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-7e066b91-88f1-4a60-ac88-57101cd2364c.png"
+    },
+    {
+      "id": "renewal",
+      "prompt": "Use case: stylized-concept. Create ONE square 1024x1024 game upgrade illustration, full-bleed, no text, no lettering, no numbers, no border or frame. Match the supplied image as STYLE reference only: grim handmade straw-and-carved-wood tabletop figurines, expressive painterly impasto on coarse burlap, dark brown charcoal ground, muted antique ochre straw and restrained magical highlights. Entire subject fits comfortably inside square, clear readable central action at small card size; keep essential motif away from outer 8 percent and bottom 15 percent. No humans with skin, no metal armor, no cartoon, no glossy 3D, no UI. Subject: hope restores the fallen. An upright straw knight with wooden shield stands upper center, palm open with a small white-gold flame of hope. Warm delicate rays spread to three small straw villagers in the foreground: two stand upright strengthening, the third previously collapsed straw doll is visibly rising to its knees with newly bound straw fibers. Protective hopeful resolve in a dark handmade world. White-gold central light, antique ochre, no purple, no banner, no angel wings, no halos, no heart icons. Readable connected group, no clutter.",
+      "reference": "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-knight-abilities-v1/inspire.jpg",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-aadb8075-d387-413a-864f-a3088b3b65f1.png"
+    }
+  ]
+}

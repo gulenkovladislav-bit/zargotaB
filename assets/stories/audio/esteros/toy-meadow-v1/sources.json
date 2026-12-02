@@ -1,0 +1,110 @@
+{
+  "sfx": {
+    "source": "https://opengameart.org/content/80-cc0-rpg-sfx",
+    "author": "rubberduck",
+    "license": "CC0",
+    "sourceArchive": "80-cc0-rpg-sfx pack supplied by root after source-page verification",
+    "files": [
+      {
+        "file": "spell_01.ogg",
+        "sha256": "09821a53c418c5eeeac4fa25bada9d245e822fed302eeeae9ae4151522a45ae5"
+      },
+      {
+        "file": "spell_02.ogg",
+        "sha256": "bf9c48b76921e56aa266172d969a2c08215d6ce0ffae7c3584f23fa05d3f8bd4"
+      },
+      {
+        "file": "spell_fire_03.ogg",
+        "sha256": "2e4edee4ff8d7898198f1ab5213e086965e14a665cb947d53759505e28ddd3e4"
+      },
+      {
+        "file": "spell_fire_07.ogg",
+        "sha256": "bb13cef9c0b0b4ec7f9335c356b14814c88418abd85dd3747cb62469e9ada93f"
+      },
+      {
+        "file": "blade_01.ogg",
+        "sha256": "caf7a7cb9b25cda4bd487c1d12d18b74a34bb18c816fd67277cf3c8d7ef32a3a"
+      },
+      {
+        "file": "blade_02.ogg",
+        "sha256": "c770afec8f62f14d3d082d5437c5cec28e2751d393df645ddd938eabc2588abd"
+      },
+      {
+        "file": "blade_03.ogg",
+        "sha256": "2cd9e6926f4602a4350e703eeae4df520053e290f358ab692632d651ad368a7c"
+      },
+      {
+        "file": "wood_01.ogg",
+        "sha256": "55d4527a1f7d8e158eff0921f7a533340ab6be69a7b9b52fdac7a19b9d8e1cb2"
+      },
+      {
+        "file": "wood_02.ogg",
+        "sha256": "e64b95a1ec7675f28f8837ee4e4e81aa8e5b28e272159a0b3ed124fed037fc4f"
+      },
+      {
+        "file": "wood_03.ogg",
+        "sha256": "64bc25ac915ded78136ef36f71867b08ac462b9178f7db9b461dafaea0a27fdd"
+      },
+      {
+        "file": "wood_04.ogg",
+        "sha256": "bd5dc8469c4f1cb3abff35e2e01b541d4c97d58033f67dfe1c8e3b62ad5350ba"
+      },
+      {
+        "file": "wood_05.ogg",
+        "sha256": "767fbe18abd5c37ced7d9fa86b36862f9680abb79bb0acda448f70850675e7bf"
+      }
+    ]
+  },
+  "music": {
+    "title": "Zack Hemsey - Vengeance (Instrumental)",
+    "file": "vengeance-instrumental.mp3",
+    "source": "User supplied local file /Users/merkov/Downloads/Zack Hemsey - Vengeance (Instrumental).mp3",
+    "sha256": "a8f0e912fd617b3163c8b547a30d3caf970200724ac13f1340c7d9529f30d240",
+    "copyUnmodified": true,
+    "draftLoopSeconds": [
+      0,
+      127
+    ],
+    "crossfadeSeconds": 1,
+    "note": "Local user-supplied material only. No publication or distribution license is asserted. First meadow uses the restrained opening; later climax is reserved for the future finale.",
+    "stageLoops": {
+      "meadow": {
+        "from": 0,
+        "to": 127
+      },
+      "approach": {
+        "from": 128,
+        "to": 278
+      },
+      "village": {
+        "from": 128,
+        "to": 278
+      },
+      "outskirts": {
+        "from": 0,
+        "to": 127
+      }
+    },
+    "playbackClips": [
+      {
+        "file": "vengeance-opening.m4a",
+        "sourceStartSeconds": 0,
+        "sourceEndSeconds": 127,
+        "durationSeconds": 127,
+        "sha256": "b64948e42337200b5fc022a15589d4c0d9e7de4e1b3d85c969de4256bb96f8f6",
+        "processing": "Decoded source segment encoded to AAC 192 kbps, faststart M4A; player crossfades the last second into the next playback."
+      },
+      {
+        "file": "vengeance-village.m4a",
+        "sourceStartSeconds": 128,
+        "sourceEndSeconds": 278,
+        "durationSeconds": 150,
+        "sha256": "465246500d64af48fe9f115a41b41d36dbb6b197a251e49585cee29e1e91d4d3",
+        "processing": "Decoded source segment encoded to AAC 192 kbps, faststart M4A; player crossfades the last second into the next playback."
+      }
+    ]
+  },
+  "talk": {
+    "source": "Original procedural four-pulse formant-like foley in story-toy-audio.js; no actor recording or voice imitation."
+  }
+}

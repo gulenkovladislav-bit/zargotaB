@@ -807,6 +807,50 @@ async function expectCode(operation, code) {
   assert.strictEqual(snapshot.room.combat.order[1].economy.short, 0, 'the selected short action is consumed exactly once');
   await expectCode(() => master.useCombatAction('short', enemyKey), 'combat-action-spent');
 
+  // Bind published-shape bestiary moves, then resolve them against an isolated copy of this encounter.
+  const sourceCode = indexHtml.slice(indexHtml.indexOf('  function sourceSpeed('), indexHtml.indexOf('  var sourcePickerKind='));
+  const sourceContext = {window:{}, w:{}, clamp:(n,min,max) => Math.min(max,Math.max(min,n))};
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'bestiary-starter-encounters.js'), 'utf8'), sourceContext);
+  vm.runInNewContext(sourceCode, sourceContext);
+  const starterPatches = sourceContext.window.ZargotaStarterEncounters.patches;
+  sourceContext.w.beasts = worldData.beasts.filter(b => starterPatches[String(b.id)]).map(b => ({
+    ...b, attacks:starterPatches[String(b.id)].attacks
+  }));
+  const [localized, grapple, save, numeric] = sourceContext.sourceWeaponProfiles([
+    {stat:'Ловкость', toHit:'+3'},
+    {toHit:'1d20 + ЛОВ vs СИЛ цели', damage:'1d6 + 1 колющий'},
+    {toHit:'Спасбросок ЛОВ цели'},
+    {stat:'dex', toHit:2, damageIncludesStat:true}
+  ]);
+  assert.strictEqual(localized.stat, 'dex');
+  assert.strictEqual(grapple.stat, 'dex', 'only the attacker supplies the attack stat');
+  assert.strictEqual(grapple.damageFormula, '1d6+1');
+  assert.strictEqual(save.stat, undefined, 'a target save is not the attack stat');
+  assert.strictEqual(numeric.toHit, 2);
+  assert.strictEqual(numeric.damageIncludesStat, true);
+  for (const [id, move, stat, accuracy, die] of [
+    ['1775678137839.2095', 'Короткий укус', 'dex', 3, '1d4'],
+    ['1775678137839.2095', 'Прыжок из щели', 'dex', 3, '1d6'],
+    ['1775678137839.249', 'Цапнуть за ногу', 'str', 2, '1d6'],
+    ['1775678137839.942', 'Укус за пятку', 'dex', 2, '1d4']
+  ]) {
+    const token = {};
+    sourceContext.applySource(token, sourceContext.findSource({type:'beast', id}), true);
+    const profile = token.weaponProfiles.find(weapon => weapon.name === move);
+    assert.strictEqual(profile.stat, stat, move);
+    assert.strictEqual(profile.toHit, accuracy, move);
+    const session = createSharedFirebase(clone(shared.data));
+    const referee = createClient(session, masterUid, 'master', roomCode);
+    const attacker = session.data.rooms[roomCode].combat.order[1];
+    attacker.stats = token.stats;
+    attacker.weaponProfiles = token.weaponProfiles;
+    const hit = await referee.resolveCombatAttack(heroKey, {weaponId:profile.id}, enemyKey);
+    assert.strictEqual(hit.room.combatEvent.attackTotal, hit.room.combatEvent.attackRoll + accuracy, move);
+    const damage = (await referee.resolveCombatDamage(heroKey, {}, enemyKey)).room.combatEvent;
+    assert.strictEqual(damage.damageFormula, die, move);
+    assert.strictEqual(damage.rawDamage, damage.damageRolls[0], move);
+  }
+
   snapshot = await master.resolveCombatAttack(`member:${playerUid}`, {
     weaponId:'enemy-claw',
     statKey:'str',

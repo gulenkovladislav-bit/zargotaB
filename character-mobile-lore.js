@@ -22,7 +22,7 @@
  function btn(action,label,body,extra){return '<button type="button" data-zgml="'+action+'" aria-label="'+esc(label)+'" '+(extra||'')+'>'+(body||esc(label))+'</button>';}
  function levels(){return [['',t('Не определено','Не визначено')],['wary',t('Настороженность','Настороженість')],['distrust',t('Недоверие','Недовіра')],['dislike',t('Неприязнь','Неприязнь')],['hostile',t('Враждебность','Ворожість')],['hate',t('Ненависть','Ненависть')],['neutral',t('Нейтрально','Нейтрально')],['warm',t('Расположение','Прихильність')],['trust',t('Доверие','Довіра')],['friendship',t('Дружба','Дружба')],['close',t('Близость','Близькість')],['kinship',t('Родство','Спорідненість')]];}
  function relationshipColor(key){return ({wary:'#d7a375',distrust:'#e49361',dislike:'#e27665',hostile:'#e35b72',hate:'#e33939',neutral:'#b3b5b7',warm:'#78cb78',trust:'#42cec1',friendship:'#65b9ee',close:'#659ff1',kinship:'#bb88ec'})[key]||'#a9a4a0';}
- function relationshipBadge(p,editable){var text=esc(levelName(p.relationshipLevel)),extra='class="zgml-relationship-badge" style="--relation-color:'+relationshipColor(p.relationshipLevel)+'"';return editable?btn('relationship',t('Изменить отношения','Змінити стосунки'),text+' <span aria-hidden="true">⌄</span>',extra):'<span '+extra+'>'+text+'</span>';}
+ function relationshipBadge(p,editable){var text=esc(levelName(p.relationshipLevel)),extra='class="zgml-relationship-badge" style="--relation-color:'+relationshipColor(p.relationshipLevel)+'"';return editable?btn('relationship',t('Изменить отношения','Змінити стосунки'),text,extra):'<span '+extra+'>'+text+'</span>';}
  function levelName(key){var found=levels().find(function(x){return x[0]===key;});return found?found[1]:levels()[0][1];}
  function family(x){return (x.family||[]).filter(function(p){return p&&!p.grantTemplateId;});}
  function people(x){x=x||c();return (x.family||[]).concat(x.contacts||[]).filter(function(x){return x&&typeof x==='object';});}
@@ -111,7 +111,7 @@
  function personCard(p){return btn('person',localized(p,'name')||t('Без имени','Без імені'),'<div class="zgml-person-art">'+portrait(p)+'</div><div class="zgml-person-copy"><strong>'+esc(localized(p,'name')||t('Без имени','Без імені'))+'</strong><div class="zgml-person-meta"><small>'+esc(localized(p,'relation'))+'</small>'+relationshipBadge(p,false)+'</div></div>','class="zgml-person zgml-frame" data-life="'+lifeStatus(p)+'" data-key="'+esc(p.id)+'"');}
 
  function unread(entry){if(entry.updatedBy!=='gm')return false;try{return Number(localStorage.getItem('zg-lore-read:'+current+':'+entry.journalId)||0)<Number(entry.updatedAt||entry.createdAt||1);}catch(e){return false;}}
- function recordCard(r){var x=r.entry,k=kind(x),src=k==='note'?art+'handwritten-note-v1.webp':safeImage(x.image||x.art||x.cover)||({announcement:art+'notes.webp',letter:art+'letter.webp',image:'images/map-vtt-2048.webp',place:'images/map-vtt-2048.webp',quest:art+'notes.webp'})[k];return btn('record',localized(x,'title')||kindName(k),(unread(x)?'<span class="zgml-unread">'+t('Новое','Нове')+'</span>':'')+'<div class="zgml-record-art">'+image(src)+'</div><strong>'+esc(localized(x,'title')||kindName(k))+'</strong><small>'+kindName(k)+'</small>','class="zgml-record zgml-frame" data-key="'+esc(r.key)+'"');}
+ function recordCard(r){var x=r.entry,k=kind(x),src=k==='note'?art+'handwritten-note-v1.webp':safeImage(x.image||x.art||x.cover)||({announcement:art+'notes.webp',letter:art+'letter.webp',image:'images/map-vtt-2048.webp',place:'images/map-vtt-2048.webp',quest:art+'notes.webp'})[k];return btn('record',localized(x,'title')||kindName(k),(unread(x)?'<span class="zgml-unread">'+t('Новое','Нове')+'</span>':'')+'<div class="zgml-record-art">'+image(src)+'</div><strong>'+esc(localized(x,'title')||kindName(k))+'</strong><small>'+kindName(k)+'</small>','class="zgml-record zgml-frame" '+(w.ZargotaGmTable?.isOpen()?'draggable="true" ':'')+'data-key="'+esc(r.key)+'"');}
  function empty(){var s=v(),filtered=s.tab==='people'?(s.query.trim()||s.region||s.relation):s.kind;return '<div class="zgml-empty">'+icon(s.tab==='people'?'person':'pen')+'<p>'+(filtered?t('Ничего не найдено','Нічого не знайдено'):s.tab==='people'?t('Здесь появятся ваши знакомства','Тут з’являться ваші знайомства'):t('Сохраните первое письмо или запись','Збережіть перший лист або запис'))+'</p>'+btn(filtered?'reset-filters':'add',filtered?t('Сбросить поиск и фильтры','Скинути пошук і фільтри'):t('Добавить','Додати'),filtered?'':icon('plus')+' '+t('Добавить','Додати'))+'</div>';}
  function grid(){var s=v(),all=list(),size=4,count=Math.max(1,Math.ceil(all.length/size));s.page=Math.min(s.page,count-1);return '<div class="zgml-cards '+(s.tab==='people'?'zgml-people':'zgml-records')+'">'+(all.length?all.slice(s.page*size,(s.page+1)*size).map(s.tab==='people'?personCard:recordCard).join(''):empty())+'</div><footer class="zgml-pages">'+btn('prev',t('Назад','Назад'),'‹',s.page?'':'disabled')+'<span aria-live="polite">'+(s.page+1)+' / '+count+'</span>'+btn('next',t('Далее','Далі'),'›',s.page<count-1?'':'disabled')+'</footer>';}
  function markup(){var s=v(),x=c(),renown=Math.max(fameValue(x,'fameMundo'),fameValue(x,'fameZargoty'));return '<section class="zgml-sheet" data-zg-i18n-skip data-renown="'+renown+'" style="'+renownStyle(x)+'"><header class="zgml-header">'+btn('back',t('Назад','Назад'),'‹')+'<h1>'+t('Лор','Лор')+'</h1>'+btn('menu',t('Меню персонажа','Меню персонажа'),'⋯')+'</header><nav class="zgml-tabs" aria-label="'+t('Разделы лора','Розділи лору')+'">'+[['about',t('Обо мне','Про мене')],['people',t('Люди','Люди')],['letters',t('Письма','Листи')]].map(function(a){return btn('tab',a[1],esc(a[1]),'data-tab="'+a[0]+'" aria-pressed="'+(s.tab===a[0])+'"');}).join('')+'</nav><div class="zgml-content '+(s.tab==='about'?'is-about':'')+'">'+(s.tab==='about'?about():tools()+'<div class="zgml-results">'+grid()+'</div>')+'</div></section>';}
@@ -182,7 +182,7 @@
    (localized(p,'knownInfo')?'<section class="zgml-person-known"><h3>'+t('Известно','Відомо')+'</h3>'+paragraphs(localized(p,'knownInfo'))+'</section>':'')+
    '<div class="zgml-person-note'+(!note?' is-empty':'')+'">'+btn('person-note',t('Редактировать личную заметку','Редагувати особисту нотатку'),icon('pen'),'class="zgml-note-pencil"')+(note?paragraphs(note):'')+'</div></div>'+
    '<details><summary>'+t('Управление контактом','Керування контактом')+'</summary>'+btn('edit-person',t('Редактировать','Редагувати'))+btn('remove-person',t('Удалить связь','Видалити зв’язок'))+'</details>');
-  var d=document.getElementById('zgml-dialog');d.classList.add('zgml-contact-dialog');
+  var d=document.getElementById('zgml-dialog');d.classList.add('zgml-contact-dialog');if(w.ZargotaGmTable?.isOpen()||w.matchMedia('(min-width:900px)').matches)d.classList.add('is-desktop-contact');
   // Existing life-state controls remain available in the settings menu.
   var menu=d.querySelector('.zgml-settings-content');if(menu){menu.insertAdjacentHTML('beforeend',btn('life-picker',t('Изменить статус','Змінити статус'),lifeBadge(p)+' ⌄','class="zgml-life-open" aria-expanded="false"')+'<p class="zgml-life-error" role="alert"></p><div class="zgml-life-options" hidden></div>');}
  }
@@ -207,9 +207,36 @@
  function zoomTree(delta){var viewport=document.querySelector('.zgml-tree-scroll'),canvas=viewport&&viewport.querySelector('.zgml-tree');if(!canvas)return;var state=v().tree,old=state.scale,next=Math.max(.65,Math.min(1.5,Math.round((old+delta)*100)/100)),cx=(viewport.scrollLeft+viewport.clientWidth/2)/old,cy=(viewport.scrollTop+viewport.clientHeight/2)/old;state.scale=next;canvas.style.zoom=next;viewport.scrollLeft=cx*next-viewport.clientWidth/2;viewport.scrollTop=cy*next-viewport.clientHeight/2;rememberTree();updateTreeZoomButtons();}
  function bindTreePan(viewport){var drag=null,suppressClick=false;viewport.addEventListener('pointerdown',function(e){if(e.button!==0||e.isPrimary===false)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,moved:false};});viewport.addEventListener('pointermove',function(e){if(!drag||drag.id!==e.pointerId)return;var dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;if(!drag.moved){drag.moved=true;viewport.setPointerCapture(e.pointerId);viewport.classList.add('is-dragging');}e.preventDefault();viewport.scrollLeft=drag.left-dx;viewport.scrollTop=drag.top-dy;});function finish(e){if(!drag||e.pointerId!==drag.id)return;if(drag.moved)suppressClick=true;drag=null;viewport.classList.remove('is-dragging');rememberTree();setTimeout(function(){suppressClick=false;},0);}viewport.addEventListener('pointerup',finish);viewport.addEventListener('pointercancel',finish);viewport.addEventListener('click',function(e){if(suppressClick){e.preventDefault();e.stopPropagation();}},true);viewport.addEventListener('scroll',rememberTree,{passive:true});}
  function recordByKey(key){return records().find(function(r){return r.key===String(key);});}
+ document.addEventListener('dragstart',function(ev){
+  var card=ev.target.closest('.zg-gm-sheet-host .zgml-record[draggable="true"]');
+  if(!card)return;
+  var r=recordByKey(card.dataset.key);if(!r){ev.preventDefault();return;}
+  var doc=structuredClone(r.entry),label=doc.title||kindName(kind(doc));
+  ['id','journalId','createdAt','updatedAt','updatedBy','grantTemplateId','deletedAt'].forEach(function(k){delete doc[k];});
+  w.ZargotaTableObjects.beginSheetDrag(ev,current,null,{_special:'document',label:label,labelUk:doc.titleUk,
+   document:doc,iconPath:card.querySelector('img')?.getAttribute('src')||art+'notes.webp'},{unit:'manual',duration:0});
+ });
+ function canRemoveRecord(r){return r&&(r.entry.updatedBy!=='gm'||canMaster());}
+ function confirmRecord(key){
+  var record=recordByKey(key);if(!canRemoveRecord(record))return;
+  draft={type:'remove-record',key:key};
+  dialog(t('Удалить запись?','Видалити запис?'),'<p>'+esc(localized(record.entry,'title')||kindName(kind(record.entry)))+'</p>'+btn('close',t('Отмена','Скасувати'))+btn('confirm-delete',t('Удалить','Видалити')));
+ }
+ document.addEventListener('contextmenu',function(event){
+  if(!c()||v().tab!=='letters'||!event.target.closest('.zgml-results'))return;
+  event.preventDefault();event.stopPropagation();
+  var card=event.target.closest('[data-zgml="record"]');
+  if(card){confirmRecord(card.dataset.key);return;}
+  var removable=list().filter(canRemoveRecord);if(!removable.length)return;
+  draft={type:'select-record'};
+  dialog(t('Какую запись удалить?','Який запис видалити?'),removable.map(function(r){
+   var name=localized(r.entry,'title')||kindName(kind(r.entry));
+   return btn('choose-remove-record',name,esc(name),'data-key="'+esc(r.key)+'"');
+  }).join(''));
+ });
  function editRecord(key){var r=recordByKey(key),x=r?r.entry:{};if(x.updatedBy==='gm'&&!canMaster())return;draft={type:'record',key:key,field:r&&r.field,image:safeImage(x.image||x.art||x.cover)};form(r?t('Изменить запись','Змінити запис'):t('Новая запись','Новий запис'),(r&&r.field?'':field('title',t('Заголовок','Заголовок'),x.title)+select('kind',t('Тип','Тип'),(['note','letter','place','image'].concat(x.kind&&['note','letter','place','image'].indexOf(x.kind)<0?[x.kind]:[])).map(function(k){return [k,kindName(k)];}),x.kind||'note')+upload())+field('text',t('Текст','Текст'),x.text,true));}
  function recordMarkup(x){if(isFolded(x))return foldedDocument(x);var src=safeImage(x.image||x.art||x.cover);return (src?btn('zoom',t('Открыть изображение','Відкрити зображення'),image(src),'class="zgml-entry-image" data-image="'+esc(src)+'"'):'<div class="zgml-paper-symbol">'+(kind(x)==='letter'?'<span class="zgml-letter-seal" aria-hidden="true"></span>':image(art+(kind(x)==='note'?'handwritten-note-v1.webp':'notes.webp')))+'</div>')+'<article class="zgml-document paper-'+(['dark','gray'].includes(x.paper)?x.paper:'parchment')+' kind-'+kind(x)+'">'+(x.sender?'<small>'+esc(x.sender)+'</small>':'')+'<p class="zgml-entry-text">'+esc(localized(x,'text'))+'</p></article>';}
- function isFolded(x){return ['letter','note'].includes(kind(x));}
+ function isFolded(x){return ['letter','note','announcement'].includes(kind(x));}
  function paperText(entry,field){
   var uk=t('ru','uk')==='uk',preferred=entry[uk?field+'Uk':field],fallback=entry[uk?field:field+'Uk'];
   return title(String(preferred||'').trim()||String(fallback||'').trim());
@@ -217,9 +244,51 @@
  function foldedDocument(x){
   var src=safeImage(x.image||x.art||x.cover),paper=['dark','gray'].includes(x.paper)?x.paper:'parchment';
   var attachment=src?btn('zoom',t('Открыть изображение','Відкрити зображення'),image(src),'class="zgml-entry-image" data-image="'+esc(src)+'"'):'';
-  return '<div class="zgml-note-stage"><article class="zgml-note-leaf paper-'+paper+'"><div class="zgml-note-writing"><h3>'+esc(paperText(x,'title')||kindName(kind(x)))+'</h3>'+attachment+'<p>'+esc(paperText(x,'text')||t('В документе пока нет текста.','У документі поки немає тексту.'))+'</p>'+(x.sender?'<footer>'+esc(x.sender)+'</footer>':'')+'</div></article><div class="zgml-note-parcel" aria-hidden="true">'+image(art+(kind(x)==='letter'?'letter.webp':kind(x)==='note'?'handwritten-note-v1.webp':'notes.webp'))+'</div></div>';
+  var type=kind(x),heading=paperText(x,'title')||kindName(type),body=paperText(x,'text');
+  var poster=type==='announcement'&&src,signature=x.sender?'<footer>'+esc(x.sender)+'</footer>':'';
+  var writing=poster?'<img class="zgml-poster-art" src="'+esc(src)+'" alt="'+esc(heading)+'">'+(body||signature?'<div class="zgml-poster-caption"><p>'+esc(body)+'</p>'+signature+'</div>':''):'<h3>'+esc(heading)+'</h3>'+attachment+'<p>'+esc(body||t('В документе пока нет текста.','У документі поки немає тексту.'))+'</p>'+signature;
+  var parcel=type==='letter'?'<span class="zgml-sealed-envelope">'+'<i class="zgml-inner-pocket"></i><i class="zgml-folded-insert"></i>'+image(art+'bare-envelope.webp','zgml-envelope-base')+image(art+'bare-envelope.webp','zgml-envelope-lid')+
+   '<i class="zgml-linen-wrap"></i>'+
+
+   ['left','right','chip'].map(piece=>image(art+'raven-wax.webp','zgml-wax '+piece)).join('')+'</span>':image(art+(kind(x)==='note'?'handwritten-note-v1.webp':'notes.webp'));
+  return '<div class="zgml-note-stage kind-'+type+'"><article class="zgml-note-leaf paper-'+paper+(poster?' zgml-poster':'')+'"><div class="zgml-note-writing">'+writing+'</div></article><div class="zgml-note-parcel" aria-hidden="true">'+parcel+'</div></div>';
  }
- function showRecord(key){var r=recordByKey(key);if(!r)return;try{w.ZargotaSound?.playerDeliveryReceived?.();}catch(_){}var x=r.entry,src=safeImage(x.image||x.art||x.cover);try{localStorage.setItem('zg-lore-read:'+current+':'+x.journalId,String(x.updatedAt||x.createdAt||1));}catch(e){}refresh(true);draft={type:'record-detail',key:key};dialog(localized(x,'title')||kindName(kind(x)),recordMarkup(x)+((x.updatedBy!=='gm'||canMaster())?'<details><summary>'+t('Действия','Дії')+'</summary>'+btn('edit-record',t('Редактировать','Редагувати'))+btn('remove-record',t('Удалить','Видалити'))+'</details>':''));var opened=document.getElementById('zgml-dialog');if(opened){if(isFolded(x))opened.classList.add('zgml-folded-reader');opened.classList.add('zgml-opening',kind(x)==='letter'?'zgml-opening-letter':kind(x)==='place'?'zgml-opening-map':'zgml-opening-note');}}
+ function showMapImage(entry,src){
+  var title=localized(entry,'title')||t('Карта','Карта');
+  var surface='<span class="zgml-map-surface">'+image(src)+'</span>';
+  var folds=['left','right'].map(function(side){return '<span aria-hidden="true" class="zgml-map-wing wing-'+side+'">'+surface+'</span>';}).join('');
+  dialog(title,'<div class="zgml-map-stage"><div class="zgml-map-paper"><div class="zgml-map-fold">'+surface+folds+'</div></div></div>',true);
+  var viewer=document.getElementById('zgml-dialog');
+  viewer.classList.add('zgml-map-viewer');
+  viewer.querySelector('header').insertAdjacentHTML('afterbegin',btn('return-record',t('Описание карты','Опис карти'),'ⓘ'));
+  var stage=viewer.querySelector('.zgml-map-stage'), paper=stage.firstElementChild;
+  var points=new Map(),scale=1,x=0,y=0;
+  function gesture(){
+   var [a,b]=points.values();return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:{x:a.x,y:a.y,d:0};
+  }
+  function move(previous,next,factor){
+   var rect=stage.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+   var newScale=Math.max(1,Math.min(5,scale*factor)),ratio=newScale/scale;
+   var limitX=Math.max(0,(paper.offsetWidth*newScale-rect.width)/2),limitY=Math.max(0,(paper.offsetHeight*newScale-rect.height)/2);
+   x=Math.max(-limitX,Math.min(limitX,next.x-cx-(previous.x-cx-x)*ratio));
+   y=Math.max(-limitY,Math.min(limitY,next.y-cy-(previous.y-cy-y)*ratio));
+   scale=newScale;paper.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+  }
+  stage.onpointerdown=function(e){
+   if(e.button!==0||points.size>=2)return;
+   stage.setPointerCapture(e.pointerId);points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  };
+  stage.onpointermove=function(e){
+   if(!points.has(e.pointerId))return;
+   var previous=gesture();points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   var next=gesture();move(previous,next,previous.d?next.d/previous.d:1);
+  };
+  stage.onlostpointercapture=stage.onpointerup=stage.onpointercancel=function(e){points.delete(e.pointerId);};
+  stage.onwheel=function(e){e.preventDefault();var at={x:e.clientX,y:e.clientY};move(at,at,Math.exp(-e.deltaY*.002));};
+  stage.onkeydown=function(e){if(['+','=','-'].includes(e.key)){e.preventDefault();var r=stage.getBoundingClientRect(),at={x:r.left+r.width/2,y:r.top+r.height/2};move(at,at,e.key==='-'?.8:1.25);}};
+  stage.tabIndex=0;
+ }
+ function showRecord(key,details){var r=recordByKey(key);if(!r)return;try{w.ZargotaSound?.[kind(r.entry)==='letter'?'letterOpened':'playerDeliveryReceived']?.();}catch(_){}var x=r.entry,src=safeImage(x.image||x.art||x.cover);try{localStorage.setItem('zg-lore-read:'+current+':'+x.journalId,String(x.updatedAt||x.createdAt||1));}catch(e){}refresh(true);draft={type:'record-detail',key:key};if(kind(x)==='place'&&src&&!details){showMapImage(x,src);return;}dialog(localized(x,'title')||kindName(kind(x)),recordMarkup(x)+((x.updatedBy!=='gm'||canMaster())?'<details><summary>'+t('Действия','Дії')+'</summary>'+btn('edit-record',t('Редактировать','Редагувати'))+btn('remove-record',t('Удалить','Видалити'))+'</details>':''));var opened=document.getElementById('zgml-dialog');if(opened){if(isFolded(x))opened.classList.add('zgml-folded-reader');opened.classList.add('zgml-opening',kind(x)==='letter'?'zgml-opening-letter':kind(x)==='place'?'zgml-opening-map':'zgml-opening-note');}}
  function showPath(){var p=c().narrativePath||{};dialog(p.title||t('Путь ещё не определён','Шлях ще не визначено'),'<div class="zgml-path-detail">'+icon('road')+'</div><p>'+esc(p.description||t('Здесь появится путь, который определит мастер.','Тут з’явиться шлях, який визначить майстер.'))+'</p><h3>'+t('Особенности и развитие','Особливості та розвиток')+'</h3><p>'+esc(p.development||t('Условия и игровые эффекты пока не заданы.','Умови та ігрові ефекти поки не задані.'))+'</p>'+(canMaster()?btn('edit-path',t('Настроить путь','Налаштувати шлях')):''));}
  async function persist(){var result=await w.saveChars({reason:'character-mobile-lore'});if(result&&result.ok===false)throw Error('save');refresh();}
  document.addEventListener('click',function(ev){var b=ev.target.closest('[data-zgml]');if(!b||!c())return;var a=b.dataset.zgml,s=v(),key=b.dataset.key;
@@ -231,7 +300,7 @@
   }
   else if(a==='reset-filters'){s.query='';s.region='';s.relation='';s.kind='';s.page=0;refresh();}
   else if(a==='remove-image'&&draft){draft.image='';draft.imageRemoved=true;draft.uploadToken={};draft.loading=false;var file=document.querySelector('[data-zgml-upload]');if(file){file.value='';file.nextElementSibling.textContent='';}refreshUpload();}
-  else if(a==='return-record'&&draft)showRecord(draft.key);
+  else if(a==='return-record'&&draft)showRecord(draft.key,true);
   else if(a==='filters')filterDialog();
   else if(a==='filter-choice'&&draft?.type==='filters'){
    s[b.dataset.filter]=b.dataset.value;s.page=0;
@@ -250,10 +319,12 @@
   else if((a==='fame-plus'||a==='fame-minus')&&draft&&draft.type==='fame'&&!draft.saving&&canMaster()){draft.value=Math.max(0,Math.min(8,draft.value+(a==='fame-plus'?1:-1)));fameDialog();document.querySelector('[data-zgml="'+a+'"]')?.focus({preventScroll:true});}
   else if(a==='fame-save')saveFame();
   else if(a==='path')showPath();else if(a==='edit-path'&&canMaster()){var p=c().narrativePath||{};draft={type:'path'};form(t('Путь персонажа','Шлях персонажа'),field('title',t('Название пути','Назва шляху'),p.title)+field('description',t('История пути','Історія шляху'),p.description,true)+field('development',t('Особенности, условия и развитие','Особливості, умови та розвиток'),p.development,true));}
-  else if(a==='remove-person'||a==='remove-record'){draft={type:a,key:draft.key};dialog(t('Удаление','Видалення'),'<p>'+t('Удалить эту запись?','Видалити цей запис?')+'</p>'+btn('close',t('Отмена','Скасувати'))+btn('confirm-delete',t('Удалить','Видалити')));}
+  else if(a==='choose-remove-record')confirmRecord(key);
+  else if(a==='remove-record')confirmRecord(draft.key);
+  else if(a==='remove-person'){draft={type:a,key:draft.key};dialog(t('Удаление','Видалення'),'<p>'+t('Удалить эту запись?','Видалити цей запис?')+'</p>'+btn('close',t('Отмена','Скасувати'))+btn('confirm-delete',t('Удалить','Видалити')));}
   else if(a==='confirm-delete'){if(draft.type==='remove-person'){var p=people().find(function(x){return String(x.id)===String(draft.key);});var field=(c().contacts||[]).includes(p)?'contacts':'family';c()[field]=c()[field].filter(function(x){return x!==p;});(c().family||[]).forEach(function(x){if(String(x.parentId)===String(draft.key))x.parentId=p&&p.parentId||'root';});}else{var r=recordByKey(draft.key);if(r){if(r.field)c()[r.field]='';else if(r.entry.updatedBy!=='gm'||canMaster()){r.entry.deletedAt=Date.now();r.entry.updatedAt=Date.now();}else return;}}persist().then(close).catch(function(){dialog(t('Не сохранено','Не збережено'),'<p>'+t('Не удалось сохранить. Изменения остаются в памяти; попробуйте ещё раз.','Не вдалося зберегти. Зміни залишаються в пам’яті; спробуйте ще раз.')+'</p>'+btn('retry-save',t('Повторить сохранение','Повторити збереження')));});}
   else if(a==='retry-save')persist().then(close).catch(function(){});
-  else if(a==='zoom'){dialog(t('Изображение','Зображення'),'<div class="zgml-zoom-tools">'+btn('return-record',t('К записи','До запису'),'‹ '+t('К записи','До запису'))+btn('zoom-out',t('Уменьшить','Зменшити'),'−')+btn('zoom-in',t('Увеличить','Збільшити'),'+')+'</div><div class="zgml-image-scroll">'+image(b.dataset.image)+'</div>',true);}
+  else if(a==='zoom'){var mapRecord=draft&&recordByKey(draft.key);if(mapRecord&&kind(mapRecord.entry)==='place'){showMapImage(mapRecord.entry,b.dataset.image);return;}dialog(t('Изображение','Зображення'),'<div class="zgml-zoom-tools">'+btn('return-record',t('К записи','До запису'),'‹ '+t('К записи','До запису'))+btn('zoom-out',t('Уменьшить','Зменшити'),'−')+btn('zoom-in',t('Увеличить','Збільшити'),'+')+'</div><div class="zgml-image-scroll">'+image(b.dataset.image)+'</div>',true);}
   else if(a==='zoom-in'||a==='zoom-out'){var img=document.querySelector('.zgml-image-scroll img'),scale=Math.max(1,Math.min(4,Number(img.dataset.scale||1)+(a==='zoom-in'?.5:-.5)));img.dataset.scale=scale;img.style.width=scale*100+'%';img.style.maxWidth='none';}
  });
  document.addEventListener('input',function(ev){if(ev.target.matches('[data-zgml-search]')){v().query=ev.target.value;v().page=0;refresh(true);}});
@@ -286,7 +357,18 @@
  });
  document.addEventListener('load',function(ev){var img=ev.target;if(img.matches&&img.matches('.zgml-fame-art')){fameImages[img.getAttribute('src')]=true;img.parentElement.classList.add('has-art');}},true);
  document.addEventListener('error',function(ev){var img=ev.target;if(img.matches&&img.matches('.zgml-fame-art')){fameImages[img.getAttribute('src')]=false;img.hidden=true;img.parentElement.classList.remove('has-art');}},true);
- document.addEventListener('zargota:localechange',function(){if(!c())return;refresh();if(draft&&!draft.saving){if(draft.type==='tree')tree();else if(draft.type==='story-view')showStory();else if(draft.type==='person-detail')showPerson(draft.key,draft.fromTree);}var viewer=document.getElementById('zgml-art-viewer');if(viewer){w.ZargotaMobileSheet.updateMarkup(viewer,artMarkup());}});
- document.addEventListener('DOMContentLoaded',function(){var entry=w.ZG_APP_CHANGELOG?.[0];if(entry){entry.notes+=' Отрицательные и положительные отношения разделены по колонкам. Выбор отношений компактный: портрет и описание временно сворачиваются, после выбора возвращаются.';entry.notesUk+=' Негативні та позитивні стосунки розділено за колонками. Вибір стосунків компактний: портрет і опис тимчасово згортаються, після вибору повертаються.';entry.notes+=' Карточки людей: крупный портрет, последнее известное место и цветные отношения, изменяемые мастером. Пустая личная заметка свёрнута до карандаша.';entry.notesUk+=' Картки людей: великий портрет, останнє відоме місце й кольорові стосунки, які змінює майстер. Порожню особисту нотатку згорнуто до олівця.';}});
+ function refreshOpenPaper(){
+  var dialog=document.getElementById('zgml-dialog'),writing=dialog?.querySelector('.zgml-note-writing');
+  var entry=recordByKey(draft.key)?.entry;
+  if(!writing||!entry)return;
+  var heading=paperText(entry,'title')||kindName(kind(entry));
+  dialog.querySelector('#zgml-dialog-title').textContent=heading;
+  dialog.querySelector('[data-zgml="close"]').setAttribute('aria-label',t('Закрыть','Закрити'));
+  var template=document.createElement('template');
+  template.innerHTML=foldedDocument(entry);
+  writing.replaceChildren(...template.content.querySelector('.zgml-note-writing').childNodes);
+ }
+ document.addEventListener('zargota:localechange',function(){if(!c())return;refresh();if(draft&&!draft.saving){if(draft.type==='record-detail')refreshOpenPaper();else if(draft.type==='tree')tree();else if(draft.type==='story-view')showStory();else if(draft.type==='person-detail')showPerson(draft.key,draft.fromTree);}var viewer=document.getElementById('zgml-art-viewer');if(viewer){w.ZargotaMobileSheet.updateMarkup(viewer,artMarkup());}});
+ document.addEventListener('DOMContentLoaded',function(){var entry=w.ZG_APP_CHANGELOG?.[0];if(entry){entry.notes+=' Записки раскрываются в центре экрана со звуком бумаги. В списке людей оставлены имя, роль и крупная метка отношений; описание и разделительная линия убраны; открытая карточка на компьютере стала компактнее, выбор отношений — кнопкой без стрелки.';entry.notesUk+=' Нотатки розгортаються в центрі екрана зі звуком паперу. У списку людей залишено ім’я, роль і велику позначку стосунків; опис і розділювальну лінію прибрано; відкрита картка на комп’ютері стала компактнішою, вибір стосунків — кнопкою без стрілки.';entry.notes+=' Отрицательные и положительные отношения разделены по колонкам. Выбор отношений компактный: портрет и описание временно сворачиваются, после выбора возвращаются.';entry.notesUk+=' Негативні та позитивні стосунки розділено за колонками. Вибір стосунків компактний: портрет і опис тимчасово згортаються, після вибору повертаються.';entry.notes+=' Карточки людей: крупный портрет, последнее известное место и цветные отношения, изменяемые мастером. Пустая личная заметка свёрнута до карандаша.';entry.notesUk+=' Картки людей: великий портрет, останнє відоме місце й кольорові стосунки, які змінює майстер. Порожню особисту нотатку згорнуто до олівця.';}});
  w.ZargotaMobileLore={previewMarkup:recordMarkup,render:render,setActive:active,refresh:refresh};
 })(window);

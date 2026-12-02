@@ -1,0 +1,9 @@
+{
+  "source": "https://opengameart.org/content/heartbeat-sounds",
+  "download": "https://opengameart.org/sites/default/files/heartbeat_fast_0.wav",
+  "author": "bart",
+  "license": "CC0",
+  "processing": "Float32 to PCM16; peak capped at -12 dBFS, original lower level retained; original loop duration preserved",
+  "duration": 1.1250113378684807,
+  "gain": 1
+}

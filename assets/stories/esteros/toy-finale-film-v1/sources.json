@@ -1,0 +1,102 @@
+{
+  "status": "integrated local finale; new authored soul rupture sequence approved 2026-11-20; prose remains editable",
+  "source": "User-provided final artwork and storyboard, 2026-11-20",
+  "images": [
+    {
+      "id": "01",
+      "source": "/Users/merkov/Downloads/3d57b97d-ad92-4152-a08e-a77b65505c94.png",
+      "file": "images/01.png",
+      "sha256": "d85427101ca53c37c87facf2b378a4953ccc4c5e0bf9bc5d4d7e53e62671f54b"
+    },
+    {
+      "id": "02",
+      "source": "/Users/merkov/Downloads/Соломенный воин среди огненного поля.png",
+      "file": "images/02.png",
+      "sha256": "5758a562f836d91940a1653725eb1cfb9cab8c551c58df31eb0d2d03b430acaa"
+    },
+    {
+      "id": "03",
+      "source": "/Users/merkov/Downloads/760176C8-0339-4E88-AB40-50FFB0AA34B2.PNG",
+      "file": "images/03.png",
+      "sha256": "515f42b49415423011a7d7e3ba6475a66a49d12ad3a680dca441dd7dee43441b"
+    },
+    {
+      "id": "04",
+      "source": "/Users/merkov/Downloads/26093346-9DA0-4940-BC94-7B790490A822.PNG",
+      "file": "images/04.png",
+      "sha256": "a5ce7729564fee3944457f7700218b8f5152823a3ef46c87510e2cca012578e0"
+    },
+    {
+      "id": "05",
+      "source": "/Users/merkov/Downloads/9BE402BE-044D-4275-BD26-CE9D3529A6D1.PNG",
+      "file": "images/05.png",
+      "sha256": "e7b53aea05cdbbabcc44e3f7686248eaede2be5bad1e5c4537345e7d6b603a10"
+    },
+    {
+      "id": "06",
+      "source": "/Users/merkov/Downloads/27028EF8-0A14-4EF1-B134-8ABA1758D077.PNG",
+      "file": "images/06.png",
+      "sha256": "0e8d56f62c22c3cdcf2768bbb1c913799b832a7e83691b8308c4db1d8564e532"
+    },
+    {
+      "id": "07",
+      "source": "/Users/merkov/Downloads/A4BB04E8-1DE7-43EA-BC9F-25A30ED89ECA.PNG",
+      "file": "images/07.png",
+      "sha256": "8ec0eb344da2d0ddb1eca88770e0cefb86427e6dd233750bd8af56f8e51461af"
+    },
+    {
+      "id": "08",
+      "source": "/Users/merkov/Downloads/Деревянные тени в огненном тумане.png",
+      "file": "images/08.png",
+      "sha256": "b0619a0d943d2bf13efb74f4d8be9ddf7467922c9757b60e04b8522577640b92"
+    },
+    {
+      "id": "09",
+      "source": "/Users/merkov/Downloads/Некромант среди огненной деревни.png",
+      "file": "images/09.png",
+      "sha256": "c11d1c09e04cc13a84098d90536001026ff2e11a65c4d00a8796925812fbd3fa"
+    },
+    {
+      "id": "10",
+      "source": "/Users/merkov/Downloads/Соломенный король в огненном дыму.png",
+      "file": "images/10.png",
+      "sha256": "79328c22ac509dc430f0efa28195eb0e5eef28c4b1a8da09befe3636efc90c0e"
+    },
+    {
+      "id": "11",
+      "source": "/Users/merkov/Downloads/Безликий дух в огненном венце.png",
+      "file": "images/11.png",
+      "sha256": "a75031c8514f613ea5159dd070092ef17fa4fe2014d9b01dbac14df484f0aaaf"
+    },
+    {
+      "id": "12",
+      "source": "/Users/merkov/Downloads/Сумеречный удар огненного меча.png",
+      "file": "images/12.png",
+      "sha256": "a1aa9e4a3b3e3efb6accb44b380080e4b4277dd51a9ce715effa24e6ef718ba7"
+    },
+    {
+      "id": "impact-v2",
+      "file": "impact-v2.png",
+      "source": "User-supplied Удар по расколотой короне.png, 2026-11-20",
+      "sha256": "b1d25a86a0358db32a30c2231703d4975b925f19554189ad9dc40aed944a2906"
+    },
+    {
+      "id": "soul-rupture",
+      "file": "soul-rupture.png",
+      "source": "Built-in imagegen, 2026-11-20; dark painterly twig effigy, violet chest fissure and soul threads; no text",
+      "sha256": "5830b766681f19918cafebe565f83829e3f24599296316bba8f4086048a5d7a9"
+    }
+  ],
+  "music": {
+    "loop": "loop.wav",
+    "loopSeconds": 1.45170068,
+    "release": "assets/stories/audio/esteros/toy-meadow-v1/vengeance-instrumental.mp3",
+    "source": "assets/stories/audio/esteros/toy-meadow-v1/vengeance-instrumental.mp3",
+    "sourceStartSeconds": 280,
+    "impactSeconds": 5,
+    "sourceImpactSeconds": 285,
+    "durationSeconds": 113.430167,
+    "ending": "Continues at reduced gain through bedside; fade on end title"
+  },
+  "entry": "toy-stage-test.html#stage=4&lang=ru&role=wizard"
+}

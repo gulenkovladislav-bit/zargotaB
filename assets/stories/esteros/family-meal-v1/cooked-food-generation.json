@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-06",
+  "prompt": "Production game sprite atlas, transparent background, exactly FIVE separate small cooked-food garnishes evenly spaced in ONE horizontal row across a very wide 5:1 canvas. Five equal square cells, each object wholly within its cell, generous transparent margins, no overlap. Order left to right: 1 three slender whole boiled marsh roots, unbroken long tapered soft tan roots, no leafy tops; 2 one peeled cooked small white egg cut into two pale halves with dull yolk, NO shell; 3 two tiny pieces of boiled mussel meat, NO shells; 4 a small coil of boiled earthworms, dark brown soft thin strands; 5 three softened dark berries with a slight dark purple stain, NO stems and NO branch. These are scarce poor peasant soup ingredients, tiny modest morsels, desaturated subdued colors. Orthographic top view, painterly photorealistic dark medieval fantasy game assets, dim warm amber light from upper left. Actual transparent alpha, no bowl, no soup surface, no table, no text, no labels, no borders. All five groups same natural scale. Wide composition, single horizontal five-cell sprite sheet.",
+  "source": "exec-58f633db-e7fd-4cd5-b916-fa627fde2889.png",
+  "layout": "Five equal horizontal cells; 2172x724, crop centrally in CSS"
+}

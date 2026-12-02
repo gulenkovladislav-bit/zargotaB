@@ -14,3 +14,8 @@
 .zg-gold-cursor[data-mode=unknown] .zg-cursor-badge,.zg-gold-cursor[data-mode=blocked] .zg-cursor-cross,.zg-gold-cursor[data-mode=inspect] .zg-cursor-glass{animation:zg-cursor-in .16s ease-out;transform-origin:center}
 @keyframes zg-cursor-in{from{opacity:.2;scale:.8}to{opacity:1;scale:1}}
 @media(prefers-reduced-motion:reduce){.zg-gold-cursor *{animation:none!important}}
+
+@media(pointer:fine){
+  .zg-story-player.uses-desk-cursor,.uses-desk-cursor .zg-story-world-wrap{cursor:var(--desk-arrow)}
+  .uses-desk-cursor:not(.in-dialogue) :is(.can-inspect-desk-object,.is-hotspot,[data-token-id="linin-desk-crumpled-note"]){cursor:var(--desk-inspect)}
+}

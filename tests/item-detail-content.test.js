@@ -45,7 +45,7 @@ const armory=require('../data.json').armoryItems;
 const personalIds=['imnmnzd94c3k','imo64qkapzvd','imrxoaiz2swy','imrxokx3u57b','imrxomcjft6f','imrxqcnk19m7','imrxqdtf4d9t'];
 for(const id of personalIds){
  const original=armory.find(x=>x.id===id),view=api.resolve(original);
- assert.ok(view.image.startsWith('images/items/personal/'));
+ assert.ok(view.image.startsWith(id==='imrxoaiz2swy'?'images/items/personal/':'images/ui/item-icons/campaign-oil-v1/'));
  assert.ok(require('fs').existsSync(require('path').join(__dirname,'..',view.image)));
  for(const key of ['name','description','displayType'])assert.ok(view[key]&&view[key+'Uk']);
  for(const key of ['damageFormula','acBonus','charges','slot','category'])assert.strictEqual(view[key],original[key]);

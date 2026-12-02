@@ -1,0 +1,69 @@
+.zg-toy-campaign,.zg-toy-campaign *{box-sizing:border-box}
+.zg-toy-campaign{position:absolute;inset:0;z-index:110;background:#15120c center/cover no-repeat;isolation:isolate;overflow:hidden}
+.zg-toy-campaign>.zg-toy-stage{position:absolute;inset:0}
+.zg-toy-upgrades{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,2vh,18px);padding:24px;color:#e4c98f;background:rgba(12,10,8,.91);overflow:auto;font-family:Georgia,serif}
+.zg-toy-upgrades h2{font:normal clamp(22px,3vw,38px) Georgia,serif;margin:0;text-align:center}
+.zg-toy-upgrades p{margin:0;text-align:center;max-width:780px;line-height:1.5}
+.zg-toy-upgrade-cards{display:flex;justify-content:center;gap:24px;max-width:900px;width:100%}
+.zg-toy-upgrade{flex:0 1 260px;max-width:360px;min-height:240px;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:28px;border:1px solid #876b42;border-radius:12px;color:#e4c98f;background:linear-gradient(145deg,#30241b,#171711);font:18px/1.5 Georgia,serif;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.zg-toy-upgrade strong{font-size:28px;line-height:1.15}.zg-toy-upgrade span{color:#cbbda2}
+.zg-toy-upgrade:hover,.zg-toy-upgrade:focus-visible{transform:translateY(-5px);border-color:#e2c58a;box-shadow:0 0 0 2px #b79a6155,0 14px 40px #0008;outline:none}
+.zg-toy-upgrade:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;border-color:#66563d}
+.zg-toy-upgrade-continue{padding:14px 42px;border:1px solid #ac8c54;border-radius:6px;color:#e4c98f;background:#272117;font:20px Georgia,serif;cursor:pointer}.zg-toy-upgrade-continue:hover,.zg-toy-upgrade-continue:focus-visible{background:#352b1e;border-color:#e2c58a;outline:2px solid #b79a6155;outline-offset:3px}.zg-toy-upgrade-continue:disabled{opacity:.45;cursor:default}
+.zg-toy-arrival-preview{display:flex;flex-direction:column;gap:10px;width:min(100%,900px);flex-shrink:0}
+.zg-toy-arrival-header{display:flex;align-items:center;justify-content:space-between;gap:20px}.zg-toy-arrival-header>strong{font:normal clamp(18px,2vw,24px) Georgia,serif}
+.zg-toy-upgrades .zg-toy-arrival-souls{display:flex;align-items:center;gap:9px;font-size:14px;color:#d7c2e7}.zg-toy-arrival-souls b{font:normal 28px Georgia,serif}.zg-toy-arrival-souls img{width:35px;height:35px;border-radius:50%;object-fit:cover;border:1px solid #9874ad}
+.zg-toy-arrival-reserve{display:flex;align-items:center;justify-content:center;gap:12px;min-height:42px}.zg-toy-arrival-reserve[data-empty=true]{min-height:24px}
+.zg-toy-arrival-status{font:14px Georgia,serif;color:#c9b4d5;white-space:nowrap}.zg-toy-arrival-pool{display:flex;flex-wrap:wrap;gap:5px;max-height:90px;overflow:auto}
+.zg-toy-arrival-map{position:relative;width:100%;aspect-ratio:1.6;background:#201b14 center/cover no-repeat;border:1px solid #806943;border-radius:7px;box-shadow:inset 0 0 45px #0009,0 12px 36px #0007}
+.zg-toy-arrival-edge{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;max-width:42%;padding:8px;color:#dfc8ea;background:radial-gradient(ellipse,#17101dc9,transparent 75%)}
+.zg-toy-arrival-edge[data-side=bottom]{left:50%;bottom:2%;transform:translateX(-50%);flex-direction:column}.zg-toy-arrival-edge[data-side=top]{left:50%;top:2%;transform:translateX(-50%);flex-direction:column-reverse}.zg-toy-arrival-edge[data-side=left]{left:2%;top:50%;transform:translateY(-50%);flex-direction:row-reverse}.zg-toy-arrival-edge[data-side=right]{right:2%;top:50%;transform:translateY(-50%)}
+.zg-toy-arrival-arrow{display:grid;place-items:center;flex-shrink:0;width:52px;height:52px;padding:0;border:1px solid #c4a2d57a;border-radius:50%;background:#201627d9;color:#ddc1ee;font:40px/1 Georgia,serif;text-shadow:0 2px 6px #000;box-shadow:0 3px 14px #0006;transition:background .16s,box-shadow .16s}.zg-toy-arrival-arrow[aria-disabled=false]{box-shadow:0 0 16px #b887d655;border-color:#c4a2d5}
+.zg-toy-arrival-group{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:186px;max-height:130px;overflow:auto;padding:3px}.zg-toy-arrival-token{position:relative;display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid #a17eaa;border-radius:50%;background:#1a1515;box-shadow:0 2px 5px #0009;overflow:hidden;transition:transform .15s,border-color .15s}.zg-toy-arrival-token img{width:100%;height:100%;object-fit:cover;pointer-events:none}.zg-toy-arrival-count{font:18px Georgia,serif;text-shadow:0 2px 5px #000}
+.zg-toy-arrival-map button{cursor:pointer;touch-action:manipulation}.zg-toy-arrival-map button:hover{border-color:#ead4f4;background-color:#49324f}.zg-toy-arrival-token:hover{transform:translateY(-2px)}.zg-toy-arrival-map button:focus-visible{outline:2px solid #ecd3f7;outline-offset:3px}.zg-toy-arrival-map button[aria-disabled=true]{cursor:default}
+.zg-toy-upgrades{padding:18px 24px;gap:12px;user-select:none}.zg-toy-upgrades h2{font-size:clamp(22px,2.6vw,30px)}.zg-toy-upgrade-cards{gap:16px}.zg-toy-upgrade{width:260px;max-width:260px;min-height:0;padding:0 0 16px;gap:10px;font-size:14px;overflow:hidden;justify-content:flex-start}.zg-toy-upgrade-art{display:block;width:100%;height:auto;aspect-ratio:1;box-sizing:border-box;object-fit:cover;object-position:center;padding:0;margin:0 0 -18px;mask-image:linear-gradient(#000 88%,transparent);-webkit-mask-image:linear-gradient(#000 88%,transparent);flex:none}.zg-toy-upgrade>strong,.zg-toy-upgrade>span{margin:0 16px}.zg-toy-upgrade>span{line-height:1.4}.zg-toy-arrival-remove{position:absolute;right:0;bottom:0;display:grid;place-items:center;width:16px;height:16px;background:#25152d;color:#efdcf5;border:1px solid #b690c5;border-radius:50%;font:16px/1 Georgia,serif;pointer-events:none;opacity:.65}.zg-toy-arrival-token:hover .zg-toy-arrival-remove,.zg-toy-arrival-token:focus-visible .zg-toy-arrival-remove{opacity:1}.zg-toy-arrival-token:has(.zg-toy-arrival-remove){overflow:visible}.zg-toy-arrival-token img{border-radius:50%;max-width:100%;max-height:100%}.zg-toy-upgrade strong{font-size:23px}
+@media(min-width:701px){.zg-toy-arrival-preview{width:min(100%,900px,68vh)}}
+.zg-toy-upgrade[data-upgrade=doublecast] .zg-toy-upgrade-art{object-position:50% 0}
+@media(max-width:700px){.zg-toy-upgrades{justify-content:flex-start;padding:16px 12px}.zg-toy-arrival-header{gap:8px}.zg-toy-arrival-header>strong{font-size:18px}.zg-toy-arrival-souls span{font-size:12px}.zg-toy-arrival-souls img{width:28px;height:28px}.zg-toy-arrival-token{width:30px;height:30px}.zg-toy-arrival-arrow{width:42px;height:42px;font-size:32px}.zg-toy-arrival-group{max-width:100px;max-height:80px;gap:3px}.zg-toy-arrival-edge{gap:4px;padding:2px;max-width:42%}.zg-toy-upgrade-cards{gap:10px}.zg-toy-upgrade{padding:0 0 12px;min-height:0;font-size:13px}.zg-toy-upgrade-art{height:auto}.zg-toy-upgrade>strong,.zg-toy-upgrade>span{margin-left:10px;margin-right:10px}.zg-toy-upgrade strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-upgrade,.zg-toy-arrival-token,.zg-toy-arrival-arrow{transition:none}.zg-toy-upgrade:hover,.zg-toy-upgrade:focus-visible,.zg-toy-arrival-token:hover{transform:none}}
+/* Between battles: first a power, then the next battlefield. */
+.zg-toy-upgrades{background:rgba(12,10,8,.76);animation:zg-toy-break-in .45s ease-out both;gap:24px}
+.zg-toy-upgrades [hidden]{display:none!important}
+.zg-toy-upgrades .zg-toy-transition-title{font-size:clamp(26px,3.5vw,42px);letter-spacing:.02em;text-shadow:0 3px 18px #000;margin-bottom:12px;outline:none}
+.zg-toy-upgrades[data-role=wizard] .zg-toy-transition-title{color:#dbc1e5}
+.zg-toy-upgrades[data-phase=upgrade] .zg-toy-upgrade-cards{animation:zg-toy-cards-in .55s .12s ease-out both}
+.zg-toy-upgrades .zg-toy-upgrade{flex:0 1 280px;width:280px;max-width:280px;align-self:stretch}
+.zg-toy-upgrades[data-phase=selecting] .zg-toy-upgrade[data-selection=chosen]{opacity:1;border-color:#ead09b;box-shadow:0 0 28px #cba16055;animation:zg-toy-card-chosen .76s ease-in-out both}
+.zg-toy-upgrades[data-role=wizard][data-phase=selecting] .zg-toy-upgrade[data-selection=chosen]{border-color:#dbc1e5;box-shadow:0 0 28px #bd8cd455}
+.zg-toy-upgrades[data-phase=selecting] .zg-toy-upgrade[data-selection=dismissed]{animation:zg-toy-card-dismiss .45s ease-in both}
+.zg-toy-upgrades[data-phase=arrival] .zg-toy-arrival-preview{width:min(100%,1000px,max(280px,calc(160dvh - 424px)));animation:zg-toy-map-reveal .7s ease-out both}
+.zg-toy-upgrades[data-phase=arrival] .zg-toy-transition-title{animation:zg-toy-cards-in .4s ease-out both}
+.zg-toy-upgrades[data-phase=arrival]{gap:14px}
+@keyframes zg-toy-break-in{from{background:rgba(12,10,8,0)}to{background:rgba(12,10,8,.76)}}
+@keyframes zg-toy-cards-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes zg-toy-card-chosen{0%{transform:none}35%{transform:translateY(-14px) scale(1.045);opacity:1}65%{transform:translateY(-14px) scale(1.045);opacity:1}100%{transform:translateY(-55px) scale(1.02);opacity:0}}
+@keyframes zg-toy-card-dismiss{from{opacity:1}to{opacity:0;transform:translateY(28px) scale(.95)}}
+@keyframes zg-toy-map-reveal{from{opacity:0;clip-path:inset(48% 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0);transform:none}}
+@media(max-width:700px){.zg-toy-upgrades{padding-top:26px;gap:20px}.zg-toy-upgrades .zg-toy-upgrade{min-width:0;flex-basis:50%;max-width:280px}.zg-toy-upgrades .zg-toy-transition-title{margin-bottom:4px}.zg-toy-upgrades[data-phase=arrival]{padding-top:18px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-upgrades,.zg-toy-upgrades *{animation:none!important}}
+
+.zg-toy-defeat{position:absolute;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px;background:rgba(7,6,8,.97);color:#d8c5a1;text-align:center;font-family:Georgia,serif;animation:zg-toy-defeat-darken .9s ease both;outline:none}
+.zg-toy-defeat h2{margin:0;font:normal clamp(30px,5vw,60px) Georgia,serif;letter-spacing:.08em}
+.zg-toy-defeat p{margin:0;max-width:550px;font:normal clamp(17px,2vw,23px)/1.6 Georgia,serif;color:#b6a995;animation:zg-toy-defeat-words .8s .5s ease both}
+@keyframes zg-toy-defeat-darken{from{opacity:0}to{opacity:1}}
+@keyframes zg-toy-defeat-words{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.zg-toy-defeat,.zg-toy-defeat p{animation:none}}
+
+/* The final spell is learned at the same campaign break as earlier upgrades. */
+.zg-toy-upgrades[data-phase=final-upgrade] .zg-toy-upgrade-cards{animation:zg-toy-cards-in .55s .12s ease-out both}
+.zg-toy-upgrade-quote{margin:4px 16px 0;color:#d3bbdf;font:italic 15px/1.45 Georgia,serif}
+.zg-toy-upgrades[data-phase=final-upgrade] .zg-toy-upgrade[data-selection=chosen]{opacity:1;animation:zg-toy-card-chosen .76s ease-in-out both}
+.zg-toy-final-secret{display:flex;align-items:center;gap:14px;max-width:360px;color:#b4a17e;font-size:13px;flex-shrink:0}
+.zg-toy-final-card-backs{position:relative;width:68px;height:45px;flex-shrink:0}
+.zg-toy-final-card-backs i{position:absolute;left:20px;top:2px;width:30px;height:40px;border:1px solid #9d7f4a;border-radius:3px;background:repeating-linear-gradient(45deg,#292216,#292216 3px,#352b1b 3px,#352b1b 4px);transform:translateX(calc((var(--card-index) - 1)*16px)) rotate(calc((var(--card-index) - 1)*12deg))}
+@media(max-width:700px){.zg-toy-upgrades[data-phase=final-upgrade] .zg-toy-upgrade{flex-basis:280px;max-width:min(280px,100%)}}
+.zg-toy-upgrades .zg-toy-upgrade-close{position:absolute;right:18px;top:18px;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1px solid #8b7549;border-radius:50%;background:#1c180ee0;color:#d8c18d;font:26px/1 Georgia,serif;cursor:pointer}
+.zg-toy-upgrades .zg-toy-upgrade-close:focus-visible{outline:2px solid #e4c98f;outline-offset:3px}
+
+.zg-toy-test-skip{position:absolute;z-index:1000;top:76px;right:18px;padding:8px 13px;border:1px dashed #a88b52;border-radius:6px;background:#211b13e8;color:#e4c98f;font:14px Georgia,serif;cursor:pointer}.zg-toy-test-skip[hidden]{display:none}.zg-toy-test-skip:disabled{opacity:.4;cursor:default}.zg-toy-test-skip:focus-visible{outline:2px solid #e4c98f;outline-offset:3px}
+@media(max-width:600px){.zg-toy-test-skip{top:68px;right:10px;font-size:12px;padding:7px 10px}}

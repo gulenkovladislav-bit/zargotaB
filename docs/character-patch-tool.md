@@ -45,7 +45,13 @@ with approved name/type/description/art and `create` with initial defaults, e.g.
 update leaves current uses, cooldown and all unspecified fields intact. Duplicate
 IDs/names stop the operation. Supported collections: skills, mastery,
 inventoryItems, journalEntries (legacy exact-name matching if no `id` exists),
-and family (stable-ID matching only).
+family (relatives) and contacts (acquaintances), both matched by stable ID.
+To move a misfiled person, target contacts with the existing ID and
+`moveFromFamily: true`. All unspecified fields, including private notes, travel
+with the record. The move refuses ambiguous IDs and attached descendants.
+Journal entries also accept their native `match.journalId`. For cleanup, match
+the observed record with `expect` and set `deletedAt` and `updatedAt` as the
+reader does. The same patch can be retried after a successful save.
 No whole-sheet replacement or deletion operation is exposed.
 
 For an authorized stock portrait replacement, use the same `apply` command with
@@ -71,6 +77,10 @@ If the current path already equals `to`, the portrait operation is a no-op and
 keeps all focus/choice fields. Entry `operations` may accompany this change or
 be omitted/empty for a portrait-only patch. Preview, revision checks, private
 backup, canonical read-back and master history use the existing save workflow.
+
+A confirmed learned catalog spell can be recorded with `learnCatalogSpell` (its exact numeric ID as a string). This adds the catalog reference and learned flag. Preparation slots and cooldowns are preserved.
+
+For an explicit current-HP correction, `currentHp: {"from":10,"to":2}` checks the observed value, bounds the target by maximum HP and preserves other combat fields.
 
 ## Biography and close connections
 
@@ -124,8 +134,7 @@ must be strings; `dead` must be a boolean. Keep it `true` only when `lifeStatus`
 is `dead`, and `false` for the other explicit statuses; it does not establish that
 an unknown person is alive. `lifeStatus` is one of `alive`,
 `dead`, `unknown`, `undead`; do not infer that someone is alive merely because
-no death was recorded. `relationshipLevel` uses the existing values `""`,
-`hostile`, `wary`, `neutral`, `trust`, or `close`. Family tree cycles are rejected
+no death was recorded. `relationshipLevel` accepts the relationship values offered by the People picker. Family tree cycles are rejected
 by the existing character validator. Other people and all unspecified fields,
 including personal notes and portraits, remain untouched.
 

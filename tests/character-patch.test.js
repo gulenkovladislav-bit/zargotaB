@@ -358,3 +358,36 @@ test('family mutations reject ambiguous identity, invalid status, unsupported fi
   assert.equal(mergePatch(current, patch([{...operation, match: {id: 'new'}, set: {name: 'New'}, create: {dead: false}}])).family[1].dead, false);
   assert.throws(() => mergePatch(current, patch([{...operation, match: {id: 'new'}, set: {name: 'New'}, create: {dead: null}}])), /boolean/);
 });
+
+test('moving a contact preserves personal fields and refuses to detach relatives', () => {
+  const person = {id:'shop', name:'Shopkeeper', note:'Remember the debt', portrait:'images/shop.jpg'};
+  const current = {...hero(), family:[person]};
+  const request = patch([{collection:'contacts', match:{id:'shop'}, moveFromFamily:true, set:{relationshipLevel:'warm'}}]);
+  const next = mergePatch(current, request);
+  assert.deepEqual(next.family, []);
+  assert.deepEqual(next.contacts, [{...person, relationshipLevel:'warm'}]);
+  assert.deepEqual(mergePatch(next, request), next);
+  assert.throws(() => mergePatch({...current, family:[person,{id:'relative',parentId:'shop'}]}, request), /linked relatives/);
+});
+
+test('journal cleanup refuses a changed text and can be repeated after a soft delete', () => {
+  const entry = {journalId:'sample', title:'Example', text:'Placeholder'};
+  const request = patch([{collection:'journalEntries',match:{journalId:'sample'},expect:entry,set:{deletedAt:100}}]);
+  assert.throws(() => mergePatch({...hero(),journalEntries:[{...entry,text:'Player writing'}]},request), /changed since/);
+  const next = mergePatch({...hero(),journalEntries:[entry]},request);
+  assert.equal(next.journalEntries[0].deletedAt,100);
+  assert.deepEqual(mergePatch(next,request),next);
+});
+
+test('recap corrections require observed HP and learn an existing spell only once', () => {
+  const current = {...hero(), hpMax: 12, spellRefs: ['1773672646696'], preparedSpells: {kodex: []}};
+  const change = {...patch([]), currentHp: {from: 9, to: 2}, learnCatalogSpell: '1773672646696'};
+  const after = mergePatch(current, change);
+  assert.equal(after.hpCur, 2);
+  assert.equal(after.spellsLearned['1773672646696'], true);
+  assert.deepEqual(after.spellRefs, current.spellRefs);
+  assert.deepEqual(after.preparedSpells, current.preparedSpells);
+  assert.deepEqual(mergePatch(after, change), after);
+  assert.throws(() => mergePatch({...current, hpCur: 7}, change), /HP changed/);
+  assert.throws(() => mergePatch(current, {...change, learnCatalogSpell: '99999'}), /Unknown catalog spell/);
+});

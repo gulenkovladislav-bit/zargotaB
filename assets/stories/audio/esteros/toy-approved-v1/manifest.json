@@ -1,0 +1,788 @@
+{
+  "status": "32-local-all-selected",
+  "approved": [
+    {
+      "event": "01",
+      "title": {
+        "ru": "Тёмная нить",
+        "uk": "Темна нитка"
+      },
+      "choice": "Magic Smite reassigned by user",
+      "asset": {
+        "id": "round6-16-a.mp3",
+        "url": "/round-6/audio/16-a.mp3",
+        "downloadUrl": "/round-6/audio/16-a.mp3",
+        "title": "Magic Smite — spookymodem",
+        "source": "https://opengameart.org/content/magic-smite",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": true,
+        "licenseLabel": "CC BY 3.0",
+        "sourceFile": "smite.wav",
+        "excerptStart": 0,
+        "excerptMaxSeconds": 5
+      },
+      "integration": "local",
+      "file": "dark-thread-v2.m4a",
+      "duration": 0.52,
+      "sourceStart": 0.78,
+      "sourceSha256": "a9a3a71a1ec4512cff71d5d892a72626b988fa13f52b67152a8f22f475ce1ad5",
+      "modifications": "Audible onset selected before normalization; mono AAC; 8ms fade-in and soft fade-out."
+    },
+    {
+      "event": "02",
+      "title": {
+        "ru": "Воскрешение духа",
+        "uk": "Воскресіння духа"
+      },
+      "choice": "user-approved-cut",
+      "asset": {
+        "title": "Monster Spawn / Rune / Summon — Slastraf (DaGameKnower)",
+        "source": "https://opengameart.org/content/monster-spawn-rune-summon-sound-obscure",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://opengameart.org/sites/default/files/incarnatewav.wav"
+      },
+      "integration": "local",
+      "file": "summon-soft.m4a",
+      "duration": 1.1,
+      "sourceStart": 0,
+      "sourceSha256": "c2e5a40f1a1e5e2a8d256efede3bec949dbee1ebcf66e85254c76229c5e44a8f",
+      "modifications": "Reprocessed from original WAV; 35Hz high-pass, mono AAC, 15ms attack and 450ms fade-out; playback interruption uses 180ms fade."
+    },
+    {
+      "event": "03",
+      "title": {
+        "ru": "Адское пламя — запуск",
+        "uk": "Пекельне полум’я — запуск"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1347",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1347/1347-preview.mp3",
+        "title": "Fireball spell",
+        "source": "https://mixkit.co/free-sound-effects/fire/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "fire-launch.m4a",
+      "duration": 0.52,
+      "sourceStart": 0.355,
+      "sourceSha256": "d36b1525015af3604b378919baa57d6793c82b7dbfe8b77f3ad207a1a34ff772",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "04",
+      "title": {
+        "ru": "Адское пламя — попадание",
+        "uk": "Пекельне полум’я — влучання"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "1343",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1343/1343-preview.mp3",
+        "title": "Fire explosion",
+        "source": "https://mixkit.co/free-sound-effects/explosion/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "fire-impact.m4a",
+      "duration": 0.55,
+      "sourceStart": 0.975,
+      "sourceSha256": "b4cd68a1e42ddd6e0ceb6d9e1947800dff63d406a1a72e6cca3c8d50301beb73",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "05",
+      "title": {
+        "ru": "Похищение жизни",
+        "uk": "Викрадення життя"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "round5-05-a.mp3",
+        "url": "/round-5/audio/05-a.mp3",
+        "downloadUrl": "/round-5/audio/05-a.mp3",
+        "title": "Healing Full — ViRiX Dreamcore",
+        "source": "https://opengameart.org/content/magic-sfx-sample",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": true,
+        "licenseLabel": "CC BY 3.0",
+        "sourceFile": "Healing Full.wav",
+        "excerptStart": 0,
+        "excerptMaxSeconds": 5
+      },
+      "integration": "local",
+      "previousAsset": {
+        "id": "mint-summon-spell-09",
+        "url": "https://sfxmint.com/dl/summon-spell-09.mp3",
+        "title": "Spirit Summon Spell 09 Sound Effect",
+        "source": "https://sfxmint.com/sounds/summon-spell-09",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "provider": "SFXMint",
+        "aiGenerated": true
+      },
+      "localPreview": "/Users/merkov/.codex/visualizations/2026/11/05/01a1add8-c275-7143-98f9-d75a6e45e790/toy-sound-review/round-5/audio/05-a.mp3",
+      "file": "life-drain.m4a",
+      "duration": 0.52,
+      "sourceStart": 0,
+      "sourceSha256": "ad60bc48be1ac7451771505c0e169590af18241d38ff79b93aa6e5f186b1e54b",
+      "modifications": "Approved recording; short excerpt with fades; mono AAC; loudness target -19 LUFS."
+    },
+    {
+      "event": "06",
+      "title": {
+        "ru": "Дух — движение и исчезновение",
+        "uk": "Дух — рух і зникнення"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "round5-16-a.mp3",
+        "url": "/round-5/audio/16-a.mp3",
+        "downloadUrl": "/round-5/audio/16-a.mp3",
+        "title": "Wind Effects 5 — ViRiX Dreamcore",
+        "source": "https://opengameart.org/content/magic-sfx-sample",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": true,
+        "licenseLabel": "CC BY 3.0",
+        "sourceFile": "Wind effects 5.wav",
+        "excerptStart": 0,
+        "excerptMaxSeconds": 5
+      },
+      "integration": "local",
+      "file": "spirit-drift-v2.m4a",
+      "duration": 1.5,
+      "sourceStart": 0.16,
+      "sourceSha256": "37424e27cceca69c0bf48a40465a8d7db2889816c67073378668af3317bb974a",
+      "modifications": "Audible onset selected before normalization; mono AAC; 8ms fade-in and soft fade-out."
+    },
+    {
+      "event": "07",
+      "title": {
+        "ru": "Щит — постановка",
+        "uk": "Щит — встановлення"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "fs-621206",
+        "url": "https://cdn.freesound.org/previews/621/621206_10912485-lq.mp3",
+        "title": "Holy Protection Skill Buff by EminYILDIRIM",
+        "source": "https://freesound.org/people/EminYILDIRIM/sounds/621206/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "provider": "Freesound",
+        "attributionRequired": true
+      },
+      "integration": "local",
+      "file": "shield-place.m4a",
+      "duration": 0.8,
+      "sourceStart": 0.065,
+      "sourceSha256": "fb804e322b938aae49fd2e640c7198cf085cf232f9247c878cf87cac3d2ff942",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "08",
+      "title": {
+        "ru": "Щит — перехват удара",
+        "uk": "Щит — перехоплення удару"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "2775",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2775/2775-preview.mp3",
+        "title": "Hitting metal armor",
+        "source": "https://mixkit.co/free-sound-effects/fight/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "shield-block.m4a",
+      "duration": 0.3,
+      "sourceStart": 0,
+      "sourceSha256": "de743fe20294b37c8590e6392d53b7632d84bb0d231d9c9f6f3a6e4531a7c8db",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "09",
+      "title": {
+        "ru": "Воодушевление — горн",
+        "uk": "Натхнення — сурма"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "2289",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2289/2289-preview.mp3",
+        "title": "Warfare horn",
+        "source": "https://mixkit.co/free-sound-effects/cinematic/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "inspire-horn.m4a",
+      "duration": 1.6,
+      "sourceStart": 0,
+      "sourceSha256": "2a1fd0b2fa0ae5228dd0569cf3c9db58f96d3206b1f261f5b3adcd0d4158ef47",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "10",
+      "title": {
+        "ru": "Катапульта — полёт",
+        "uk": "Катапульта — політ"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1344",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1344/1344-preview.mp3",
+        "title": "Catapult fire whoosh",
+        "source": "https://mixkit.co/free-sound-effects/fire/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "catapult-flight.m4a",
+      "duration": 1.25,
+      "sourceStart": 0.205,
+      "sourceSha256": "14ea2deb29d7b384964deaad868cd8652b442fa45d1460c4f48ea749b4f13982",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "11",
+      "title": {
+        "ru": "Катапульта — удар",
+        "uk": "Катапульта — удар"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1703",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1703/1703-preview.mp3",
+        "title": "Explosion with rocks debris",
+        "source": "https://mixkit.co/free-sound-effects/explosion/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "catapult-impact.m4a",
+      "duration": 0.65,
+      "sourceStart": 0.025,
+      "sourceSha256": "2e75d8baa7ca50a38c69be86ff08716611d4ef4777f2f0641a28a072e1acadf5",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "12",
+      "title": {
+        "ru": "Обновление — исцеление",
+        "uk": "Оновлення — зцілення"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "877",
+        "url": "https://assets.mixkit.co/active_storage/sfx/877/877-preview.mp3",
+        "title": "Healing water spell with deep hit",
+        "source": "https://mixkit.co/free-sound-effects/magic/?page=2",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "renewal.m4a",
+      "duration": 0.55,
+      "sourceStart": 1.105,
+      "sourceSha256": "af5d59e45e01c89d8f15b437514d54b85e2ca7b61b7a64973ddd2f17ef294f7b",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "13",
+      "title": {
+        "ru": "Круговой удар",
+        "uk": "Круговий удар"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "fs-730774",
+        "url": "https://cdn.freesound.org/previews/730/730774_10996917-lq.mp3",
+        "title": "Heavy_whoosh_sound_122762022 by Artninja",
+        "source": "https://freesound.org/people/Artninja/sounds/730774/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "provider": "Freesound",
+        "attributionRequired": true
+      },
+      "integration": "local",
+      "file": "sweep.m4a",
+      "duration": 0.45,
+      "sourceStart": 0.055,
+      "sourceSha256": "1052d8a2714d60e28fd1681bc2a20927f34e0e897dcc91ba2e2b6687d19c5b66",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "14",
+      "title": {
+        "ru": "Надежда — полёт и поглощение",
+        "uk": "Надія — політ і поглинання"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "2586",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2586/2586-preview.mp3",
+        "title": "Magical light sweep",
+        "source": "https://mixkit.co/free-sound-effects/magic/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "hope-flight.m4a",
+      "duration": 0.8,
+      "sourceStart": 1.145,
+      "sourceSha256": "3207ac86e7aa6ba008d992197c550267f704e866d7c1edd8d109319f8ed71e2d",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "15",
+      "title": {
+        "ru": "Последняя надежда — щит",
+        "uk": "Остання надія — щит"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "2589",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2589/2589-preview.mp3",
+        "title": "Shot light energy flowing",
+        "source": "https://mixkit.co/free-sound-effects/magic/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "hope-shield.m4a",
+      "duration": 0.62,
+      "sourceStart": 1.125,
+      "sourceSha256": "8a631bca7df8371fa0f4eebecfb706066b78a906c9bfad83b767f2e19c996039",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "17",
+      "title": {
+        "ru": "Оружие — взмах",
+        "uk": "Зброя — замах"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "2762",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2762/2762-preview.mp3",
+        "title": "Sword blade attack in medieval battle",
+        "source": "https://mixkit.co/free-sound-effects/fight/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "weapon-swing.m4a",
+      "duration": 0.22,
+      "sourceStart": 0.035,
+      "sourceSha256": "6ab64b3a9b0db7e9b8ac3dd803f74cc815ffb479aefdefbd66934422a65e3a4e",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "18",
+      "title": {
+        "ru": "Оружие — попадание",
+        "uk": "Зброя — влучання"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "fs-718259",
+        "url": "https://cdn.freesound.org/previews/718/718259_5670014-lq.mp3",
+        "title": "Sword Stab  Body Hit by -GeorgeDiamond-",
+        "source": "https://freesound.org/people/-GeorgeDiamond-/sounds/718259/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "provider": "Freesound",
+        "attributionRequired": true
+      },
+      "integration": "local",
+      "file": "weapon-hit.m4a",
+      "duration": 0.23,
+      "sourceStart": 0.085,
+      "sourceSha256": "b7358aa4cb1bd5f05b0a37c076f8dfe8168e1a7f23df2b28719500cdfb5098dd",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "19",
+      "title": {
+        "ru": "Стрела — выпуск и полёт",
+        "uk": "Стріла — випуск і політ"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "2771",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2771/2771-preview.mp3",
+        "title": "Arrow shot through air",
+        "source": "https://mixkit.co/free-sound-effects/medieval-battle/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "arrow-flight.m4a",
+      "duration": 0.35,
+      "sourceStart": 0.095,
+      "sourceSha256": "e7f255b44603db3afadd0d9048e3a9bb835905e5ff85cb0444615ece2e3af798",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "20",
+      "title": {
+        "ru": "Стрела — попадание",
+        "uk": "Стріла — влучання"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "2769",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2769/2769-preview.mp3",
+        "title": "Metal arrow hit",
+        "source": "https://mixkit.co/free-sound-effects/medieval-battle/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "arrow-hit.m4a",
+      "duration": 0.25,
+      "sourceStart": 0.035,
+      "sourceSha256": "e5c6ec75d5df4c04e4a6e5782f24126933393d19e93a6d1a205ba5b5888c2073",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "23",
+      "title": {
+        "ru": "Шаги — жители и маг",
+        "uk": "Кроки — мешканці й маг"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1230",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1230/1230-preview.mp3",
+        "title": "Footsteps in the forest ground",
+        "source": "https://mixkit.co/free-sound-effects/footsteps/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "step-ground.m4a",
+      "duration": 0.19,
+      "sourceStart": 18.275,
+      "sourceSha256": "8184959b9f0e8d37486e8dc913ac8ea718deaf2a37ca8b26263a03346595d1cf",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "24",
+      "title": {
+        "ru": "Шаги — рыцарь и стража",
+        "uk": "Кроки — лицар і варта"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1922",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1922/1922-preview.mp3",
+        "title": "Heavy grass step",
+        "source": "https://mixkit.co/free-sound-effects/footsteps/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "step-armor.m4a",
+      "duration": 0.19,
+      "sourceStart": 0.085,
+      "sourceSha256": "a8370053a72420dde08899a8a15a5e8683e4f3d8929e4184437f1f5e6d93c0aa",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "25",
+      "title": {
+        "ru": "Лошадь — копыта",
+        "uk": "Кінь — копита"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "77",
+        "url": "https://assets.mixkit.co/active_storage/sfx/77/77-preview.mp3",
+        "title": "Horse fast gallop in the dirt",
+        "source": "https://mixkit.co/free-sound-effects/horse/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "step-horse.m4a",
+      "duration": 0.22,
+      "sourceStart": 0.935,
+      "sourceSha256": "80d62393df25c25b8c4e3617909331f6b468d6f68fa341052055cbb883183a6d",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "26",
+      "title": {
+        "ru": "Лошадь — потеря",
+        "uk": "Кінь — втрата"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "76",
+        "url": "https://assets.mixkit.co/active_storage/sfx/76/76-preview.mp3",
+        "title": "Intense horse stallion neigh",
+        "source": "https://mixkit.co/free-sound-effects/horse/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "horse-fall.m4a",
+      "duration": 0.55,
+      "sourceStart": 0.265,
+      "sourceSha256": "bfcbeba87fb928a403b43c1d8469476f39aa10c78ea3508fb9bee14e32e0711d",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "27",
+      "title": {
+        "ru": "Изба — вход и выход",
+        "uk": "Хата — вхід і вихід"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "189",
+        "url": "https://assets.mixkit.co/active_storage/sfx/189/189-preview.mp3",
+        "title": "Creaky closing wood door",
+        "source": "https://mixkit.co/free-sound-effects/wood/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "door.m4a",
+      "duration": 0.4,
+      "sourceStart": 1.495,
+      "sourceSha256": "75502a516ee7db01dfc58fbb14c0a1600ee68da7fb59b8eff122b40e6efe2d97",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "28",
+      "title": {
+        "ru": "Постройка — разрушение",
+        "uk": "Споруда — руйнування"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "3141",
+        "url": "https://assets.mixkit.co/active_storage/sfx/3141/3141-preview.mp3",
+        "title": "Small wood plank pile drop",
+        "source": "https://mixkit.co/free-sound-effects/wood/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "house-break.m4a",
+      "duration": 0.6,
+      "sourceStart": 0.015,
+      "sourceSha256": "a23c63055d124ea9a6f9a1dc5c4993101492942cd18ea71bfacc62c8a57e1d8b",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "29",
+      "title": {
+        "ru": "Огонь — обычный",
+        "uk": "Вогонь — звичайний"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "fs-483321",
+        "url": "https://cdn.freesound.org/previews/483/483321_2524442-lq.mp3",
+        "title": "R28-02-Large Fire Burning.wav by craigsmith",
+        "source": "https://freesound.org/people/craigsmith/sounds/483321/",
+        "license": "http://creativecommons.org/publicdomain/zero/1.0/",
+        "provider": "Freesound",
+        "attributionRequired": false
+      },
+      "integration": "local",
+      "file": "fire-ordinary-loop.wav",
+      "duration": 9.0,
+      "sourceStart": 0,
+      "sourceSha256": "d6c9564ca519cce28c63271b4b92fe95dc80ebbb1e4a79737bd414d250df7dfd",
+      "modifications": "Declicked, 60Hz high-pass/4500Hz low-pass; circular 1s crossfade; mono PCM WAV without encoder padding."
+    },
+    {
+      "event": "30",
+      "title": {
+        "ru": "Огонь — магический",
+        "uk": "Вогонь — магічний"
+      },
+      "choice": "A",
+      "asset": {
+        "id": "1332",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1332/1332-preview.mp3",
+        "title": "Big fire spell burning",
+        "source": "https://mixkit.co/free-sound-effects/fire/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "fire-magic-loop.wav",
+      "duration": 2.96325,
+      "sourceStart": 0,
+      "sourceSha256": "422443e5061c428abd3249880cf35f08c23fe568f2a870b2102e9b0b062430f5",
+      "modifications": "Declicked, 60Hz high-pass/4500Hz low-pass; circular 1s crossfade; mono PCM WAV without encoder padding."
+    },
+    {
+      "event": "31",
+      "title": {
+        "ru": "Выбор токена и способности",
+        "uk": "Вибір токена та здібності"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "round5-31-b.mp3",
+        "url": "/round-5/audio/31-b.mp3",
+        "downloadUrl": "/round-5/audio/31-b.mp3",
+        "title": "Button 01 — independent.nu",
+        "source": "https://opengameart.org/content/16-button-clicks",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": false,
+        "licenseLabel": "CC0",
+        "sourceFile": "button01.mp3.flac",
+        "excerptStart": 0,
+        "excerptMaxSeconds": 5
+      },
+      "integration": "local",
+      "file": "select.m4a",
+      "duration": 0.12,
+      "sourceStart": 0.048,
+      "sourceSha256": "7e254539aa859a452fa485f7164e373e8b43a278a183b795c8ea98d3a5c54a80",
+      "modifications": "Removed leading silence; 120ms excerpt; 2ms attack and 45ms fade; mono AAC."
+    },
+    {
+      "event": "32",
+      "title": {
+        "ru": "Выбор улучшения",
+        "uk": "Вибір покращення"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "round5-32-b.mp3",
+        "url": "/round-5/audio/32-b.mp3",
+        "downloadUrl": "/round-5/audio/32-b.mp3",
+        "title": "Dark Long Hits · 2 — Marcelo Fernandez",
+        "source": "https://opengameart.org/content/dark-long-hits",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": true,
+        "licenseLabel": "CC BY 3.0",
+        "sourceFile": "horror.mp3",
+        "excerptStart": 22.02,
+        "excerptMaxSeconds": 3
+      },
+      "integration": "local",
+      "previousAsset": {
+        "id": "mint-horror-stinger-54",
+        "url": "https://sfxmint.com/dl/horror-stinger-54.mp3",
+        "title": "Dissonant Orchestral-Style Horror Stinger Hit 54 Sound Effect",
+        "source": "https://sfxmint.com/sounds/horror-stinger-54",
+        "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "provider": "SFXMint",
+        "aiGenerated": true
+      },
+      "localPreview": "/Users/merkov/.codex/visualizations/2026/11/05/01a1add8-c275-7143-98f9-d75a6e45e790/toy-sound-review/round-5/audio/32-b.mp3",
+      "file": "upgrade.m4a",
+      "duration": 0.76,
+      "sourceStart": 22.02,
+      "sourceSha256": "036d870f0b6490bd68065840582c080fbe09f50b406f9561ccf9d24c4f9b086d",
+      "modifications": "Approved recording; short excerpt with fades; mono AAC; loudness target -19 LUFS."
+    },
+    {
+      "event": "33",
+      "title": {
+        "ru": "Переход хода и распределение",
+        "uk": "Перехід ходу й розподіл"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "2857",
+        "url": "https://assets.mixkit.co/active_storage/sfx/2857/2857-preview.mp3",
+        "title": "Gear fast lock tap",
+        "source": "https://mixkit.co/free-sound-effects/click/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "turn.m4a",
+      "duration": 0.16,
+      "sourceStart": 0,
+      "sourceSha256": "8b1d710301c4304e9fad0b97a70b4e511572c3711ef9340cc2949c6bdc26f33f",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "34",
+      "title": {
+        "ru": "Поражение и переход сцены",
+        "uk": "Поразка й перехід сцени"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "546",
+        "url": "https://assets.mixkit.co/active_storage/sfx/546/546-preview.mp3",
+        "title": "Cinematic mystery trailer drum hit",
+        "source": "https://mixkit.co/free-sound-effects/cinematic/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "scene-end.m4a",
+      "duration": 1.0,
+      "sourceStart": 0,
+      "sourceSha256": "10dfacc620382cb13b9fbeb289f951d51a973eab14ddf0b973ab839fda93ae26",
+      "modifications": "Mono 24 kHz; isolated first gesture; peak normalized; short fades. Fire uses circular overlap for looping."
+    },
+    {
+      "event": "16",
+      "choice": "A",
+      "asset": {
+        "id": "round6-16-a.mp3",
+        "url": "/round-6/audio/16-a.mp3",
+        "downloadUrl": "/round-6/audio/16-a.mp3",
+        "title": "Magic Smite — spookymodem",
+        "source": "https://opengameart.org/content/magic-smite",
+        "license": "https://creativecommons.org/licenses/by/3.0/",
+        "provider": "OpenGameArt",
+        "attributionRequired": true,
+        "licenseLabel": "CC BY 3.0",
+        "sourceFile": "smite.wav",
+        "excerptStart": 0,
+        "excerptMaxSeconds": 5
+      },
+      "integration": "local",
+      "file": "final-dash-v2.m4a",
+      "duration": 0.42,
+      "sourceStart": 0.78,
+      "sourceSha256": "a9a3a71a1ec4512cff71d5d892a72626b988fa13f52b67152a8f22f475ce1ad5",
+      "modifications": "Audible onset selected before normalization; mono AAC; 8ms fade-in and soft fade-out."
+    },
+    {
+      "event": "06-death",
+      "title": {
+        "ru": "Дух — движение и исчезновение",
+        "uk": "Дух — рух і зникнення"
+      },
+      "choice": "B",
+      "asset": {
+        "id": "1340",
+        "url": "https://assets.mixkit.co/active_storage/sfx/1340/1340-preview.mp3",
+        "title": "Ghost fire swoosh",
+        "source": "https://mixkit.co/free-sound-effects/fire/",
+        "license": "https://mixkit.co/license/#sfxFree"
+      },
+      "integration": "local",
+      "file": "spirit-death.m4a",
+      "duration": 0.45,
+      "sourceStart": 0.365,
+      "sourceSha256": "f3aaef0743003b76f8948fc3d43bd86477a585c51d4cd1bfc6bbff275159fa5e",
+      "modifications": "Separate reversed and pitch-shifted disappearance; low-pass and 270ms fade."
+    }
+  ],
+  "excluded": [
+    {
+      "event": "21",
+      "title": {
+        "ru": "Ранение — мужской голос",
+        "uk": "Поранення — чоловічий голос"
+      },
+      "reason": {
+        "ru": "Куклам не нужны голоса ранения: достаточно текста.",
+        "uk": "Лялькам не потрібні голоси поранення: достатньо тексту."
+      }
+    },
+    {
+      "event": "22",
+      "title": {
+        "ru": "Ранение — женский голос",
+        "uk": "Поранення — жіночий голос"
+      },
+      "reason": {
+        "ru": "Куклам не нужны голоса ранения: достаточно текста.",
+        "uk": "Лялькам не потрібні голоси поранення: достатньо тексту."
+      }
+    }
+  ],
+  "remaining": []
+}

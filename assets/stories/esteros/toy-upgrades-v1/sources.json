@@ -1,0 +1,20 @@
+{
+  "currentRevision": "revision-2.source.json",
+  "note": "Original generation record. The author requested replacement of both barricade sprites and the separate horse illustration by a mounted-knight portrait. Current prompts are in currentRevision; horse.png is no longer used by the battle UI.",
+  "tool": "image_gen.imagegen",
+  "created": "2026-11-16",
+  "prompts": [
+    [
+      "horse",
+      "Create a single game prop sprite: one handmade STRAW TOY HORSE, whole body, four complete legs securely attached to full rump and chest, simple tied straw bundles and coarse twine, no rider. Side three-quarter view facing left, elevated tabletop angle. Dark painterly realistic closeup, worn warm ochre straw, muted amber firelight from upper left, matte fibers, strong readable silhouette at 80 pixels. No cartoon, no armor, no saddle ornament, no border, no text, no background, transparent PNG. Full object centered with generous transparent padding. Matches a dark medieval tabletop game made of homemade straw dolls on burlap."
+    ],
+    [
+      "barricade",
+      "Create a single transparent game prop sprite of a miniature handmade barricade: three short dark weathered twig stakes and two rough broken horizontal wooden slats bound with coarse straw rope, a little dry straw caught at base. Rustic toy construction for a dark medieval tabletop game. Elevated three-quarter angle matching a straw house miniature, low wide silhouette, approximately twice wide as high, freestanding with two sturdy crossed timber supports. Muted amber firelight upper left, realistic painterly wood and straw, no sharp artificial specular shine. No background, floor, text, border, people, weapons. Entire single prop isolated with generous alpha padding. No grass."
+    ],
+    [
+      "barricade-ruined",
+      "Create single transparent game prop sprite of the charred collapsed remains of a small miniature wooden barricade: three snapped twig stakes, two split blackened slats, remnants of twine and straw ash, low compact pile. Elevated three-quarter tabletop view, width about twice height, dark painterly realistic rustic textures, faint warm ember tones but NO flames or smoke (animated in code), no floor, background, people, text, border. Entire object isolated with transparent alpha padding, suitable for dark medieval straw toy battlefield on burlap."
+    ]
+  ]
+}

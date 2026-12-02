@@ -9,7 +9,14 @@ p=patch();assert(api.apply(p).ok);assert.equal(data.a.nodes[0].text,'Changed');a
 api=window.ZargotaStoryDirectEdit.create(port);assert(api.undo().ok);assert.equal(data.a.nodes[0].text,'User edit','backup survives module reload');
 p=patch();p.changes[0].path=['nodes','__proto__','polluted'];assert.equal(api.apply(p).error,'invalid-patch');
 p=patch();p.changes=[{op:'set',path:['scene','name'],value:'New scene'}];assert(api.apply(p).ok);assert.equal(data.a.scenes[0].scene.name,'New scene');data.a.title='New authored title';assert.equal(api.undo().error,'conflict');assert.equal(data.a.title,'New authored title');
-busy=true;assert.equal(api.read().error,'busy');assert.equal(api.apply(p).error,'busy');
+busy=true;
+const editingSnapshot=api.read();
+assert.equal(editingSnapshot.episode.title,data.a.title);
+assert.equal(api.backup().episodes.a.title,data.a.title);
+p=patch();
+assert.equal(api.apply(p).error,'busy');
+assert.equal(api.undo().error,'busy');
+assert.equal(data.a.nodes[0].text,'User edit');
 console.log('PASS direct edits: isolation, stale snapshot, wrong project, quota failure, save failure, persistent rollback, rollback conflict, scene alias, busy editor and prototype rejection.');
 const large={text:'Їжак 🦔 '.repeat(8000),nested:{value:'last'}};
 const parts=window.ZargotaStoryDirectEdit.chunks(large);
@@ -20,7 +27,7 @@ assert.equal(api.apply({projectId:snapshot.projectId,snapshotId:snapshot.snapsho
 assert.deepEqual(data,unchanged);assert.equal(refreshes,beforeRefresh);
 console.log('PASS large snapshot reassembly and no-op without writes.');
 
-active='b';const inactive=api.read('a');assert.equal(inactive.projectId,'a');const refreshBefore=refreshes;assert(api.apply({projectId:'a',snapshotId:inactive.snapshotId,changes:[{op:'set',path:['title'],value:'Inactive update'}]}).ok);assert.equal(data.b.title,'Other');assert.equal(refreshes,refreshBefore);assert.equal(api.list().episodes.length,2);
+active='b';busy=true;const inactive=api.read('a');assert.equal(inactive.projectId,'a');const refreshBefore=refreshes;assert(api.apply({projectId:'a',snapshotId:inactive.snapshotId,changes:[{op:'set',path:['title'],value:'Inactive update'}]}).ok);assert.equal(data.b.title,'Other');assert.equal(refreshes,refreshBefore);assert.equal(api.list().episodes.length,2);busy=false;
 // File-backed exchange must not consume browser rollback quota or alter old backups.
 active='a';failBackup=true;const savedBrowserBackup=storage.get('zargota_story_direct_backup_v1');
 p=patch();p.changes[0].value='Disk-backed audio change';
@@ -32,3 +39,26 @@ p=patch();data.a.title='New concurrent edit';
 assert.equal(api.apply(p,{file:'backup.json',projectId:p.projectId,snapshotId:p.snapshotId}).error,'conflict');
 failBackup=false;
 console.log('PASS disk receipt bypasses only redundant backup; stale data remains protected.');
+p=patch();const checkpoints=[{sceneIds:['s'],questId:'home',supersedes:['food']}];
+p.changes=[{op:'set',path:['questCheckpoints'],value:checkpoints}];
+assert(api.apply(p).ok);assert.deepEqual(data.a.questCheckpoints,checkpoints);
+assert(api.undo().ok);assert.equal(data.a.questCheckpoints,undefined);
+console.log('PASS quest checkpoint configuration uses the same guarded edit and rollback.');
+// Hero selection is checked against the completed patch, including hidden tokens.
+const beforeHero=clone(data.a),hiddenHero={id:'linin-hero',type:'custom',visible:false,hidden:false,x:50,y:50};
+for(const value of ['missing',42,false,{},[]]){
+ p=patch();p.changes=[{op:'set',path:['heroTokenId'],value}];
+ assert.equal(api.apply(p).error,'invalid-patch');assert.deepEqual(data.a,beforeHero);
+}
+p=patch();p.changes=[{op:'set',path:['heroTokenId'],value:hiddenHero.id},{op:'set',path:['scene','tokens'],value:[hiddenHero]}];
+assert(api.apply(p).ok);assert.equal(data.a.heroTokenId,hiddenHero.id);assert.deepEqual(data.a.scenes[0].scene.tokens,[hiddenHero]);
+assert(api.undo().ok);assert.deepEqual(data.a,beforeHero,'hero and scene changes roll back together');
+// A valid hero may live in another location while its scene is not selected.
+p=patch();p.changes=[{op:'set',path:['scenes'],value:[...clone(data.a.scenes),{id:'other-scene',scene:{tokens:[hiddenHero]}}]},{op:'set',path:['heroTokenId'],value:hiddenHero.id}];
+assert(api.apply(p).ok);assert.equal(data.a.heroTokenId,hiddenHero.id);
+for(const value of ['',null]){
+ p=patch();p.changes=[{op:'set',path:['heroTokenId'],value}];assert(api.apply(p).ok);assert.equal(data.a.heroTokenId,value);
+}
+p=patch();p.changes=[{op:'remove',path:['heroTokenId']}];assert(api.apply(p).ok);assert.equal(data.a.heroTokenId,undefined);
+data.a.heroTokenId='old-unresolved-hero';p=patch();assert(api.apply(p).ok,'unrelated edits do not newly reject an existing unresolved hero');
+console.log('PASS guarded hero selection: hidden tokens, final scene alias, other location, clearing, rollback and legacy unrelated edits.');

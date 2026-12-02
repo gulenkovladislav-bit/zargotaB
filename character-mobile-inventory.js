@@ -52,7 +52,7 @@
  function rows(c){
   var out=[];
   ['inventoryItems','equipItems'].forEach(function(field){(c[field]||[]).forEach(function(item,index){if(!item||typeof item!=='object')return;out.push({key:field+'-'+index,field:field,index:index,item:item,equipped:!!item.equipped});});});
-  var armory=typeof w.loadArmoryItems==='function'?w.loadArmoryItems():[];
+  var armory=typeof w.loadArmoryItems==='function'?w.loadArmoryItems(c):[];
   Object.keys(c.arenaEquipSlots||{}).forEach(function(slot){var item=armory.find(function(x){return String(x.id)===String(c.arenaEquipSlots[slot]);});if(item)out.push({key:'armory-'+slot,slot:slot,item:item,armory:true,equipped:true});});
   return out;
  }
@@ -83,7 +83,7 @@
   viewer.addEventListener('keydown',function(ev){ev.stopPropagation();if(ev.key==='Escape'){ev.preventDefault();closeArt(true);}else if(ev.key==='Tab'){ev.preventDefault();viewer.querySelector('[data-zgmi=art-close]').focus({preventScroll:true});}});
   (w.ZargotaGmTable?.portal()||document.body).appendChild(viewer);if(w.ZargotaGmTable)w.ZargotaGmTable.presentDialog(viewer);else viewer.showModal();
  }
- function card(c,row){var view=displayRow(row),qty=Math.max(1,parseInt(row.item.qty,10)||1),primary=primaryProperty(c,view);return button('item',name(c,view),'<span class="zgmi-art">'+art(c,view)+'</span><span class="zgmi-card-copy"><strong>'+e(name(c,view).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u,''))+'</strong><span class="zgmi-card-meta"><span>'+e(kind(view))+'</span>'+(primary?'<span class="zgmi-card-property">'+rich(primary)+'</span>':'')+'</span>'+(row.equipped?'<span class="zgmi-card-equipped"><i aria-hidden="true">✓</i>'+t('Экипировано','Споряджено')+'</span>':'')+'</span>'+(qty>1?'<span class="zgmi-qty">×'+qty+'</span>':''),'class="zgmi-card" data-key="'+e(row.key)+'"');}
+ function card(c,row){var view=displayRow(row),qty=Math.max(1,parseInt(row.item.qty,10)||1),primary=primaryProperty(c,view);return button('item',name(c,view),'<span class="zgmi-art">'+art(c,view)+'</span><span class="zgmi-card-copy"><strong>'+e(name(c,view).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u,''))+'</strong><span class="zgmi-card-meta"><span>'+e(kind(view))+'</span>'+(primary?'<span class="zgmi-card-property">'+rich(primary)+'</span>':'')+'</span>'+(row.equipped?'<span class="zgmi-card-equipped"><i aria-hidden="true">✓</i>'+t('Экипировано','Споряджено')+'</span>':'')+'</span>'+(qty>1?'<span class="zgmi-qty">×'+qty+'</span>':''),'class="zgmi-card" '+(w.ZargotaGmTable?.isOpen()&&!row.armory?'draggable="true" ':'')+'data-key="'+e(row.key)+'"');}
  function markup(c){
   var v=state(),list=selected(c),pages=pageSlices(c,list),count=pages.length;v.page=Math.min(v.page,count-1);
   var cards=pages[v.page].map(function(row){return card(c,row);});
@@ -120,7 +120,59 @@
  function detailHTML(c,row){
   var equipLabel=row.equipped?t('Снять','Зняти'):t('Экипировать','Спорядити');
   var action=equipmentAction(row)?button('equip',equipLabel,equipLabel,'class="zgmi-primary-action"'):useAction(row)?button('use',t('Использовать','Використати'),t('Использовать','Використати'),'class="zgmi-primary-action"'):'';
-  return '<header class="zgmi-detail-toolbar">'+button('detail-menu',t('Действия предмета','Дії предмета'),w.ZargotaMobileSheet.settingsIcon(),'aria-expanded="false"')+button('close',t('Закрыть','Закрити'),'×')+'</header>'+itemPage(c,row,!action&&row.field==='inventoryItems')+'<p class="zgmi-use-error" role="alert">'+e(useError)+'</p>'+(action?'<footer class="zgmi-item-actions">'+action+(row.field==='inventoryItems'?quantityButton(row):'')+'</footer>':'');
+  return '<header class="zgmi-detail-toolbar">'+button('detail-menu',t('Действия предмета','Дії предмета'),w.ZargotaMobileSheet.settingsIcon(),'aria-expanded="false"')+button('close',t('Закрыть','Закрити'),'×')+'</header>' +itemPage(c,row,!action&&row.field==='inventoryItems')+chargeControls(c,row)+'<p class="zgmi-use-error" role="alert">'+e(useError)+'</p>'+(action?'<footer class="zgmi-item-actions">'+action+(row.field==='inventoryItems'?quantityButton(row):'')+'</footer>':'');
+ }
+ // Legacy armory definitions are shared; their spent uses belong to the sheet.
+ var legacyChargeLimits={imo64qkapzvd:3,imrxomcjft6f:1,imrxqcnk19m7:1};
+ function chargeState(c,row){
+  var item=row.item;
+  if(row.armory){
+   var max=legacyChargeLimits[item.id],key='armory-'+item.id;
+   if(!Number.isInteger(max))return null;
+   return {key:key,max:max,left:Math.max(0,max-Math.max(0,Number(c.abilityUsage?.[key]?.used)||0))};
+  }
+  if(row.field!=='inventoryItems'||!Number.isInteger(item.maxCharges)||item.maxCharges<1||
+     !Number.isInteger(item.charges)||item.charges<0||item.charges>item.maxCharges||useAction(row))return null;
+  return {max:item.maxCharges,left:item.charges};
+ }
+ function chargeControls(c,row){
+  var state=chargeState(c,row);
+  if(!state)return '';
+  return '<div class="zgmi-quantity" role="group" aria-label="'+t('Заряды','Заряди')+'">'+
+    button('charge-minus',t('Потратить заряд','Витратити заряд'),mark(false),usePending||!state.left?'disabled':'')+
+    '<span aria-live="polite">'+t('Заряды','Заряди')+' <b>'+state.left+' / '+state.max+'</b></span>'+
+    button('charge-plus',t('Восстановить заряд','Відновити заряд'),mark(true),usePending||state.left===state.max?'disabled':'')+'</div>';
+ }
+ async function changeCharge(delta){
+  var c=character(),row=c&&resolveDetail(c),state=row&&chargeState(c,row);
+  if(usePending||!state)return;
+  var item=row.item,next=state.left+delta,oldUsage;
+  if(next<0||next>state.max)return;
+  usePending=true;useError='';
+  if(state.key){
+   c.abilityUsage=c.abilityUsage||{};
+   oldUsage=c.abilityUsage[state.key];
+   c.abilityUsage[state.key]=Object.assign({},oldUsage,{max:state.max,used:state.max-next});
+  }else item.charges=next;
+  updateDetail();
+  try{
+   var saved=await w.saveChars({reason:'inventory-charge'});
+   if(!saved||saved.ok===false)throw Error();
+  }catch(_){
+   var owner=(w.characters||[]).find(x=>String(x.id)===String(c.id))||c;
+   if(state.key){
+    if(owner.abilityUsage?.[state.key]?.used===state.max-next){
+     if(oldUsage)owner.abilityUsage[state.key]=oldUsage;
+     else delete owner.abilityUsage[state.key];
+    }
+   }else{
+    var live=owner.inventoryItems.find(x=>sameItem(x,item));
+    if(live&&live.charges===next)live.charges=state.left;
+   }
+   if(detail&&sameItem(detail.item,item))useError=t('Не удалось сохранить заряд.','Не вдалося зберегти заряд.');
+  }finally{
+   usePending=false;if(detail&&sameItem(detail.item,item))updateDetail();refresh(c.id);
+  }
  }
  function quantityHTML(c,row){return '<header><h2>'+t('Количество','Кількість')+'</h2>'+button('quantity-cancel',t('Вернуться к предмету','Повернутися до предмета'),'×')+'</header><p class="zgmi-quantity-name">'+e(name(c,row))+'</p><div class="zgmi-quantity zgmi-quantity-editor">'+button('minus',t('Уменьшить количество','Зменшити кількість'),mark(false),quantityDraft>1?'':'disabled')+'<strong aria-live="polite">'+quantityDraft+'</strong>'+button('plus',t('Увеличить количество','Збільшити кількість'),mark(true))+'</div><div class="zgmi-dialog-actions">'+button('quantity-cancel',t('Отмена','Скасувати'),t('Отмена','Скасувати'))+button('quantity-save',t('Сохранить','Зберегти'),t('Сохранить','Зберегти'))+'</div>';}
  function updateDetail(){var c=character(),row=c&&resolveDetail(c);if(!row){close();return;}present(name(c,row),quantityDraft===null?detailHTML(c,row):quantityHTML(c,row));var panel=document.querySelector('#zgmi-dialog>section'),mode=quantityDraft===null?'item':'quantity';panel.dataset.view=mode;}
@@ -194,7 +246,7 @@
   }
   if(action==='confirm-remove'){c[row.field].splice(row.index,1);w.saveChars({reason:'inventory-remove'});close();refresh();return;}
   if(action==='equip'){
-   if(row.armory){delete c.arenaEquipSlots[row.slot];w.saveChars({reason:'inventory-equip',sound:'equipmentChange'});w.renderCharSheet();}
+   if(row.armory){w.releaseCharacterArmorySlot(c,row.slot);w.saveChars({reason:'inventory-equip',sound:'equipmentChange'});w.renderCharSheet();}
    else if(row.field==='equipItems')w.toggleEquip(c.id,row.index);else w.toggleInventoryEquip(c.id,row.index);
    close();refresh();return;
   }
@@ -203,6 +255,19 @@
   if(action==='quantity-save'&&quantityDraft!==null&&row.field==='inventoryItems'){var delta=quantityDraft-Math.max(1,parseInt(row.item.qty,10)||1);quantityDraft=null;if(delta)w.charInventoryChangeQty(c.id,row.index,delta);updateDetail();document.querySelector('#zgmi-dialog [data-zgmi=quantity]')?.focus({preventScroll:true});return;}
   if((action==='plus'||action==='minus')&&quantityDraft!==null&&row.field==='inventoryItems'){quantityDraft=Math.max(1,quantityDraft+(action==='plus'?1:-1));updateDetail();}
  }
+ document.addEventListener('dragstart',function(ev){
+  var card=ev.target.closest('.zg-gm-sheet-host .zgmi-card[draggable="true"]'),c=character();
+  if(!card||!c)return;
+  var row=rows(c).find(function(r){return r.key===card.dataset.key;});
+  if(!row||row.armory||usePending){ev.preventDefault();return;}
+  var view=displayRow(row),item=Object.assign({},view.item);
+  item.name=item.name||item.text||name(c,view);
+  item.id=String(item.definitionId||item.catalogItemId||item.id||row.item.itemId||crypto.randomUUID());
+  item.image=artSources(view).full||item.image||'';
+  delete item.definitionSnapshot;
+  w.ZargotaTableObjects.beginSheetDrag(ev,c.id,{field:row.field,index:row.index,item:structuredClone(row.item)},
+   Object.assign(item,{_item:true,label:item.name,labelUk:item.nameUk}),{qty:Math.max(1,Number(row.item.qty)||1)});
+ });
  var itemContext=null;
  function closeItemContext(){if(itemContext)itemContext.remove();itemContext=null;}
  document.addEventListener('contextmenu',function(ev){
@@ -264,7 +329,7 @@
   else if(a==='coin-plus'||a==='coin-minus'){coinDraft.value=Math.max(0,coinDraft.value+(a==='coin-plus'?coinDraft.step:-coinDraft.step));showCoin();}
   else if(a==='coin-step'){coinDraft.step=Number(b.dataset.step);showCoin();}
   else if(a==='coin-save'){w.setCoin(c.id,coinDraft.key,coinDraft.value);close();refresh();}
-  else if(a==='use')useItem();else if(a==='detail-return')updateDetail();else mutate(a);
+  else if(a==='charge-minus'||a==='charge-plus')changeCharge(a==='charge-plus'?1:-1);else if(a==='use')useItem();else if(a==='detail-return')updateDetail();else mutate(a);
  });
  document.addEventListener('input',function(ev){if(catalogView&&ev.target.matches('[data-zgmi-search]')){catalogView.query=ev.target.value;catalogView.page=0;updateCatalogResults();}if(itemDraft&&ev.target.matches('[data-zgmi-field]')){var field=ev.target.dataset.zgmiField;itemDraft[field]=field==='equipped'?ev.target.checked:ev.target.value;}});
  document.addEventListener('change',function(ev){if(catalogView&&ev.target.matches('[data-zgmi-category]')){catalogView.category=ev.target.value;catalogView.page=0;updateCatalogResults();}if(ev.target.matches('[data-zgmi-image]'))loadImage(ev.target.files[0]);if(ev.target.matches('[data-zgmi-sort]')){state().sort=ev.target.value;state().page=0;refresh();}});

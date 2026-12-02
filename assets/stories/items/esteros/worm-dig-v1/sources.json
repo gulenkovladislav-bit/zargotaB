@@ -1,0 +1,19 @@
+{
+  "created": "2026-10-26",
+  "generator": "image_gen built-in",
+  "assets": [
+    {
+      "file": "digging-stick.png",
+      "source": "exec-43a9df50-b5a6-453f-bdb3-ae5c30869185.png",
+      "description": "Isolated pointed weathered digging stick, transparent background."
+    },
+    {
+      "file": "worms.png",
+      "source": "exec-6b2f5b01-14bb-4d4a-b057-1f6c192e925b.png",
+      "description": "Ordinary earthworms on a small dead leaf, transparent background."
+    }
+  ],
+  "background": "assets/stories/esteros/root-pull/soil-closeup-v1.png",
+  "audio": "assets/stories/audio/surfaces/recorded-v1/sources.json",
+  "inspectionAudio": "assets/stories/audio/heavy-cloth-rustle-jacobzeier-163164.mp3"
+}

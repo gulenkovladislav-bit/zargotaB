@@ -1,5 +1,12 @@
-.zg-story-environment{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.zg-story-environment{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:auto}
+.zg-story-environment>*{z-index:3}
+.zg-story-environment>.is-swampMist{z-index:110}
 .zg-story-decoration{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.zg-story-decoration.is-ripples{overflow:hidden}
+.zg-story-ripple-source{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.zg-story-ripple-ring{position:absolute;inset:0;box-sizing:border-box;border:1.3px solid #b1b9a6;border-radius:49% 51% 48% 52%;box-shadow:0 1.2px 0 #111d19b3,inset 0 1px 0 #d0d4bd33;opacity:0;animation:zg-water-ripple 12s linear infinite;pointer-events:none}
+@keyframes zg-water-ripple{0%{transform:scale(.06);opacity:0}3%{opacity:.7}14%{opacity:.65}32%{opacity:.26}44%{transform:scale(1);opacity:0}100%{transform:scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.zg-story-ripple-ring{animation:none;transform:scale(.55);opacity:.12}.zg-story-ripple-ring:not(:first-child){display:none}}
 .zg-story-effect-texture{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:var(--texture-opacity,1)}
 .zg-story-decoration.is-cloud .zg-story-effect-texture{display:block;top:18%;height:65%;background:radial-gradient(ellipse,#e3e8ebbd,transparent 68%);filter:blur(12px);animation:zg-story-cloud var(--period,16s) ease-in-out infinite alternate}
 .zg-story-effect-light{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:var(--light-opacity,.55);transform-origin:center}
@@ -62,3 +69,112 @@
 /* Small local swarms. Detached DOM stops animation; motion does not block interaction. */
 .zg-story-fly{position:absolute;left:0;top:0;display:block;background:#45443f;border-radius:50%;box-shadow:0 0 .6px #c0b8a344;offset-rotate:auto;animation:zg-fly-flight var(--fly-period,4s) linear infinite;pointer-events:none}
 @keyframes zg-fly-flight{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* Resize hit areas follow the selected effect's rotated frame. */
+#zg-story-stage-settings .zg-effect-resize-handle{position:absolute;display:none;touch-action:none;z-index:2}
+#zg-story-stage-settings .zg-stage-water-area.selected .zg-effect-resize-handle{display:block}
+#zg-story-stage-settings .zg-effect-resize-handle::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);background:#d4dfce;border:1px solid #223e33;border-radius:1px;box-shadow:0 0 0 1px #a5cec580}
+#zg-story-stage-settings .zg-effect-resize-handle:hover::after{background:#f4d581}
+#zg-story-stage-settings .zg-effect-resize-handle:is([data-resize-edge=n],[data-resize-edge=s]){left:8px;right:8px;height:16px;cursor:ns-resize}
+#zg-story-stage-settings .zg-effect-resize-handle:is([data-resize-edge=e],[data-resize-edge=w]){top:8px;bottom:8px;width:16px;cursor:ew-resize}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=n]{top:-8px}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=s]{bottom:-8px}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=e]{right:-8px}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=w]{left:-8px}
+#zg-story-stage-settings .zg-effect-resize-handle:is([data-resize-edge=nw],[data-resize-edge=ne],[data-resize-edge=sw],[data-resize-edge=se]){width:16px;height:16px;z-index:3}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=nw]{top:-8px;left:-8px;cursor:nwse-resize}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=ne]{top:-8px;right:-8px;cursor:nesw-resize}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=sw]{bottom:-8px;left:-8px;cursor:nesw-resize}
+#zg-story-stage-settings .zg-effect-resize-handle[data-resize-edge=se]{bottom:-8px;right:-8px;cursor:nwse-resize}
+
+/* Static PNG scene objects share their image geometry with the player. */
+#zg-story-editor .zg-stage-minimap button.zg-stage-pin.is-scene-object{border:0!important;border-radius:0;background:transparent!important;box-shadow:none;padding:0;overflow:visible}
+#zg-story-editor .zg-stage-minimap button.zg-stage-pin.is-scene-object img{object-fit:contain!important;object-position:center!important;border-radius:0!important;filter:none;transform:rotate(var(--object-rotation,0deg));width:100%;height:100%}
+#zg-story-editor .zg-stage-minimap button.zg-stage-pin.is-scene-object.selected{outline:1px dashed #e2c578;outline-offset:3px}
+
+/* Local nature layers: only small silhouettes, no full-scene blur or frame loop. */
+.zg-nature-area{overflow:hidden;contain:layout paint}
+.zg-nature-particle{position:absolute;left:0;top:0;offset-rotate:auto;animation:zg-nature-travel 20s linear infinite;pointer-events:none}
+.zg-nature-body{display:block;position:relative;animation:zg-leaf-turn var(--wobble,3s) ease-in-out infinite;transform-origin:center;border-radius:85% 8% 80% 12%;box-shadow:inset 0 1px 0 #c58b6255}
+.zg-nature-body::after{content:"";position:absolute;left:12%;right:8%;top:50%;height:1px;background:#3a302855;transform:rotate(-16deg)}
+.is-fallingLeaves .zg-nature-particle{offset-rotate:0deg;animation-name:zg-leaf-fall}
+.is-groundLeaves .zg-nature-particle{animation-name:zg-leaf-gust}
+.is-groundLeaves .zg-nature-body{animation-name:zg-leaf-hop}
+@keyframes zg-nature-travel{0%{offset-distance:0%;opacity:0}8%{opacity:1}35%{offset-distance:36%}44%{offset-distance:37%}70%{offset-distance:69%;opacity:1}94%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes zg-leaf-fall{0%{offset-distance:0%;opacity:0}8%{opacity:1}32%{offset-distance:35%}42%{offset-distance:38%}68%{offset-distance:72%;opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes zg-leaf-gust{0%,12%{offset-distance:0%;opacity:0}18%{opacity:1}35%{offset-distance:45%}48%{offset-distance:78%}62%{offset-distance:94%;opacity:1}76%,90%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes zg-leaf-turn{0%{transform:rotate(-25deg) scaleX(.8)}35%{transform:rotate(48deg) scaleX(.18)}65%{transform:rotate(95deg) scaleX(-.85)}100%{transform:rotate(-25deg) scaleX(.8)}}
+/* Hops share the gust clock, so grounded leaves really settle between gusts. */
+.is-groundLeaves .zg-nature-body{animation:zg-leaf-hop linear infinite;animation-duration:inherit;animation-delay:inherit}
+.is-groundLeaves .zg-nature-particle .zg-nature-body{animation-duration:var(--travel-period,20s);animation-delay:var(--travel-delay,0s)}
+@keyframes zg-leaf-hop{0%,20%{transform:rotate(-8deg)}32%{transform:translateY(-8px) rotate(80deg) scaleX(.45)}40%{transform:translateY(0) rotate(155deg)}47%{transform:translateY(-4px) rotate(225deg)}55%{transform:translateY(0) rotate(285deg)}64%,100%{transform:rotate(300deg)}}
+.is-swampMist .zg-nature-particle{will-change:transform;opacity:.7;animation-name:zg-low-mist;animation-direction:alternate;animation-timing-function:ease-in-out}
+.is-swampMist{--mist-cloud:url("assets/stories/animations/swamp-mist-cloud-v1.png")}
+.is-swampMist .zg-nature-body{width:100%;height:100%;border-radius:0;box-shadow:none;animation:none;background:var(--mist-cloud) center/100% 100% no-repeat}
+.is-swampMist .zg-nature-particle:nth-child(even) .zg-nature-body{scale:-1 1}
+.is-swampMist .zg-nature-body::after{display:none}
+@keyframes zg-low-mist{from{transform:translate3d(-6%,-2%,0)}to{transform:translate3d(6%,2%,0)}}
+.is-worms .zg-nature-body{background:none;box-shadow:none;animation:none}
+.is-worms .zg-nature-body::after{display:none}
+.is-worms .zg-nature-body b{position:absolute;top:0;width:27%;height:100%;background:#6b5145;border-radius:50%;box-shadow:inset 0 1px 0 #b79d8166,0 1px 1px #16120e88;animation:zg-worm-flex var(--wobble,3s) ease-in-out infinite alternate}
+@keyframes zg-worm-flex{from{transform:translateY(-30%) rotate(-14deg)}to{transform:translateY(30%) rotate(14deg)}}
+.is-beetles .zg-nature-body{border-radius:45%;background:#272922;box-shadow:inset 0 1px 0 #b1ac8077,0 1px 1px #10100c;animation:zg-beetle-step .24s ease-in-out infinite alternate}
+.is-beetles .zg-nature-body::before{content:"";position:absolute;inset:-40% 12%;background:repeating-linear-gradient(90deg,transparent 0 20%,#33332b 22% 29%,transparent 31% 40%);z-index:-1;transform:skewX(20deg)}
+.is-beetles .zg-nature-body::after{left:86%;right:auto;top:15%;width:35%;height:70%;border-radius:50%;background:#292a23;transform:none}
+@keyframes zg-beetle-step{to{transform:rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.zg-nature-particle{animation:none!important;offset-distance:50%;opacity:.65}.zg-nature-body,.zg-nature-body b{animation:none!important}.is-fallingLeaves .zg-nature-particle{opacity:0}.is-swampMist .zg-nature-particle{opacity:.25}}
+
+/* Small ambient events keep their own staggered clock across editor redraws. */
+.zg-ambient-particle{animation-name:none;offset-path:none;offset-rotate:0deg}
+.zg-ambient-particle .zg-nature-body{border-radius:0;box-shadow:none;animation:none;transform-origin:center}
+.zg-ambient-particle .zg-nature-body::after{display:none}
+.is-reedFluff .zg-ambient-particle{animation-name:zg-reed-drift;animation-timing-function:linear}
+.is-reedFluff .zg-nature-body{background:radial-gradient(ellipse,#f0e5ce 0 16%,#d4c8afa6 38%,transparent 72%);animation:zg-reed-turn var(--wobble,4s) ease-in-out infinite alternate}
+.is-reedFluff .zg-nature-body::before,.is-reedFluff .zg-nature-body::after{content:"";display:block;position:absolute;left:-20%;top:45%;width:140%;height:1px;background:linear-gradient(90deg,transparent,#d2c9b999,transparent);transform:rotate(30deg)}
+.is-reedFluff .zg-nature-body::after{transform:rotate(-45deg)}
+@keyframes zg-reed-drift{0%{transform:translate(var(--p0x),var(--p0y));opacity:0}12%{opacity:var(--particle-alpha)}25%{transform:translate(var(--p1x),var(--p1y))}50%{transform:translate(var(--p2x),var(--p2y))}75%{transform:translate(var(--p3x),var(--p3y));opacity:var(--particle-alpha)}100%{transform:translate(var(--p4x),var(--p4y));opacity:0}}
+@keyframes zg-reed-turn{from{transform:rotate(-25deg) scaleX(.55)}to{transform:rotate(80deg) scaleX(1)}}
+.is-gnats .zg-ambient-particle{animation-name:zg-gnat-hover;animation-timing-function:ease-in-out}
+.is-gnats .zg-nature-body{border-radius:50%;background:#44423c;box-shadow:0 -1px 0 #d0c9b170}
+.is-gnats .zg-nature-body::before{content:"";position:absolute;left:-45%;top:-35%;width:180%;height:50%;border-radius:50%;background:#b7b1a142;transform:rotate(-15deg)}
+@keyframes zg-gnat-hover{0%,100%{transform:translate(var(--p0x),var(--p0y));opacity:.5}25%{transform:translate(var(--p1x),var(--p1y));opacity:var(--particle-alpha)}50%{transform:translate(var(--p2x),var(--p2y));opacity:.7}75%{transform:translate(var(--p3x),var(--p3y));opacity:var(--particle-alpha)}}
+.zg-ambient-ring{display:block;position:absolute;left:0;top:0;width:var(--ring-size);height:var(--ring-size);border:1px solid #abb7ad96;border-radius:50%;box-sizing:border-box;opacity:0;transform:translate(-50%,-50%) scale(0);animation:zg-bubble-ring var(--ambient-period) linear var(--ambient-delay) infinite}
+.is-waterBubbles .zg-nature-body{border-radius:50%;border:1px solid #b2bdb7a6;background:radial-gradient(ellipse at 35% 25%,#c7d0c26b,transparent 60%);box-shadow:inset 0 -1px 1px #111e1d99;animation:zg-water-bubble var(--ambient-period) linear var(--ambient-delay) infinite}
+@keyframes zg-water-bubble{0%,5%{opacity:0;transform:translate(-50%,-50%) scale(.15,.08)}10%{opacity:var(--particle-alpha);transform:translate(-50%,-50%) scale(.7,.4)}16%{opacity:var(--particle-alpha);transform:translate(-50%,-50%) scale(1,.6)}17%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.05,.35)}}
+@keyframes zg-bubble-ring{0%,16%{opacity:0;transform:translate(-50%,-50%) scale(.35,.15)}18%{opacity:.65;transform:translate(-50%,-50%) scale(.45,.2)}30%{opacity:0;transform:translate(-50%,-50%) scale(1,.45)}31%,100%{opacity:0}}
+.is-roofDrips .zg-nature-body{border-radius:50%;background:linear-gradient(180deg,transparent,#b8c4c0aa);animation:zg-roof-drop var(--ambient-period) linear var(--ambient-delay) infinite}
+.is-roofDrips .zg-ambient-ring{top:var(--drop-distance);border-color:#9da9a077;animation-name:zg-drop-splash}
+@keyframes zg-roof-drop{0%,2%{opacity:0;transform:translate(-50%,0) scale(.28,.5)}3%{opacity:var(--particle-alpha);transform:translate(-50%,0) scale(.3,.7)}6%{transform:translate(-50%,calc(var(--drop-distance) * .2)) scale(.25,1.3);opacity:var(--particle-alpha)}11%{transform:translate(-50%,var(--drop-distance)) scale(.2,1.7);opacity:var(--particle-alpha)}12%,100%{transform:translate(-50%,var(--drop-distance)) scale(.8,.2);opacity:0}}
+@keyframes zg-drop-splash{0%,10%{opacity:0;transform:translate(-50%,-50%) scale(.15,.06)}12%{opacity:.55;transform:translate(-50%,-50%) scale(.3,.12)}19%,100%{opacity:0;transform:translate(-50%,-50%) scale(1,.35)}}
+.is-hearthSmoke .zg-ambient-particle{animation-name:zg-hearth-smoke;animation-timing-function:linear;transform-origin:50% 100%}
+.is-hearthSmoke .zg-nature-body{background:radial-gradient(ellipse at 42% 28%,#a5aaa175,transparent 55%),radial-gradient(ellipse at 65% 65%,#9da39b8c,transparent 57%);transform:translate(-50%,-85%);border-radius:50%}
+@keyframes zg-hearth-smoke{0%{transform:translate(0,0) scale(.25,.55) rotate(0);opacity:0}16%{opacity:var(--particle-alpha)}48%{transform:translate(calc(var(--smoke-drift) * .4),calc(var(--smoke-rise) * .43)) scale(.65,.8) rotate(var(--smoke-turn));opacity:.7}80%{opacity:.25}100%{transform:translate(var(--smoke-drift),var(--smoke-rise)) scale(1.2,1) rotate(calc(var(--smoke-turn) * -1));opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ .zg-ambient-particle,.zg-ambient-particle *,.zg-ambient-particle::before,.zg-ambient-particle::after{animation:none!important}
+ .is-reedFluff .zg-ambient-particle,.is-gnats .zg-ambient-particle,.is-waterBubbles .zg-ambient-particle,.is-roofDrips .zg-ambient-particle{opacity:0}
+ .is-hearthSmoke .zg-ambient-particle{opacity:.15;transform:translate(0,calc(var(--smoke-rise) * .35)) scale(.6,.8)}
+}
+/* Brush masks stay fixed while foam moves through the painted shoreline. */
+.zg-story-decoration.is-water.has-water-mask .zg-story-effect-texture{inset:-150px;width:calc(100% + 300px);height:calc(100% + 300px);background-size:240px 40px;background-repeat:repeat}
+.zg-story-decoration.is-water.has-water-mask .zg-story-effect-texture.is-second{background-position:120px 20px}
+
+.zg-surf-foam{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.zg-story-rustling-shrub{position:absolute;pointer-events:none}
+.zg-story-shrub-crop{position:absolute;inset:0;background-repeat:no-repeat;transform-origin:46% 97%;animation:zg-shrub-twitch 8.3s linear infinite}
+.zg-story-shrub-leaf{position:absolute;opacity:0;width:var(--leaf-size);height:calc(var(--leaf-size)*.53);border-radius:100% 0 82% 12%;background:linear-gradient(162deg,hsl(var(--leaf-hue) 42% 54%) 0 47%,hsl(var(--leaf-hue) 42% 30%) 50%);animation:zg-shrub-shedding 8.3s ease-out var(--leaf-delay) infinite}
+@keyframes zg-shrub-twitch{
+  0%,12%,42%,54%,100%{transform:none}
+  3%,45%{transform:rotate(2.2deg) skewX(.5deg)}
+  6%{transform:rotate(-1.5deg)}
+  9%,49%{transform:rotate(.9deg)}
+}
+@keyframes zg-shrub-shedding{
+  0%{opacity:0;transform:translate(0,0) rotate(15deg)}
+  3%{opacity:.96}
+  8%{transform:translate(calc(var(--leaf-x)*.46),-9px) rotate(calc(var(--leaf-turn)*.38)) scaleY(.6)}
+  15%{opacity:.82;transform:translate(calc(var(--leaf-x)*.8),8px) rotate(calc(var(--leaf-turn)*.72))}
+  24%,100%{opacity:0;transform:translate(var(--leaf-x),var(--leaf-y)) rotate(var(--leaf-turn)) scaleY(.55)}
+}
+@media(prefers-reduced-motion:reduce){
+  .zg-story-shrub-leaf:nth-child(-n+4){opacity:.75;transform:translate(12px,-3px) rotate(23deg)}
+}

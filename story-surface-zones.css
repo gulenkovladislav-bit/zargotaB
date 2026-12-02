@@ -1,0 +1,34 @@
+.zg-surface-step{position:absolute;pointer-events:none;z-index:9;transform:translate(-50%,-10%);animation:zgSurfaceLifetime .9s linear both}
+.zg-surface-step.is-water i{position:absolute;inset:0;border:1px solid #b8ceca99;border-radius:50%;animation:zgSurfaceWater .8s ease-out both;animation-delay:calc(var(--n)*.1s)}
+.zg-surface-step.is-grass i{position:absolute;left:50%;top:50%;width:3px;height:7px;border-radius:70% 0;background:#a9a17d99;animation:zgSurfaceGrass .65s ease-out both;animation-delay:calc(var(--n)*.025s)}
+.zg-grass-response{position:absolute;pointer-events:none;z-index:2;mask-size:100% 100%;mask-repeat:no-repeat}
+.zg-grass-response canvas{display:block;width:100%;height:100%;transform-origin:50% 85%;animation:zgGrassBend .85s ease-in-out both}
+@keyframes zgGrassBend{0%,100%{transform:none}24%{transform:skewX(3deg) translateX(2px)}56%{transform:skewX(-1.5deg) translateX(-1px)}78%{transform:skewX(.6deg)}}
+@media(prefers-reduced-motion:reduce){.zg-grass-response{display:none}}
+@keyframes zgSurfaceWater{from{transform:scale(.12);opacity:.65}to{transform:scale(1.35);opacity:0}}
+@keyframes zgSurfaceGrass{from{transform:translate(0,0) rotate(0);opacity:.65}to{transform:translate(var(--dx),var(--dy)) rotate(80deg);opacity:0}}
+@keyframes zgSurfaceLifetime{from{opacity:1}to{opacity:1}}
+.zg-object-overlay polygon.is-surface{fill:transparent;stroke:#87c7dc;stroke-dasharray:.45 .3}
+.zg-object-overlay polygon.is-surface.selected{fill:#78bbd52b;stroke:#afe5ef}
+.zg-object-mask-preview.is-surface{filter:sepia(1) saturate(3) hue-rotate(145deg);pointer-events:auto;cursor:pointer}
+.zg-object-mask-preview.is-blocked{filter:sepia(1) saturate(3);pointer-events:auto;cursor:pointer}
+#zg-story-editor .zg-stage-zones-menu>div{min-width:260px}
+#zg-story-editor :is(.zg-stage-zones-menu,.zg-stage-points-menu)>div[popover]{position:fixed;inset:auto;margin:0;box-sizing:border-box;width:300px;min-width:0;max-width:calc(100vw - 16px);overflow:auto;color:#e1ce9b}
+#zg-story-editor :is(.zg-stage-zones-menu,.zg-stage-points-menu)>div[popover]:not(:popover-open){display:none}
+#zg-story-editor :is(.zg-stage-zones-menu,.zg-stage-points-menu)>div[popover]::backdrop{background:transparent;pointer-events:none}
+#zg-story-editor :is(.zg-stage-zones-menu,.zg-stage-points-menu)>div[popover] button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+#zg-story-editor .zg-stage-toolbar{align-items:center}
+#zg-story-editor .zg-occlusion-brush-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 0 100%;order:1;min-width:0;box-sizing:border-box;padding:6px 0}
+#zg-story-editor .zg-occlusion-brush-tools input[type=range]{flex:0 1 180px;width:180px;max-width:100%;min-width:80px;min-height:0;height:20px;padding:0;margin:0}
+#zg-story-editor .zg-occlusion-brush-tools>span{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px;min-width:38px}
+#zg-story-editor .zg-occlusion-brush-tools button{flex:none;white-space:nowrap}
+.zg-zone-menu-row{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px 0}
+.zg-zone-menu-row strong{grid-column:1/-1;font-size:13px;color:#e1ce9b}
+/* Keep pins and the current drawing visible; this is an editor-only preference. */
+.zg-zone-outlines-hidden .zg-object-overlay [data-zone-id],.zg-zone-outlines-hidden .zg-stage-radius{visibility:hidden;pointer-events:none}
+#zg-story-editor .zg-stage-clipboard{order:1;display:flex;align-items:center;gap:5px;max-width:100%;margin-left:auto;font-size:12px;color:#d8ca9e}
+#zg-story-editor .zg-stage-clipboard[hidden]{display:none}
+#zg-story-editor .zg-stage-clipboard>span{min-width:0;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zg-story-editor .zg-stage-clipboard>button{flex:none;padding:5px 8px;min-height:30px}
+
+#zg-story-editor .zg-stage-points-menu>div[popover]{width:230px}

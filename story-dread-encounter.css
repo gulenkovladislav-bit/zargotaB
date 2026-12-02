@@ -1,0 +1,70 @@
+.zg-dread-vignette{position:absolute;inset:0;z-index:24;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 22%,#030505 100%);opacity:0}
+.zg-dread-world-creature{position:absolute;z-index:19;width:auto;max-width:25%;object-fit:contain;pointer-events:none;filter:blur(1.9px) brightness(.43) saturate(.55);opacity:0;will-change:transform,opacity}
+.zg-dread-look,.zg-dread-burst{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#080b09;color:#dfc98b}
+.zg-dread-look::backdrop,.zg-dread-burst::backdrop{background:transparent}
+.zg-dread-look-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 43%;will-change:transform}
+.zg-dread-look-creature{position:absolute;left:50%;top:49%;height:43%;max-width:60%;object-fit:contain;transform:translate(-50%,-50%);filter:blur(2.3px) brightness(.33);opacity:0;pointer-events:none}
+.zg-dread-look-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 12%,#000 100%);opacity:.2}
+.zg-dread-look button,.zg-dread-burst button{position:absolute;right:24px;bottom:24px;z-index:3;padding:12px 24px;border:1px solid #9a834e;border-radius:8px;background:#15211ee6;color:#e2cd94;font:20px Georgia,serif;cursor:pointer}
+.zg-dread-burst{background:radial-gradient(ellipse,#080b0933 24%,#030505dd 100%);backdrop-filter:blur(3px)}
+.zg-dread-burst img{position:absolute;left:50%;top:50%;width:85vw;height:87dvh;object-fit:contain;transform:translate(-50%,-50%);filter:blur(1.2px) brightness(.68);animation:zg-dread-lunge .65s cubic-bezier(.15,.8,.25,1) both}
+@keyframes zg-dread-lunge{0%{opacity:0;transform:translate(-50%,-36%) scale(.35);filter:blur(7px) brightness(.35)}65%{opacity:1;transform:translate(-50%,-50%) scale(1.03);filter:blur(2px) brightness(.75)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(1.2px) brightness(.68)}}
+.zg-story-play-token.is-unmarked-look{border:0!important;background:transparent!important;box-shadow:none!important}
+.zg-story-play-token.is-unmarked-look .zg-story-token-name{display:none}
+@media(prefers-reduced-motion:reduce){.zg-dread-burst img{animation:none}.zg-dread-world-creature{will-change:auto}}
+
+/* Modal dialogs sit above the DOM cursor; use the same gold arrow as a native cursor. */
+.zg-story-player .zg-dread-look,.zg-story-player .zg-dread-look *,.zg-story-player .zg-dread-burst,.zg-story-player .zg-dread-burst *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='42' height='42'%3E%3Cdefs%3E%3ClinearGradient id='gold' x2='1' y2='1'%3E%3Cstop stop-color='%23fff1b5'/%3E%3Cstop offset='.45' stop-color='%23dfb55c'/%3E%3Cstop offset='1' stop-color='%2395602a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%23302213' stroke-width='3' stroke-linejoin='round'%3E%3Cpath fill='url(%23gold)' d='M3 3 L29 22 L19 24 L25 36 L20 39 L14 27 L7 34 Z'/%3E%3Cpath d='M5 6 L14 23 L26 22 M14 23 L8 30' fill='none' stroke='%23ffedaf' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") 3 3,auto!important}
+
+.zg-dread-thought{position:absolute;z-index:50;bottom:10%;left:50%;transform:translateX(-50%);width:min(680px,80%);display:flex;align-items:center;gap:16px;padding:12px 22px;color:#e0d5b9;background:linear-gradient(90deg,transparent,#0b100ef2 12%,#0b100ef2 88%,transparent);pointer-events:none;animation:zg-dread-thought-in .45s ease both}
+.zg-dread-thought-portrait{width:76px;height:76px;flex-shrink:0;object-fit:cover;border-radius:50%;border:1px solid #a48b54}
+.zg-dread-thought p{font:clamp(18px,2vw,25px)/1.45 Georgia,serif;margin:0;text-shadow:0 2px 3px #000}
+.zg-dread-death{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#030505;color:#cec8b8;text-align:center;animation:zg-dread-death-in 1.6s ease both;cursor:auto!important}
+.zg-dread-death[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.zg-dread-death::backdrop{background:transparent}
+.zg-dread-death p{font:32px Georgia,serif}
+.zg-dread-death button{padding:12px 24px;border:1px solid #9a834e;border-radius:8px;background:#15211e;color:#e2cd94;font:20px Georgia,serif;cursor:pointer!important}
+@keyframes zg-dread-thought-in{from{opacity:0}to{opacity:1}}
+@keyframes zg-dread-death-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zg-dread-thought,.zg-dread-death{animation:none}}
+
+/* The grove keeps its authored camera. Quiet foreground haze supplies depth. */
+.has-staged-dread .zg-dread-world-creature{max-width:32%;mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 82%,transparent 100%)}
+.has-staged-dread .zg-dread-vignette{background:radial-gradient(ellipse at 50% 38%,transparent 30%,#030707b3 100%)}
+.zg-dread-look.is-staged .zg-dread-look-creature{max-width:75%;mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+.zg-dread-look.is-staged::after{content:"";position:absolute;inset:45% -20% 0;pointer-events:none;opacity:.13;background:radial-gradient(ellipse at 30% 70%,#a3aaa075,transparent 57%),radial-gradient(ellipse at 80% 60%,#68716e88,transparent 48%);filter:blur(22px);animation:zg-dread-haze 29s ease-in-out infinite alternate}
+@keyframes zg-dread-haze{from{transform:translateX(-4%)}to{transform:translateX(6%)}}
+@media(max-width:600px){.zg-dread-thought{bottom:15%;width:90%;box-sizing:border-box;gap:10px;padding:12px}.zg-dread-thought-portrait{width:50px;height:50px}.zg-dread-thought p{font-size:18px}.zg-dread-look button{right:16px;bottom:max(18px,env(safe-area-inset-bottom));font-size:18px}}
+@media(prefers-reduced-motion:reduce){.zg-dread-look.is-staged::after{animation:none}}
+
+/* Native modal top layers cannot display the game's DOM cursor underneath. */
+.zg-story-player.zg-has-cursor .zg-dread-death,.zg-story-player.zg-has-cursor .zg-dread-death *{cursor:auto!important}
+.zg-story-player.zg-has-cursor .zg-dread-death button{cursor:pointer!important}
+
+/* Independently drifting, feathered regions of the original transparent fog image. */
+.zg-dread-fog-material{aspect-ratio:992/1586;width:auto;padding:0;border:0;background:none;box-shadow:none;isolation:isolate;overflow:visible}
+.has-corridor-dread .zg-story-play-token.is-hero>img{opacity:var(--dread-portrait-opacity,1)!important;filter:grayscale(var(--dread-touch,0));transition:opacity 1.4s ease,filter 1.4s ease}
+@media(prefers-reduced-motion:reduce){.has-corridor-dread .zg-story-play-token.is-hero>img{transition:none}}
+.has-whisper-contact .zg-dread-fog{aspect-ratio:992/1586;width:auto;max-width:32%;padding:0;border:0;border-radius:0;background:none;box-shadow:none;overflow:visible;pointer-events:auto;transform:translate(-50%,-100%);filter:blur(.5px) brightness(.88) saturate(.45);isolation:isolate}
+.has-whisper-contact .zg-dread-fog:focus-visible{outline:1px solid #cbb77b88;outline-offset:8px}
+.zg-story-player.has-whisper-contact button.zg-dread-fog:hover:not(:disabled),.zg-story-player.has-whisper-contact button.zg-dread-fog:active:not(:disabled){transform:translate(-50%,-100%);background:none;box-shadow:none;filter:blur(.5px) brightness(.88) saturate(.45)}
+.zg-dread-fog-part{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;animation:zg-whisper-material 7.7s ease-in-out infinite alternate;will-change:opacity,transform;mask-repeat:no-repeat;mask-size:120% 115%;mask-position:50% 50%}
+.zg-dread-fog-part:nth-child(1){opacity:.24;animation:none;mask-image:linear-gradient(#000,transparent)}
+.zg-dread-fog-part:nth-child(2){mask-image:radial-gradient(ellipse 34% 27% at 56% 18%,#000 40%,transparent 92%);animation-duration:5.7s;animation-delay:-1.8s}
+.zg-dread-fog-part:nth-child(3){mask-image:radial-gradient(ellipse 30% 35% at 26% 42%,#000 30%,transparent 95%);animation-duration:8.9s;animation-delay:-4.3s}
+.zg-dread-fog-part:nth-child(4){mask-image:radial-gradient(ellipse 30% 34% at 73% 42%,#000 30%,transparent 95%);animation-duration:6.7s;animation-delay:-2.5s}
+.zg-dread-fog-part:nth-child(5){mask-image:radial-gradient(ellipse 37% 28% at 47% 57%,#000 32%,transparent 93%);animation-duration:10.3s;animation-delay:-6.2s}
+.zg-dread-fog-part:nth-child(6){mask-image:radial-gradient(ellipse 44% 36% at 51% 79%,#000 22%,transparent 90%);animation-duration:9.1s;animation-delay:-3.4s}
+@keyframes zg-whisper-material{0%{opacity:.12;transform:translate(-1.4%,1%) scale(.98);mask-position:42% 46%}42%{opacity:.95}100%{opacity:.25;transform:translate(1.4%,-1.4%) scale(1.025);mask-position:58% 54%}}
+.has-whisper-contact .zg-story-play-token.is-hero>img{opacity:var(--dread-portrait-opacity,1)!important;filter:grayscale(var(--dread-touch,0));transition:opacity 1.4s ease,filter 1.4s ease}
+.has-whisper-contact.is-dread-dissolving .zg-story-play-token.is-hero{border-color:#bbaa6688;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.zg-dread-fog-part{animation:none;opacity:.4;will-change:auto}.zg-dread-fog-part:nth-child(1){opacity:.08}.has-whisper-contact .zg-story-play-token.is-hero>img{transition:none}}
+
+/* Respite uses static masks: only opacity/transform animate, never the map size. */
+.zg-story-player[data-grove-stage] .zg-dread-fog-part{animation-name:zg-grove-fog-drift}
+.zg-story-player[data-grove-stage="0"] .zg-dread-fog-part,
+.zg-story-player[data-grove-stage="1"] .zg-dread-fog-part{animation-play-state:paused}
+.zg-story-player[data-grove-stage] .zg-dread-vignette{transition:opacity 1s linear}
+.zg-story-player[data-grove-direction="foraging"] .zg-dread-fog-part:first-child{opacity:.72;mask-image:none;-webkit-mask-image:none;animation:none;will-change:auto}
+@keyframes zg-grove-fog-drift{0%{opacity:.18;transform:translate(-1%,.6%)}45%{opacity:.85}100%{opacity:.26;transform:translate(1%,-.8%)}}
+@media(prefers-reduced-motion:reduce){.zg-story-player[data-grove-stage] .zg-dread-fog-part{animation:none}.zg-story-player[data-grove-stage] .zg-dread-vignette{transition:none}}

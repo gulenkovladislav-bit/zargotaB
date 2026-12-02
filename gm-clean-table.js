@@ -91,6 +91,7 @@
     var shared=w.ZargotaPersistentCharacters?w.ZargotaPersistentCharacters.tableHeroes():[];
     var participants=w.ZargotaGmParticipants?.rows(rows);
     rows=participants||rows.filter(function(row){return row.key.indexOf('sheet-')!==0;}).map(function(row){var c=hero(row),linked=c&&shared.find(function(s){return String(s.localId)===String(c.id);});return Object.assign({},row,{shared:linked||row.shared});});
+    w.ZargotaTableObjects?.prepareCampaignFolder();
     w.ZargotaGmReminders?.refresh();
     roster=rows;w.ZargotaEnemyDock?.refresh();selected=rows.some(function(row){return row.key===state.selectedKey&&hero(row);})?state.selectedKey:'';
     var dock=document.getElementById('zg-irl-character-dock'),card=document.getElementById('zg-irl-character-card');
@@ -121,13 +122,13 @@
   function resources(c,ac){
     var inspiration=w.ZargotaCharacterSpecial?.count(c||{})||0,level=Math.min(5,Math.max((c?.statuses||[]).includes('exhausted')?1:0,...(c?.tempEffects||[]).filter(function(f){return f.type==='status'&&f.statusKey==='exhausted';}).map(function(f){return Math.max(1,Number(f.stacks)||1);})));
     function badge(cls,src,title,value){return '<span class="'+cls+'" title="'+e(title)+'" aria-label="'+e(title)+'"><img src="'+src+'" alt="">'+value+'</span>';}
-    return '<div class="zg-gm-resources">'+badge('zg-gm-armor','images/character-derived/armor-v3.webp',t('Броня','Броня')+': '+ac,ac)+(inspiration?badge('zg-gm-inspiration','images/ui/character-mobile/inspiration-candle-v1.png',t('Вдохновение','Натхнення')+': '+inspiration,inspiration):'')+(level?badge('zg-gm-exhaustion','images/ui/character-mobile/exhaustion-traveller-v1.png',t('Истощение','Виснаження')+': '+level+' / 5',level+'/5'):'')+'</div>';
+    return '<div class="zg-gm-resources">'+badge('zg-gm-armor','images/ui/stats/armor.png?v=brush1',t('Броня','Броня')+': '+ac,ac)+(inspiration?badge('zg-gm-inspiration','images/ui/character-mobile/inspiration-candle-v1.png',t('Вдохновение','Натхнення')+': '+inspiration,inspiration):'')+(level?badge('zg-gm-exhaustion','images/ui/character-mobile/exhaustion-traveller-v1.png',t('Истощение','Виснаження')+': '+level+' / 5',level+'/5'):'')+'</div>';
   }
   document.addEventListener('DOMContentLoaded',function(){if(w.ZG_APP_CHANGELOG?.[0]){w.ZG_APP_CHANGELOG[0].notes+=' Документы: создание писем, записок и объявлений, выдача перетаскиванием, три оформления бумаги и звук открытия.';w.ZG_APP_CHANGELOG[0].notesUk+=' Документи: створення листів, записок і оголошень, надання перетягуванням, три оформлення паперу та звук відкриття.';w.ZG_APP_CHANGELOG[0].notes+=' Хранилище: выдача заклинаний, шаблоны своих черт и мастерства, подготовка на столе.';w.ZG_APP_CHANGELOG[0].notesUk+=' Сховище: надання заклинань, шаблони власних рис і майстерності, підготовка на столі.';w.ZG_APP_CHANGELOG[0].notes+=' Общий список состояний на карточке, снятие одного уровня истощения или всех уровней, Shift + ПКМ для снятия у всех и восстановление одного уровня истощения игроком.';w.ZG_APP_CHANGELOG[0].notesUk+=' Спільний список станів на картці, зняття одного рівня виснаження або всіх рівнів, Shift + ПКМ для зняття в усіх та відновлення одного рівня виснаження гравцем.';w.ZG_APP_CHANGELOG[0].notes+=' Карточки мастера: значок брони вместо КД, свеча со счётчиком вдохновения и путник с уровнем истощения. Нулевые счётчики скрыты; вдохновение без рамки.';w.ZG_APP_CHANGELOG[0].notesUk+=' Картки майстра: значок броні замість КЗ, свічка з лічильником натхнення та мандрівник із рівнем виснаження. Нульові лічильники приховані; натхнення без рамки.';}});
   function statusList(c){var keys=Array.from(new Set((c.statuses||[]).concat((c.tempEffects||[]).filter(function(f){return f.type==='status';}).map(function(f){return f.statusKey;}))));return keys.filter(Boolean);}
   function openStates(key){
     var row=roster.find(function(r){return r.key===key;}),c=row&&hero(row);if(!c)return;
-    document.querySelector('#zg-gm-state-list')?.remove();var d=document.createElement('dialog');d.id='zg-gm-state-list';d.className='zg-gm-state-list';d.setAttribute('data-zg-i18n-skip','');
+    var previousList=document.querySelector('#zg-gm-state-list');if(previousList){previousList.remove();if(previousList.dataset.hero===key)return;}var d=document.createElement('dialog');d.id='zg-gm-state-list';d.dataset.hero=key;d.className='zg-gm-state-list';d.setAttribute('data-zg-i18n-skip','');
     d.innerHTML='<header><strong>'+e(c.name)+' · '+t('Состояния','Стани')+'</strong><button data-close>×</button></header><div class="zg-gm-state-list-body">'+statusList(c).map(function(k){var f=(c.tempEffects||[]).find(function(f){return f.type==='status'&&f.statusKey===k;})||{},def=(w.zgGmStatusCatalog?.()||w.ALL_STATUSES||[]).find(function(x){return x.key===k;})||{};return '<details style="--state-color:'+e(/^#[0-9a-f]{3,8}$/i.test(f.color||def.color||'')?(f.color||def.color):'#c6a465')+'" data-state="'+e(k)+'"><summary>'+e(tr(f.label||def.label||k))+(f.stacks>1?' ×'+f.stacks:'')+'<small>'+e(f.remaining!=null?String(f.remaining)+' '+({rounds:t('раунд.','раунд.'),minutes:t('мин.','хв.'),hours:t('ч.','год.'),days:t('дн.','дн.')}[f.unit]||''):t('До снятия','До зняття'))+'</small></summary><p>'+(w.ZargotaSpellDetailContent?.highlightPersonal(tr(f.description||def.description||''))||e(tr(f.description||def.description||'')))+'</p><button data-detail="'+e(k)+'">'+t('Подробнее','Докладніше')+'</button> '+(k==='exhausted'?'<button data-remove="exhausted" data-one>'+t('Снять 1 уровень','Зняти 1 рівень')+'</button> ':'')+'<button data-remove="'+e(k)+'">'+(k==='exhausted'?t('Снять полностью','Зняти повністю'):t('Убрать','Прибрати'))+'</button></details>';}).join('')+'</div><p role="status"></p>';
     document.body.appendChild(d);d.show();positionStates(d,key);d.querySelector('[data-close]').onclick=function(){d.remove();};d.addEventListener('cancel',function(){d.remove();});
     d.onclick=async function(ev){var remove=ev.target.closest('[data-remove]'),detail=ev.target.closest('[data-detail]');if(detail){d.remove();w.showStatusInfoPopup(c.id,detail.dataset.detail);return;}if(remove){remove.disabled=true;var result=await removeDockStatus(row,remove.dataset.remove,remove.hasAttribute('data-one'));if(result.ok){d.remove();openStates(key);}else{remove.disabled=false;d.querySelector('[role=status]').textContent=t('Не удалось сохранить. Повторите после синхронизации.','Не вдалося зберегти. Повторіть після синхронізації.');}}};
@@ -172,7 +173,7 @@
     if(row.shared||w.ZargotaPersistentCharacters?.usesCharacter(c.id)){
       return receipt?w.ZargotaPersistentCharacters.tableUndoStatus(c.id,receipt):w.ZargotaPersistentCharacters.tableStatus(c.id,key,options);
     }
-    var def=(w.zgGmStatusCatalog?w.zgGmStatusCatalog():[]).concat(w.ZargotaCharacterSpecial.catalog(w.ZARGOTA_INJURY_TABLE),w.ZargotaGmStatusLibrary?.abilityCatalog()||[]).find(function(s){return s.key===key&&s.enabled!==false;});
+    var def=w.ZargotaTableObjects?.snapshotDefinition('documents',key)||(w.zgGmStatusCatalog?w.zgGmStatusCatalog():[]).concat(w.ZargotaCharacterSpecial.catalog(w.ZARGOTA_INJURY_TABLE),w.ZargotaGmStatusLibrary?.abilityCatalog()||[]).find(function(s){return s.key===key&&s.enabled!==false;});
     if(!receipt&&!def)return {ok:false,reason:'unknown-status'};
     var before=JSON.parse(JSON.stringify(c)),result=receipt?w.ZargotaCharacterStatus.undo(c,receipt):w.ZargotaCharacterStatus.apply(c,def,options);
     if(!result.changed)return Object.assign({ok:true},result);
@@ -183,19 +184,19 @@
       return Object.assign({ok:true},result);
     }catch(err){
       // Restore only this operation's fields, never replace the full character.
-      ['family','journalEntries','spellRefs','spellsLearned','spellGrantCatalog','preparedSpells','mastery','tempEffects','statuses','inspiration','inspirationEvent','injuries','baseHpMax','hpMax','hpCur'].forEach(function(field){if(before[field]===undefined)delete c[field];else c[field]=before[field];});
+      ['family','contacts','journalEntries','spellRefs','spellsLearned','spellGrantCatalog','preparedSpells','mastery','tempEffects','statuses','inspiration','inspirationEvent','injuries','baseHpMax','hpMax','hpCur'].forEach(function(field){if(before[field]===undefined)delete c[field];else c[field]=before[field];});
       return {ok:false,reason:'local-save-failed'};
     }finally{statusWrites.delete(String(c.id));refresh();}
   }
-  async function itemWrite(target,definition,qty,grantId){
+  async function itemWrite(target,definition,qty,grantId,purchaseLines){
     var row=roster.find(function(r){return r.key===target.key;}),c=row&&hero(row);
     if(!c||String(c.id)!==String(target.id)||statusWrites.has(String(c.id)))return {ok:false,reason:'not-ready'};
-    if(row.shared||w.ZargotaPersistentCharacters?.usesCharacter(c.id))return w.ZargotaPersistentCharacters.tableItem(c.id,definition,qty,grantId);
-    var before=JSON.parse(JSON.stringify(c)),result=w.ZargotaItemGrants.apply(c,definition,qty,grantId,w.ZargotaItemEconomy?.definitionToInventorySnapshot);
+    if(row.shared||w.ZargotaPersistentCharacters?.usesCharacter(c.id))return purchaseLines?w.ZargotaPersistentCharacters.tablePurchase(c.id,purchaseLines,grantId):w.ZargotaPersistentCharacters.tableItem(c.id,definition,qty,grantId);
+    var before=JSON.parse(JSON.stringify(c)),result=purchaseLines?w.ZargotaItemGrants.purchase(c,purchaseLines,grantId,w.ZargotaItemEconomy?.definitionToInventorySnapshot):w.ZargotaItemGrants.apply(c,definition,qty,grantId,w.ZargotaItemEconomy?.definitionToInventorySnapshot);
     if(!result.changed)return Object.assign({ok:result.reason==='already-granted'},result);
     statusWrites.add(String(c.id));
     try{var saved=await w.saveChars({reason:'gm-table-item'});if(!saved?.ok)throw Error();return Object.assign({ok:true},result);}
-    catch(_){['inventoryItems','coins','gmItemGrants','gmItemAccepted'].forEach(function(k){if(before[k]===undefined)delete c[k];else c[k]=before[k];});return {ok:false,reason:'local-save-failed'};}
+    catch(_){['inventoryItems','coins','gmItemGrants','gmItemAccepted','gmPaidOrders'].forEach(function(k){if(before[k]===undefined)delete c[k];else c[k]=before[k];});return {ok:false,reason:'local-save-failed'};}
     finally{statusWrites.delete(String(c.id));refresh();}
   }
   function init(){
@@ -206,7 +207,9 @@
     if(saved)document.getElementById('zg-irl-name-popover').appendChild(saved);
     function editable(target){target=target.nodeType===1?target:target.parentElement;return !!target?.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])');}
     table.addEventListener('selectstart',function(event){if(!editable(event.target))event.preventDefault();});
-    table.addEventListener('dragstart',function(event){if(!editable(event.target))event.preventDefault();});
+    table.addEventListener('dragstart',function(event){
+      if(!editable(event.target)&&!event.target.closest('.zg-gm-sheet-host [draggable="true"]'))event.preventDefault();
+    });
     // Empty canvas must not navigate to a dropped image or open an imported file.
     function blockCanvasDrop(event){
       if(event.target.closest('.zg-gm-sheet-host,#zg-irl-name-popover,#zg-irl-saved'))return;
@@ -249,6 +252,6 @@
   // Legacy sheet dialogs also stay in the same component. Never adopt unrelated
   // editor/game overlays; only these character-owned roots are eligible.
   new MutationObserver(function(records){if(!isOpen())return;records.forEach(function(record){record.addedNodes.forEach(function(node){if(node.nodeType===1&&node.matches('#status-popup,#quick-temp-popup,#status-info-popup,#char-sheet-tab-bar'))host.appendChild(node);});});}).observe(document.body,{childList:true});
-  w.ZargotaGmTable={statusMenu:statusMenu,item:itemWrite,render:render,refresh:refresh,isEditing:isEditing,isOpen:isOpen,portal:portal,presentDialog:presentDialog,unmount:unmountSheet,targets:targets,status:function(target,key,options){return statusWrite(target,key,options);},undoStatus:function(target,receipt){return statusWrite(target,receipt.key,null,receipt);}};
+  w.ZargotaGmTable={statusMenu:statusMenu,item:itemWrite,purchase:(target,lines,id)=>itemWrite(target,null,null,id,lines),render:render,refresh:refresh,isEditing:isEditing,isOpen:isOpen,portal:portal,presentDialog:presentDialog,unmount:unmountSheet,targets:targets,status:function(target,key,options){return statusWrite(target,key,options);},undoStatus:function(target,receipt){return statusWrite(target,receipt.key,null,receipt);}};
   if(document.readyState==='complete')init();else document.addEventListener('DOMContentLoaded',init,{once:true});
 })(window);

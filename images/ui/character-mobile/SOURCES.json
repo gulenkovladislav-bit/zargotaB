@@ -1,0 +1,23 @@
+{
+  "mode": "built-in image_gen",
+  "date": "2026-10-28",
+  "assets": [
+    {
+      "key": "stats",
+      "prompt": "Use case: stylized-concept. One isolated navigation icon for a humble survival-story medieval RPG. Square image, genuine transparent background. Hand-painted realistic inventory art, worn practical materials, earthy muted brown and dull iron, soft neutral daylight, readable at just 32 pixels. Object fills 80% canvas and is completely inside image with margin. Common traveler's belongings, impoverished but lovingly used. NO gold, NO gilding, NO jewels, NO luxurious ornament, NO magical glow, NO frame, NO background, NO text, NO letters, no ground shadow. Three simple roughly carved wooden sticks or rectangular bars of increasing height standing upright side by side, front view, symbolic character attributes. Thick simple graphic silhouette, uneven worn wood ends."
+    },
+    {
+      "key": "skills",
+      "prompt": "Use case: stylized-concept. One isolated navigation icon for a humble survival-story medieval RPG. Square image, genuine transparent background. Hand-painted realistic inventory art, worn practical materials, earthy muted brown and dull iron, soft neutral daylight, readable at just 32 pixels. Object fills 80% canvas and is completely inside image with margin. Common traveler's belongings, impoverished but lovingly used. NO gold, NO gilding, NO jewels, NO luxurious ornament, NO magical glow, NO frame, NO background, NO text, NO letters, no ground shadow. A small round old wooden practice target made of rough planks, faded muted ochre rings, one plain wooden arrow stuck in its center. Front view, uncomplicated silhouette."
+    },
+    {
+      "key": "inventory",
+      "prompt": "Use case: stylized-concept. One isolated navigation icon for a humble survival-story medieval RPG. Square image, genuine transparent background. Hand-painted realistic inventory art, worn practical materials, earthy muted brown and dull iron, soft neutral daylight, readable at just 32 pixels. Object fills 80% canvas and is completely inside image with margin. Common traveler's belongings, impoverished but lovingly used. NO gold, NO gilding, NO jewels, NO luxurious ornament, NO magical glow, NO frame, NO background, NO text, NO letters, no ground shadow. A patched dark brown leather and coarse cloth adventurer's backpack, tied with string and simple dull iron buckle, humble and worn, front view."
+    },
+    {
+      "key": "lore",
+      "prompt": "Use case: stylized-concept. One isolated navigation icon for a humble survival-story medieval RPG. Square image, genuine transparent background. Hand-painted realistic inventory art, worn practical materials, earthy muted brown and dull iron, soft neutral daylight, readable at just 32 pixels. Object fills 80% canvas and is completely inside image with margin. Common traveler's belongings, impoverished but lovingly used. NO gold, NO gilding, NO jewels, NO luxurious ornament, NO magical glow, NO frame, NO background, NO text, NO letters, no ground shadow. An open battered brown leather travel journal, rough yellowed paper, simple thread binding, creased pages without readable text, no metal ornament, front three-quarter view."
+    }
+  ],
+  "delivery": "160 px WebP derivatives with alpha for the site; original PNGs preserved"
+}

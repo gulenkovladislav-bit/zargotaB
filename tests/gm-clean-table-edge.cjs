@@ -118,7 +118,7 @@ const out=process.env.ZG_TEST_OUTPUT||'/private/tmp/zg-clean-table-review';
  await p.evaluate(()=>{getSelection().removeAllRanges();window.testImageDrags=0;document.querySelector('.zg-irl-table').addEventListener('dragstart',e=>{if(!e.defaultPrevented)window.testImageDrags++;});});
  await p.locator('[data-gm-key="esteros"] strong').dblclick();
  assert.equal(await p.evaluate(()=>getSelection().toString()),'','double click does not select board labels');
- const portrait=await p.locator('[data-gm-key="esteros"] img').boundingBox();
+ const portrait=await p.locator('[data-gm-open="esteros"] img.zg-gm-hero-portrait').boundingBox();
  await p.mouse.move(portrait.x+20,portrait.y+30);await p.mouse.down();await p.mouse.move(portrait.x+160,portrait.y-80,{steps:12});await p.mouse.up();
  assert.equal(await p.evaluate(()=>window.testImageDrags),0,'native portrait drag blocked');
  const beforeCanvas=await p.evaluate(()=>JSON.stringify(characters));

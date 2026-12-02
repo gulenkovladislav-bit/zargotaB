@@ -30,7 +30,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
   assert.equal(await p.evaluate(()=>awards.length),1,'choice reward is one-time across both branches');
  }
  await start(true);await answers.nth(1).click();await root.locator('.zg-esteros-resolve').waitFor();assert(await root.locator('.zg-story-dialogue').isHidden());await p.waitForFunction(id=>ZargotaStoryPlayer.getState().nodeId===id,hopeId,{timeout:25000});
- assert.equal(await root.locator('.zg-esteros-resolve').count(),0);await p.screenshot({path:'/private/tmp/esteros-shore-hope-followup.png'});
+ assert.equal(await root.locator('.zg-esteros-resolve').count(),0);
+ const reveal=await root.locator('.zg-story-dialogue').evaluate(el=>{const a=el.getAnimations().find(a=>a.animationName==='esterosUiReturn');if(!a)throw Error('next dialogue has no return fade');a.pause();a.currentTime=0;const start=getComputedStyle(el).opacity;a.currentTime=325;const middle=getComputedStyle(el).opacity;a.currentTime=650;return {start,middle,end:getComputedStyle(el).opacity};});
+ assert.equal(reveal.start,'0');assert(Number(reveal.middle)>0&&Number(reveal.middle)<1);assert.equal(reveal.end,'1');
+ await p.screenshot({path:'/private/tmp/esteros-shore-hope-followup.png'});
  await p.evaluate(()=>ZargotaStoryPlayer.stop());
  // The event is editable next to each individual answer.
  await p.evaluate(({e,choiceId})=>{e.activeSceneId=e.nodes.find(n=>n.id===choiceId).editorSceneId;const all=JSON.parse(localStorage.getItem('zargota_story_editor_v1')||'{}');all['choice-resolve-test']=e;localStorage.setItem('zargota_story_editor_v1',JSON.stringify(all));zgStoryEditorOpen('choice-resolve-test');}, {e:episode,choiceId});

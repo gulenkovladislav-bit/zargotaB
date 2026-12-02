@@ -1,0 +1,57 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'});
+ const output='output/grove-foraging-review';fs.mkdirSync(output,{recursive:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route('http://127.0.0.1:17349/**',r=>r.abort());
+  await page.goto('file://'+path.resolve('output/esteros-dig-swing-v3/harness.html'));
+  const candidate=JSON.parse(fs.readFileSync(path.join(output,'candidate.exchange.json'))).episode;
+  await page.evaluate(cfg=>{window.forageConfig=cfg;window.forageState={};window.forageResults=[];window.startForage=()=>ZargotaWormDig.open({...forageConfig,groveSearch:true,groveSearchState:forageState,outcome:'found'},false,r=>forageResults.push(r));startForage();},candidate.minigames.wormDig);
+  const phase=()=>page.locator('.zg-worm-dig').getAttribute('data-search-phase');
+  const waitReady=()=>page.waitForFunction(()=>document.querySelector('.zg-worm-ground')?.disabled===false);
+  await waitReady();let r=await page.locator('.zg-worm-ground').boundingBox();
+  const move=(x,y,steps=1)=>page.mouse.move(r.x+x*r.width,r.y+y*r.height,{steps});
+  const stroke=async(x1,y1,x2,y2)=>{await move(x1,y1);await page.mouse.down();await move(x2,y2,12);await page.mouse.up();};
+  const shot=label=>page.screenshot({path:path.join(output,'forage-'+label+'.png')});
+  await shot('01-surface');
+  await move(.5,.5);await page.mouse.down();await page.waitForTimeout(400);await page.mouse.up();
+  assert.equal(await page.evaluate(()=>ZargotaWormDig.searchProgress(forageState)[0]),0,'holding still does not brush');
+  await stroke(.17,.4,.83,.4);
+  const partial=await page.evaluate(()=>ZargotaWormDig.searchProgress(forageState)[0]);assert(partial>0&&partial<1);
+  await shot('02-brushed');
+  await page.keyboard.press('Escape');assert.deepEqual(await page.evaluate(()=>forageResults),['aborted']);
+  await page.evaluate(()=>{forageState=JSON.parse(JSON.stringify(forageState));startForage();});await waitReady();
+  assert.equal(await page.evaluate(()=>ZargotaWormDig.searchProgress(forageState)[0]),partial);
+  r=await page.locator('.zg-worm-ground').boundingBox();
+  for(let y=.25;y<.8&&await phase()==='brush';y+=.045)await stroke(.13,y,.87,y);
+  assert.equal(await phase(),'dig');await shot('03-dig');
+  await page.keyboard.down('Space');
+  for(let i=0;i<20&&await phase()==='dig';i++){await page.keyboard.press(i%2?'ArrowRight':'ArrowLeft');await page.waitForTimeout(360);}
+  await page.keyboard.up('Space');assert.equal(await phase(),'sift');
+  assert.equal(await page.locator('.zg-worm-find').evaluate(e=>getComputedStyle(e).opacity),'0','cannot collect before sifting');
+  await shot('04-sift');
+  const patches=await page.evaluate(()=>forageState.patches);
+  const siftPatch=async p=>{for(let y=p.y-.12;y<=p.y+.12&&await phase()==='sift';y+=.035)await stroke(p.x-.17,y,p.x+.17,y);};
+  await siftPatch(patches[0]);assert.equal(await phase(),'sift');await shot('05-one-patch');
+  const siftProgress=await page.evaluate(()=>ZargotaWormDig.searchProgress(forageState));
+  await page.keyboard.press('Escape');assert.deepEqual(await page.evaluate(()=>forageResults),['aborted','aborted']);
+  await page.evaluate(()=>{forageState=JSON.parse(JSON.stringify(forageState));startForage();});await waitReady();
+  assert.equal(await phase(),'sift');assert.deepEqual(await page.evaluate(()=>ZargotaWormDig.searchProgress(forageState)),siftProgress);
+  r=await page.locator('.zg-worm-ground').boundingBox();await siftPatch(patches[1]);await siftPatch(patches[2]);
+  assert.equal(await phase(),'collect');await page.waitForTimeout(600);await shot('06-found');
+  await page.keyboard.press('Escape');assert.equal((await page.evaluate(()=>forageResults)).at(-1),'aborted','leaving revealed worms does not award them');
+  await page.evaluate(()=>startForage());await waitReady();await page.locator('.zg-worm-find').click();
+  assert.deepEqual(await page.evaluate(()=>forageResults),['aborted','aborted','aborted','found']);
+  assert.equal(await page.locator('.zg-worm-dig').count(),0);
+  assert.equal(await page.evaluate(()=>ZargotaWormDig.prepare({...forageConfig,groveSearch:true},{doneFlag:'tool-test'}, {flags:{},character:{inventoryItems:[]}}).status),'no-tool');
+  await page.evaluate(()=>ZargotaWormDig.open({...forageConfig,outcome:'found'},false,()=>{}));await waitReady();
+  assert.equal(await phase(),null,'ordinary excavation has no extra phases');await page.keyboard.press('Escape');
+  assert.deepEqual(errors,[]);console.log('PASS: real drag -> digging -> three soil patches -> pickup; abort/reopen at every phase; no-tool and ordinary digging preserved; no page errors.');
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

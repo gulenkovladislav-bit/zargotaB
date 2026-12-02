@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Заргота · Тест гри з мамою</title>
+  <link rel="stylesheet" href="story-player.css?v=2026-11-06.15">
+  <link rel="stylesheet" href="story-actors.css?v=2026-10-25-item-inspection">
+  <link rel="stylesheet" href="story-card-game.css?v=2026-10-10.4">
+  <link rel="stylesheet" href="story-toy-stage.css?v=2026-11-21-finale-overlay-1">
+<link rel="stylesheet" href="story-toy-ability-popover.css?v=2026-11-16-reactions-1">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#14100b;color:#e8d2a8;font-family:Georgia,serif}
+    .test-bar{min-height:44px;display:flex;align-items:center;gap:12px;padding:6px 14px;background:#171811;border-bottom:1px solid #5d5035;flex-wrap:wrap}
+    .test-bar strong{margin-right:auto;font-size:14px;font-weight:normal}
+    .test-bar button,.test-bar select{font:14px Georgia,serif;color:#e8d2a8;background:#25251c;border:1px solid #75603d;border-radius:5px;padding:5px 10px;cursor:pointer}
+    .test-bar button:disabled{opacity:.4;cursor:default}.test-bar button:hover{background:#393325}.test-bar :focus-visible{outline:2px solid #dfbc76;outline-offset:2px}
+    #test-host{position:relative;height:calc(100dvh - var(--test-bar-height,44px));min-height:420px;isolation:isolate}
+    .test-idle{position:absolute;inset:0;display:grid;place-content:center;gap:18px;text-align:center;padding:25px}
+    .test-idle p{margin:0;color:#c6b591}.test-idle button{font:18px Georgia,serif;padding:14px;color:#e8d2a8;background:#29251a;border:1px solid #a38a58;border-radius:6px;cursor:pointer}
+    [hidden]{display:none!important}
+  </style>
+  <link rel="stylesheet" href="story-presentation.css?v=2026-11-20-flow-1">
+  <script defer src="story-intro.js?v=2026-11-21-silent-ending-1"></script>
+  <script defer src="story-actors.js?v=2026-10-25-item-inspection"></script>
+  <script defer src="story-dialogue-pages.js?v=2026-10-25-reply-navigation"></script>
+  <script defer src="story-presentation.js?v=2026-09-12.9"></script>
+  <script defer src="story-dialogue-layout.js?v=2026-09-15.10"></script>
+  <script defer src="story-card-events.js?v=2026-11-21-dialogue-fade-1"></script>
+  <script defer src="toy-stage-test-dialogue.js?v=2026-11-16-toy-dialogue-1"></script>
+  <link rel="stylesheet" href="story-toy-layout-editor.css?v=2026-11-17-token-layers-1">
+<script defer src="story-toy-layout-presets.js?v=2026-11-17-authored-layouts-2"></script>
+<script defer src="story-toy-layouts.js?v=2026-11-18-finale-centre-9"></script>
+<script defer src="story-toy-camera-editor.js?v=2026-11-18-finale-staging-3"></script>
+<script defer src="story-toy-layout-editor.js?v=2026-11-18-finale-staging-3"></script>
+<script defer src="story-toy-battle-core.js?v=2026-11-20-hope-fixes-1"></script>
+  <script defer src="story-toy-audio.js?v=2026-11-21-campfire-loop-1"></script>
+  <script defer src="story-toy-aim-geometry.js?v=2026-11-15-move-preview-2"></script>
+<script defer src="story-toy-turn-readiness.js?v=2026-11-16-reactions-1"></script>
+<script defer src="story-toy-ability-popover.js?v=2026-11-16-reactions-1"></script>
+<script defer src="story-toy-resident-reactions.js?v=2026-11-16-secondary-voices-1"></script>
+  <link rel="stylesheet" href="story-toy-finale-film.css?v=2026-11-21-silent-ending-1">
+<script defer src="story-toy-finale-film.js?v=2026-11-21-finale-entries-1"></script>
+<script defer src="story-toy-stage.js?v=2026-11-21-charge-contact-1"></script>
+<link rel="stylesheet" href="story-toy-campaign.css?v=2026-11-20-defeat-caption-1">
+<script defer src="story-toy-campaign.js?v=2026-11-21-finale-entries-1"></script>
+  <link rel="stylesheet" href="story-toy-epilogue.css?v=2026-11-21-silent-ending-1">
+<script defer src="story-toy-epilogue.js?v=2026-11-21-silent-ending-1"></script>
+<script defer src="toy-stage-test.js?v=2026-11-20-final-10"></script>
+</head>
+<body>
+  <nav class="test-bar" id="test-bar">
+    <strong id="test-title"></strong>
+    <select id="test-role"><option value="knight"></option><option value="wizard"></option></select>
+    <select id="test-stage"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option></select>
+    <label><input id="test-unlimited" type="checkbox"><span id="test-unlimited-label"></span></label>
+    <button id="test-edit" type="button"></button>
+    <button id="test-complete" type="button" disabled></button>
+    <button id="test-restart" type="button"></button>
+    <select id="test-language" aria-label="Мова / Язык"><option value="uk">UA</option><option value="ru">RU</option></select>
+  </nav>
+  <main id="test-host"><div class="test-idle" id="test-idle" hidden><p id="test-message" role="status"></p><button id="test-start" type="button"></button></div></main>
+</body>
+</html>

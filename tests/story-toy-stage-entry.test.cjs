@@ -1,0 +1,50 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const window={ZargotaMinigames:{register(){}},ZargotaStoryQuests:{create(){return {active:'meal',done:[]};}},ZargotaStoryActors:{character(){return {inventoryItems:[]};}}};
+const ctx=vm.createContext({window});
+for(const file of ['story-toy-stage-core.js','story-player.js','story-toy-stage-editor.js'])vm.runInContext(fs.readFileSync(file,'utf8'),ctx);
+const fixture={nodes:[{id:'original',text:'Author text',textUk:'Авторський текст',links:[]}],scenes:[{id:'scene-esteros-family-hut',scene:{tokens:[],story:{cameraZoom:1.4}}}],presentation:{esterosResolve:{enabled:true,initialHope:3}},minigames:{familyMeal:{enabled:true}},intro:{enabled:true},quests:[{id:'meal'}]};
+const original=JSON.stringify(fixture),api=window.ZargotaToyStageEditor,rules=window.ZargotaStoryRules;
+for(let hope=0;hope<=6;hope++){
+  const project=api.prepare(fixture,hope),config=project.minigames.strawStory,run=project.testPreparedState;
+  assert.equal(project.startSceneId,'scene-esteros-family-hut');assert.equal(project.testDialogueId,config.choiceNodeId);
+  assert.equal(project.intro.enabled,false);assert.equal(project.nodes.length,4);assert.equal(project.nodes[0].text,'Author text');
+  assert.equal(project.scene.story.cameraZoom,1.4);assert.equal(project.minigames.familyMeal.enabled,true);
+  assert.equal(run.esterosResolve.hope,hope);assert.equal(run.quests.active,'');
+  assert.equal(rules.choose(project,run,config.choiceNodeId,'take-knight'),null,'blocked before reveal');
+  assert.equal(rules.choose(project,run,config.choiceNodeId,'take-wizard'),null,'blocked before reveal');
+  run.toyRoleReady=config.choiceNodeId+':'+hope;
+  const before=JSON.stringify(run.esterosResolve),allowed=hope===6?'knight':'wizard',blocked=hope===6?'wizard':'knight';
+  assert.equal(rules.choose(project,run,config.choiceNodeId,'take-'+blocked),null,'wrong role cannot bypass UI');
+  assert.equal(rules.choose(project,run,config.choiceNodeId,'take-'+allowed).to,config[allowed+'NodeId']);
+  assert.equal(JSON.stringify(run.esterosResolve),before,'tally and role keep earned points');
+  run.esterosResolve.hope=(hope+1)%7;
+  assert.equal(rules.choose(project,run,config.choiceNodeId,'take-'+allowed),null,'stale tally cannot commit');
+}
+assert.equal(JSON.stringify(fixture),original,'editor episode unchanged');
+const connected=JSON.parse(original);
+connected.minigames.strawStory={enabled:true,entryNodeId:'mother',choiceNodeId:'role',knightNodeId:'knight',wizardNodeId:'wizard'};
+connected.nodes.push({id:'mother',text:'Existing mother dialogue',links:[{id:'next',to:'role'}]},{id:'role',links:[{id:'knight',to:'knight'},{id:'wizard',to:'wizard'}]},{id:'knight'},{id:'wizard'});
+const savedConnected=JSON.stringify(connected),conversation=api.prepare(connected,6,'conversation'),direct=api.prepare(connected,2,'choice');
+assert.equal(conversation.testDialogueId,'mother','conversation test starts the real episode dialogue');
+assert.equal(direct.testDialogueId,'role','short test starts the real role choice');
+assert.deepEqual(JSON.parse(JSON.stringify(conversation.nodes)),connected.nodes,'preview retains authored nodes');
+assert.equal(conversation.testPreparedState.flags['home-meal-finished'],true);
+assert.equal(conversation.testPreparedState.esterosResolve.hope,6);
+assert.equal(JSON.stringify(connected),savedConnected,'real episode and its points remain unchanged');
+const staged=JSON.parse(savedConnected);
+staged.minigames.strawStory.knightBoardNodeId='meadow-knight';
+staged.minigames.strawStory.wizardBoardNodeId='meadow-wizard';
+staged.nodes.push({id:'meadow-knight'},{id:'meadow-wizard'});
+for(const hope of [0,2,5,6]){
+ const board=api.prepare(staged,hope,'board'),role=hope===6?'knight':'wizard';
+ assert.equal(board.testDialogueId,'meadow-'+role);
+ assert.equal(board.testPreparedState.toyRoleReady,'role:'+hope);
+ assert.equal(board.testPreparedState.esterosResolve.hope,hope);
+ assert.equal(api.prepare(staged,hope,'conversation').testDialogueId,'mother');
+ assert.equal(api.prepare(staged,hope,'choice').testDialogueId,'role');
+}
+assert.equal(staged.testPreparedState,undefined,'direct board preparation remains isolated');
+assert.throws(()=>api.prepare({scenes:[]},3),/hut/);
+const regular={nodes:[{id:'a',links:[{id:'b',to:'c'}]},{id:'c'}]};
+assert.equal(rules.choose(regular,{flags:{}},'a','b').to,'c','ordinary dialogue unchanged');
+console.log('PASS toy-stage entry: all seven balances, locked/stale/invalid roles, original dialogue and episode isolation.');

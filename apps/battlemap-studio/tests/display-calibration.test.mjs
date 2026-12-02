@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createService} from '../desktop/service.mjs';
+import {preferredDisplay} from '../src/displays.mjs';
+
+const staticDir=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+
+test('hardware calibration belongs to the active output, survives stage switches and restarts, and rejects stale measurements', async t=>{
+  const dataDir=await mkdtemp(path.join(os.tmpdir(),'zg-calibration-'));
+  const mac={id:'mac',internal:true,primary:false,width:1440,height:900,scaleFactor:2};
+  const tv={id:'tv',internal:false,primary:true,width:1920,height:1080,scaleFactor:1,rotation:0};
+  let displays=[mac,tv];
+  const options={dataDir,staticDir,hooks:{displays:()=>displays}};
+  let service=await createService(options);
+  t.after(()=>service.close());
+  async function post(route,body,status=200){
+    const res=await fetch(service.baseUrl+'/api/'+route,{method:'POST',headers:{Authorization:'Bearer '+service.token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const value=await res.json();assert.equal(res.status,status,value.error?.message);return value;
+  }
+  const ruler=async()=>(await post('calibrate',{calibrating:true})).presentation.ruler;
+  assert.equal(preferredDisplay(displays),tv);
+  assert.equal(preferredDisplay([mac]),mac);
+  const original=(await post('demo',{expectedRevision:0})).project;
+  const card=await post('library',{op:'map.create',expectedRevision:0,expectedDraftRevision:original.revision});
+  const nextDraft=(await service.execute([{type:'grid.update',patch:{pixelsPerMm:2.4,cellMm:30}}])).state.project;
+  const stage={op:'variant.present',expectedRevision:1,mapId:card.mapId,variantId:card.variantId};
+  assert.equal((await post('library',stage)).state.presentation.displayId,tv.id);
+  const old=await ruler();
+  await post('present',{});
+  const stale=await post('calibrate-display',{rulerId:old.id,measuredMm:50},409);
+  assert.equal(stale.error.code,'STALE_RULER');
+  await post('library',stage);
+  const active=await ruler();
+  const ppm=active.pixels/75;
+  const saved=await post('calibrate-display',{rulerId:active.id,measuredMm:75});
+  assert.deepEqual(saved.project,nextDraft);
+  assert.equal(saved.presentation.project.grid.pixelsPerMm,ppm);
+  assert.equal(saved.presentation.calibrated,true);
+  assert.equal(saved.presentation.librarySource.variantId,card.variantId);
+  assert.equal(saved.presentation.calibrating,false);
+  const shown=(await post('library',stage)).state.presentation;
+  assert.equal(shown.project.grid.pixelsPerMm,ppm);
+  assert.equal(shown.project.grid.cellMm,original.grid.cellMm);
+  assert.equal((await post('present',{displayId:mac.id})).presentation.project.grid.pixelsPerMm,nextDraft.grid.pixelsPerMm);
+  assert.deepEqual((await post('library',{...stage,op:'variant.open',expectedDraftRevision:nextDraft.revision})).state.project.grid,original.grid);
+  await service.close();service=await createService(options);
+  assert.equal((await post('library',stage)).state.presentation.project.grid.pixelsPerMm,ppm);
+  const changing=await ruler();
+  displays=[mac,{...tv,width:3840,height:2160}];
+  await service.displaysChanged();
+  assert.equal(service.read().presentation.calibrated,false);
+  assert.equal((await post('calibrate-display',{rulerId:changing.id,measuredMm:80},409)).error.code,'STALE_RULER');
+  displays=[mac,tv];
+  await service.displaysChanged();
+  assert.equal(service.read().presentation.project.grid.pixelsPerMm,ppm);
+});

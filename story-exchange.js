@@ -2,7 +2,8 @@
  'use strict';
  const t=(r,u)=>w.ZargotaI18n?.getLocale()==='uk'?u:r;
  let running=false,key='',generation=0,last='',listeners=new Set(),autoTimer=null,loadingKey=false;
- let phase='offline';const indicators=new Set();
+ let phase='offline',wakePoll=null,removeWakeListeners=null;const indicators=new Set();
+ function pausePoll(){return new Promise(resolve=>{const done=()=>{clearTimeout(timer);if(wakePoll===done)wakePoll=null;resolve();};const timer=setTimeout(done,1500);wakePoll=done;});}
  function setPhase(value){phase=value;indicators.forEach(render=>render());}
  function indicator(){
   const el=document.createElement('span');el.className='zg-exchange-indicator';
@@ -12,7 +13,7 @@
  const client=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
  function status(text){last=text;listeners.forEach(fn=>fn(text));}
  async function post(route,body,token){const r=await fetch('http://127.0.0.1:17349'+route,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(String(r.status));return r.json();}
- function stop(manual=false){setPhase('offline');if(manual)localStorage.setItem(preference,'off');running=false;key='';generation++;status(t('Связь выключена','Зв’язок вимкнено'));}
+ function stop(manual=false){setPhase('offline');if(manual)localStorage.setItem(preference,'off');running=false;key='';generation++;if(wakePoll)wakePoll();status(t('Связь выключена','Зв’язок вимкнено'));}
  async function loop(api,gen,token){
   setPhase('connecting');
   while(running&&gen===generation){
@@ -29,7 +30,8 @@
      }
     }
    }catch(e){if(gen!==generation)return;stop();status(t('Ожидаю приложение обмена. Неподтверждённые правки повторно не отправляются.','Очікую застосунок обміну. Непідтверджені правки повторно не надсилаються.'));return;}
-   await new Promise(r=>setTimeout(r,1500));
+   if(!running||gen!==generation)return;
+   await pausePoll();
   }
  }
  function autoConnect(api){
@@ -37,10 +39,15 @@
    if(running||loadingKey||localStorage.getItem(preference)==='off'||w.location.protocol!=='file:')return;
    loadingKey=true;const script=document.createElement('script');
    script.src=new URL('.story-exchange/connection.js?read='+Date.now(),w.location.href).href;
-   function finish(){loadingKey=false;script.remove();}
-   script.onerror=finish;script.onload=()=>{const token=w.__zgLocalExchangeKey;delete w.__zgLocalExchangeKey;finish();if(running||localStorage.getItem(preference)==='off'||!(/^[a-f0-9]{64}$/).test(token||''))return;key=token;running=true;loop(api,++generation,key);};
+   let finished=false;const timeout=setTimeout(finish,10000);
+   function finish(){if(finished)return;finished=true;clearTimeout(timeout);loadingKey=false;script.remove();}
+   script.onerror=finish;script.onload=()=>{if(finished)return;const token=w.__zgLocalExchangeKey;delete w.__zgLocalExchangeKey;finish();if(running||localStorage.getItem(preference)==='off'||!(/^[a-f0-9]{64}$/).test(token||''))return;key=token;running=true;loop(api,++generation,key);};
    document.head.append(script);
   }
+  function wake(){if(document.visibilityState==='hidden')return;if(wakePoll)wakePoll();attempt();}
+  if(removeWakeListeners)removeWakeListeners();
+  w.addEventListener('focus',wake);w.addEventListener('pageshow',wake);document.addEventListener('visibilitychange',wake);
+  removeWakeListeners=()=>{w.removeEventListener('focus',wake);w.removeEventListener('pageshow',wake);document.removeEventListener('visibilitychange',wake);};
   if(autoTimer)clearInterval(autoTimer);attempt();autoTimer=setInterval(attempt,4000);
  }
  function controls(api){

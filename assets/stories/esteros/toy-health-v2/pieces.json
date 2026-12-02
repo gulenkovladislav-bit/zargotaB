@@ -1,0 +1,157 @@
+{
+  "size": 512,
+  "colors": {
+    "red": {
+      "split": [
+        {
+          "x": 14,
+          "y": 106,
+          "w": 225,
+          "h": 359,
+          "file": "red-half-0.png"
+        },
+        {
+          "x": 230,
+          "y": 98,
+          "w": 237,
+          "h": 365,
+          "file": "red-half-1.png"
+        }
+      ],
+      "scatter": [
+        {
+          "x": 273,
+          "y": 97,
+          "w": 197,
+          "h": 183,
+          "file": "red-shard-0.png"
+        },
+        {
+          "x": 24,
+          "y": 108,
+          "w": 188,
+          "h": 173,
+          "file": "red-shard-1.png"
+        },
+        {
+          "x": 235,
+          "y": 190,
+          "w": 42,
+          "h": 44,
+          "file": "red-shard-2.png"
+        },
+        {
+          "x": 77,
+          "y": 253,
+          "w": 139,
+          "h": 89,
+          "file": "red-shard-3.png"
+        },
+        {
+          "x": 284,
+          "y": 256,
+          "w": 135,
+          "h": 109,
+          "file": "red-shard-4.png"
+        },
+        {
+          "x": 98,
+          "y": 331,
+          "w": 135,
+          "h": 127,
+          "file": "red-shard-5.png"
+        },
+        {
+          "x": 302,
+          "y": 358,
+          "w": 97,
+          "h": 74,
+          "file": "red-shard-6.png"
+        },
+        {
+          "x": 234,
+          "y": 390,
+          "w": 40,
+          "h": 36,
+          "file": "red-shard-7.png"
+        }
+      ]
+    },
+    "violet": {
+      "split": [
+        {
+          "x": 13,
+          "y": 70,
+          "w": 226,
+          "h": 365,
+          "file": "violet-half-0.png"
+        },
+        {
+          "x": 231,
+          "y": 62,
+          "w": 240,
+          "h": 371,
+          "file": "violet-half-1.png"
+        }
+      ],
+      "scatter": [
+        {
+          "x": 273,
+          "y": 62,
+          "w": 198,
+          "h": 188,
+          "file": "violet-shard-0.png"
+        },
+        {
+          "x": 24,
+          "y": 73,
+          "w": 189,
+          "h": 176,
+          "file": "violet-shard-1.png"
+        },
+        {
+          "x": 235,
+          "y": 160,
+          "w": 43,
+          "h": 44,
+          "file": "violet-shard-2.png"
+        },
+        {
+          "x": 77,
+          "y": 223,
+          "w": 140,
+          "h": 89,
+          "file": "violet-shard-3.png"
+        },
+        {
+          "x": 284,
+          "y": 226,
+          "w": 135,
+          "h": 109,
+          "file": "violet-shard-4.png"
+        },
+        {
+          "x": 97,
+          "y": 300,
+          "w": 136,
+          "h": 129,
+          "file": "violet-shard-5.png"
+        },
+        {
+          "x": 303,
+          "y": 328,
+          "w": 97,
+          "h": 74,
+          "file": "violet-shard-6.png"
+        },
+        {
+          "x": 235,
+          "y": 363,
+          "w": 42,
+          "h": 34,
+          "file": "violet-shard-7.png"
+        }
+      ]
+    }
+  }
+}

@@ -12,7 +12,7 @@
     spellRefs:['Карточки','Картки'], spellsLearned:['Изученные карточки','Вивчені картки'], spellCD:['Ресурсы карточек','Ресурси карток'],
     preparedSpells:['Подготовленные карточки','Підготовлені картки'], coins:['Монеты','Монети'], statuses:['Состояния','Стани'],
     tempEffects:['Временные эффекты','Тимчасові ефекти'], injuries:['Травмы','Травми'], inspiration:['Вдохновение','Натхнення'], deathSaves:['Спасброски','Рятівні кидки'],
-    family:['Люди и связи','Люди та зв’язки'], journalEntries:['Записи персонажа','Записи персонажа'], notes:['Записи персонажа','Записи персонажа'], biography:['Биография','Біографія'],
+    family:['Семья','Родина'], contacts:['Знакомства','Знайомства'], journalEntries:['Записи персонажа','Записи персонажа'], notes:['Записи персонажа','Записи персонажа'], biography:['Биография','Біографія'],
     description:['Описание','Опис'], currentGoal:['Цель персонажа','Мета персонажа'], progressionPlan:['Развитие персонажа','Розвиток персонажа'],
     battleEcho:['След боя','Слід бою'], portrait:['Портрет','Портрет'], fameMundo:['Слава в мире','Слава у світі'], fameZargoty:['Слава в Зарготе','Слава в Зарготі']
   };
@@ -50,7 +50,7 @@
     });
     return rows;
   }
-  var contentFields=['inventoryItems','equipItems','spellRefs','spellsLearned','skills','mastery','journalEntries','notes','family','statuses','tempEffects','injuries','inspiration'];
+  var contentFields=['inventoryItems','equipItems','spellRefs','spellsLearned','skills','mastery','journalEntries','notes','family','contacts','statuses','tempEffects','injuries','inspiration'];
   function contentChanges(before,after){
     return summary(before,after).filter(function(row){
       if(!contentFields.includes(row.field))return false;

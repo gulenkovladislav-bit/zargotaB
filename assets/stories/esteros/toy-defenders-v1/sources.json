@@ -1,0 +1,19 @@
+{
+  "created": "2026-11-16",
+  "generator": "built-in image_gen.imagegen",
+  "purpose": "Toy battle defender portrait assets; no new world lore.",
+  "reference": "assets/stories/esteros/toy-stage-v2/knight.png",
+  "materials": "Straw, twine, rough wood; no real human portraits.",
+  "assets": [
+    {
+      "file": "archer.png",
+      "prompt": "Use case: style-transfer. Asset type: final square portrait PNG for a circular strategy-game token.\nEdit the reference straw knight portrait into a DISTINCT humble STRAW ARCHER TOY. Keep exactly its dark warm oil-painted D&D aesthetic, rich coarse straw and rough wood/twine materials, black-brown textured background, low firelight from upper left. The archer is a handmade straw doll, absolutely not a human or living creature. Simple tied oval straw head with a small dark woven eye slit, no crown, no cape, no ornate armor. Lean braided straw shoulders and straw hands. A large simple curved rough wooden BOW with clearly visible taut string is held diagonally across the chest, with one wooden toy arrow; bow and string must be immediately recognizable at small token size. Its head silhouette and pose should differ from the knight. Portrait from mid torso upward; entire head, shoulders and the identifying bow fit inside the central 82% circle of the square frame. Reserved expression, melancholy rather than cute. Natural muted ochre, rope beige and dark umber, no bright colors. Full square dark painted background, NO circular frame, NO outline, NO text, NO UI, NO watermark, NO extra characters. One asset only, not a contact sheet.",
+      "source": "/Users/merkov/.codex/generated_images/01a1e38c-ea08-72c0-96ce-8425d8564578/exec-d16b89f6-8a4e-4371-953c-650953213185.png"
+    },
+    {
+      "file": "spearman.png",
+      "prompt": "Use case: style-transfer. Asset type: final square portrait PNG for a circular strategy-game token.\nEdit the reference straw knight portrait into a DISTINCT humble STRAW SPEARMAN TOY. Keep exactly its dark warm oil-painted D&D aesthetic, rich coarse straw and rough wood/twine materials, black-brown textured background, low firelight from upper left. This is a handmade straw doll with rough wooden equipment, absolutely not a real human or living creature. Simple blunt conical woven-reed cap, no crown, no cape, no metal armor. A roughly tied straw face with a narrow shadow between fibers, stout bundled-straw shoulders, twine bindings. It holds a clearly recognizable rough wooden SPEAR diagonally upright next to its face: long thin wooden shaft and broad pointed chipped wooden toy spearhead, all important identifying parts inside central 82% circle. A small rough plank buckler partly visible at chest. This is an ordinary village defender, simpler and clearly distinct from the crowned knight. Portrait from mid torso upward. Reserved, grim, melancholy rather than cute. Natural muted ochre, rope beige and dark umber, no bright colors. Full square dark painted background, NO circular frame, NO outline, NO text, NO UI, NO watermark, NO extra characters. One asset only, not a contact sheet.",
+      "source": "/Users/merkov/.codex/generated_images/01a1e38c-ea08-72c0-96ce-8425d8564578/exec-ee861b26-81bc-4604-a66f-347b7e75787a.png"
+    }
+  ]
+}

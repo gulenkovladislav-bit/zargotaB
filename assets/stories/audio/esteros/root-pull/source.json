@@ -1,0 +1,6 @@
+{
+  "source": "Procedural noise foley generated locally",
+  "script": "scripts/generate-root-foley.py",
+  "peakAmplitudeMax": 0.23,
+  "sampleRate": 44100
+}

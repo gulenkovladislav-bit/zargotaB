@@ -1,0 +1,15 @@
+#zg-story-editor .zg-stage-fields .zg-story-field.zg-number-control{display:grid;gap:0;margin:7px 0;min-width:0}
+#zg-story-editor .zg-stage-fields .zg-number-heading{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;align-items:center;gap:6px;min-width:0}
+#zg-story-editor .zg-stage-fields .zg-number-caption{font-size:12px;line-height:1.25;min-width:0;color:#c6d2c9}
+#zg-story-editor .zg-stage-fields .zg-number-heading input[type=number]{box-sizing:border-box;width:76px;min-width:0;min-height:26px;height:26px;padding:3px 6px;margin:0;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;background:#111e19;border:1px solid #52665b;border-radius:6px;box-shadow:none}
+#zg-story-editor .zg-stage-fields .zg-number-heading input[type=number]:focus{outline:1px solid #dfbf75;outline-offset:1px;border-color:#dfbf75;box-shadow:none}
+#zg-story-editor .zg-stage-fields .zg-number-heading .zg-control-help{box-sizing:border-box;width:20px;height:20px;min-height:20px;padding:0;margin:0;font-size:12px;line-height:18px}
+#zg-story-editor .zg-stage-fields .zg-number-heading .zg-control-tip{grid-column:1/-1}
+#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]{appearance:none;box-sizing:border-box;display:block;width:100%;min-width:0;min-height:18px;height:18px;padding:0;margin:2px 0 0;border:0;border-radius:5px;background:linear-gradient(to right,#b39a60 0 var(--range-fill,0%),#354b41 var(--range-fill,0%) 100%) center/100% 5px no-repeat;cursor:pointer;box-shadow:none;touch-action:pan-y}
+#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid #e3ca8c;border-radius:50%;background:#ae8d48;box-shadow:0 1px 3px #0008;transition:transform .12s,box-shadow .12s}
+#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]:hover::-webkit-slider-thumb,#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12);box-shadow:0 0 0 3px #dfbf7526}
+#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]::-moz-range-thumb{width:10px;height:10px;border:2px solid #e3ca8c;border-radius:50%;background:#ae8d48}
+#zg-story-editor .zg-stage-fields .zg-number-control input[type=range]:focus-visible{outline:1px solid #dfbf75;outline-offset:2px}
+
+#zg-story-editor .zg-stage-fields .zg-number-heading input[type=number]{appearance:textfield;-moz-appearance:textfield}
+#zg-story-editor .zg-stage-fields .zg-number-heading input[type=number]::-webkit-inner-spin-button,#zg-story-editor .zg-stage-fields .zg-number-heading input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}

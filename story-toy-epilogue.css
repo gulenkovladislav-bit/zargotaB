@@ -1,0 +1,58 @@
+.zg-toy-epilogue{position:absolute;inset:0;z-index:10000;background:#000;overflow:hidden;color:#eee0c4}
+.zg-toy-epilogue-art{position:absolute;inset:0;transition:opacity 1.6s ease}
+.zg-toy-epilogue-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 1.3s ease}
+.zg-toy-epilogue-art img.is-visible{opacity:1}
+.zg-toy-epilogue.is-ending .zg-toy-epilogue-art{opacity:0}
+.zg-toy-epilogue-fallback{position:absolute;bottom:7%;left:15%;width:70%;background:transparent;color:inherit;border:0;font:24px Georgia,serif;text-shadow:0 2px 8px #000;cursor:pointer}
+.zg-story-answers .has-role-art{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-width:180px;max-width:280px;padding:18px!important}
+.zg-toy-role-art{width:clamp(90px,15vw,190px);height:clamp(90px,15vw,190px);object-fit:contain;border-radius:50%;box-shadow:0 5px 35px #0008}
+.has-role-art[data-toy-role=wizard] .zg-toy-role-art{box-shadow:0 0 28px #9754cc45}
+@media(prefers-reduced-motion:reduce){.zg-toy-epilogue *{transition-duration:.01s!important}}
+
+.zg-story-answers button.has-role-art.is-toy-role-fading{mask-image:none!important;-webkit-mask-image:none!important}
+.zg-story-answers button.has-role-art.is-toy-role-unavailable{visibility:visible!important;opacity:.4;filter:grayscale(.8);pointer-events:none}
+.zg-toy-role-lock{display:none;font-size:13px;letter-spacing:.04em}
+.is-toy-role-unavailable .zg-toy-role-lock{display:block}
+
+
+/* Only the household figure choice leaves the bottom dialogue panel. */
+#zg-story-player.is-toy-role-screen .zg-story-dialogue{inset:0!important;height:100%!important;max-height:none;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)!important;align-items:center;padding:clamp(90px,22vh,220px) 5vw clamp(20px,6vh,70px);background:radial-gradient(ellipse at center,#100d0999,transparent 80%);overflow:hidden}
+#zg-story-player.is-toy-role-screen .zg-story-dialogue .zg-story-speaker-frame,#zg-story-player.is-toy-role-screen .zg-story-speaker-name,#zg-story-player.is-toy-role-screen .zg-story-dialogue-backdrop{display:none!important}
+#zg-story-player.is-toy-role-screen .zg-story-dialogue .zg-story-dialogue-body{grid-column:1;grid-row:1;align-self:center;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vh,30px);padding:0;max-height:100%;overflow:visible;background:none;box-shadow:none}
+#zg-story-player.is-toy-role-screen .zg-story-dialogue .zg-story-line{flex:none;text-align:center;min-height:0;max-height:none!important;overflow:visible;margin:0;max-width:720px;font-size:clamp(17px,2vw,26px)!important;line-height:1.4;text-shadow:0 2px 9px #000}
+#zg-story-player.is-toy-role-screen .zg-story-dialogue .zg-story-answers{display:flex;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:clamp(14px,4vw,48px);width:min(100%,640px);min-height:0;margin:0;padding:0}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.has-role-art{flex:1 1 0;min-width:0;width:auto;max-width:280px;gap:clamp(8px,1.8vh,18px);padding:clamp(12px,2.5vh,24px)!important;border:1px solid #ac8c5480;border-radius:12px;background:linear-gradient(155deg,#302719e8,#11130feb);box-shadow:0 12px 36px #0005;font:clamp(16px,1.5vw,24px)/1.3 Georgia,serif;text-align:center}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.has-role-art::before,#zg-story-player.is-toy-role-screen .zg-story-answers button.has-role-art::after{display:none!important}
+#zg-story-player.is-toy-role-screen .zg-toy-role-art{width:min(100%,190px,26vh);height:auto;aspect-ratio:1;flex-shrink:0}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-selected{border-color:#e1c189;box-shadow:0 0 28px #e1c11e20,0 12px 36px #0008}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-selected[data-toy-role=wizard]{border-color:#bb8ed2;box-shadow:0 0 28px #9754cc35,0 12px 36px #0008}
+#zg-story-player.is-toy-role-screen .zg-story-answers button:focus-visible{outline:2px solid #edd8b1;outline-offset:5px}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.has-role-art.is-toy-role-unavailable{visibility:visible!important;opacity:.36;filter:grayscale(.85)}
+@media(max-height:520px){#zg-story-player.is-toy-role-screen .zg-story-dialogue{padding:100px 5vw 12px}#zg-story-player.is-toy-role-screen .zg-story-dialogue-body{gap:8px}#zg-story-player.is-toy-role-screen .zg-toy-role-art{width:min(100%,22vh)}#zg-story-player.is-toy-role-screen .zg-story-answers button.has-role-art{padding:10px!important;gap:6px}#zg-story-player.is-toy-role-screen .zg-story-line{font-size:16px!important}}
+/* The role decision is visual; its setup narration belongs to the preceding exchange. */
+#zg-story-player.is-toy-role-screen .zg-story-line{display:none!important}
+#zg-story-player.is-toy-role-screen .zg-dialogue-page-nav{display:none!important}
+/* Fatalism takes the knight after the verdict; the surviving card waits for a click. */
+#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-dissolving{--toy-erasure-edge:calc(115% - var(--toy-choice-erasure,0)*135%);mask-image:linear-gradient(110deg,#000 var(--toy-erasure-edge),transparent calc(var(--toy-erasure-edge) + 15%))!important;-webkit-mask-image:linear-gradient(110deg,#000 var(--toy-erasure-edge),transparent calc(var(--toy-erasure-edge) + 15%))!important}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-dissolved{display:none!important}
+#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-dissolved~button[data-toy-role=wizard]{grid-column:1/-1;justify-self:center;width:calc((100% - clamp(14px,4vw,48px))/2)!important}
+@media(max-width:650px){#zg-story-player.is-toy-role-screen .zg-story-answers button.is-toy-role-dissolved~button[data-toy-role=wizard]{width:100%!important}}
+
+#zg-story-player.is-toy-epilogue .zg-story-quest{display:none!important}
+#zg-story-player.is-toy-epilogue .zg-story-dialogue{grid-template-columns:minmax(0,1fr)!important;gap:0!important;padding-left:max(6vw,24px)!important}
+#zg-story-player.is-toy-epilogue .zg-story-dialogue-body{grid-column:1!important;margin-left:0!important;width:100%!important}
+
+#zg-story-player.is-toy-silent-ending .zg-story-dialogue{opacity:0;transition:opacity .9s ease;pointer-events:none}
+#zg-story-player.is-toy-epilogue{overflow:hidden;overflow-anchor:none}
+#zg-story-player.is-toy-epilogue .zg-story-inspection{background:#000}
+
+.zg-toy-epilogue-art.is-black{opacity:0;transition:opacity 3s ease}
+#zg-story-player.is-toy-epilogue .zg-story-inspection{transition:filter 3s ease}
+#zg-story-player.is-toy-black-transition .zg-story-inspection{filter:brightness(0)}
+#zg-story-player.is-toy-black-narration .zg-story-dialogue{animation:zg-epilogue-dialogue-in 1.4s ease both}
+#zg-story-player.is-toy-epilogue nav,#zg-story-player.is-toy-epilogue .zg-story-bag-button{visibility:hidden}
+@keyframes zg-epilogue-dialogue-in{from{opacity:0}to{opacity:1}}
+#zg-story-player.is-toy-black-narration.is-toy-silent-ending .zg-story-dialogue{animation:none;opacity:0;transition:opacity 1.8s ease}
+
+/* Fade the reveal veil, never the opaque backing that covers the hut. */
+#zg-story-player.is-toy-epilogue .zg-story-inspection:not([hidden]){animation:none;opacity:1;background:#000}

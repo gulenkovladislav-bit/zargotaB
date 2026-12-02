@@ -1,0 +1,38 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-07",
+  "assets": [
+    {
+      "file": "spirit.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-5b52af64-c282-47eb-9f38-3226b026dd16.png",
+      "sha256": "f7582d59b5fd985107727a90513e52220a08fc43abe2a1cfefbb153ab3aefe2f",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2791186
+    },
+    {
+      "file": "skill-hide.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-f4b5f864-da16-44c2-a405-b4026ccf8018.png",
+      "sha256": "3fe97318c941ef8ac352f4a161e2a86c72b838ba94e3bc34875aa844c9851271",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2830611
+    },
+    {
+      "file": "villager.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-383bd7ca-bbbe-451a-82a5-65c233aa14ed.png",
+      "sha256": "7dd47224b5f3dd60e64a1714a7f945c8e8152eff779fbce52b9a1c59ed15779d",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2638935
+    },
+    {
+      "file": "mother.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-75738da3-caba-4254-9d6e-2f505cb25f79.png",
+      "sha256": "4bb76d295664bf0c9817075373627407b6f6fd334b9fa51d78d33ab076819e29",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2641277
+    }
+  ]
+}

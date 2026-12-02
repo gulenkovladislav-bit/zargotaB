@@ -12,12 +12,13 @@
   const local = (obj, key) => uk() ? obj[key+'Uk'] || window.ZargotaI18n?.translate(obj[key]) || obj[key] : obj[key];
   const btn = (action, label, id='') => '<button type="button" data-op="'+action+'" data-id="'+esc(id)+'">'+esc(label)+'</button>';
   let owner, state, selected='', panel='', tab='actions', catalog=[];
-  let unsaved=false;
+  let unsaved=false,storedEncounter=null;
+  let reference=null;
   function read(){
     const key='zg-live-enemies-v1:'+(window.ZargotaPersistentCharacters?.tableIdentity()?.uid || 'local');
     if(key===owner)return;
-    owner=key; selected=panel=''; unsaved=false;
-    try { state=JSON.parse(localStorage.getItem(key)); } catch { state=null; }
+    owner=key; selected=panel=''; reference=null;unsaved=false;resetGear();
+    try { storedEncounter=localStorage.getItem(key);state=JSON.parse(storedEncounter); } catch { state=null; }
     if(!Array.isArray(state?.rows))state={on:false,rows:[],round:1,turn:''};
     if(state.definitions){
       for(const row of state.rows)row.snapshot=state.definitions[row.ref] || row.snapshot;
@@ -32,11 +33,12 @@
       return row;
     });
     try {
-      localStorage.setItem(owner,JSON.stringify({...state,rows,definitions}));
-      unsaved=false;
+      const encoded=JSON.stringify({...state,rows,definitions});
+      localStorage.setItem(owner,encoded);storedEncounter=encoded;
+      unsaved=false;return true;
     } catch {
       if(!unsaved)window.showToast?.(t('Бой доступен до закрытия вкладки. Браузер не сохранил изменения.','Бій доступний до закриття вкладки. Браузер не зберіг зміни.'));
-      unsaved=true;
+      unsaved=true;return false;
     }
   }
   function all(){return typeof beasts!=='undefined' && beasts.length ? beasts : catalog;}
@@ -48,11 +50,18 @@
     return '<img class="ed-portrait" src="'+esc(src)+'" alt="">';
   }
   function statusDefs(){return (window.zgGmStatusCatalog?.()||[]).filter(s=>s.enabled!==false);}
-  function name(row,b){return (local(b,'name')||'')+(row.number>1?' · '+row.number:'');}
+  function creatureName(b){
+    if(uk() && !b.nameUk){
+      const reviewed=window.beastEntryText?.(b,b.name);
+      if(reviewed && reviewed!==b.name)return reviewed;
+    }
+    return local(b,'name')||'';
+  }
+  function name(row,b){return creatureName(b)+(row.number>1?' · '+row.number:'');}
   function hp(row,b){
     const maximum = Math.max(0,Number(b.hp)||0);
     const percent = maximum ? Math.min(100,Math.max(0,row.hp / maximum * 100)) : 0;
-    return '<div class="ed-hp">'+btn('minus','−',row.id)+'<b style="--health:'+percent+'%">♥ '+esc(row.hp)+' / '+maximum+'</b>'+btn('plus','+',row.id)+'</div>';
+    return '<div class="ed-hp">'+btn('minus','−',row.id)+'<b style="--health:'+percent+'%"><img class="ed-hp-icon" alt="" src="images/ui/stats/hp.png?v=brush1"> '+esc(row.hp)+' / '+maximum+'</b>'+btn('plus','+',row.id)+'</div>';
   }
   function tile(row,b){
     const tags=row.statuses.map(key=>statusDefs().find(s=>s.key===key)).filter(Boolean).map(s=>'<small title="'+esc(local(s,'label'))+'" style="--tag:'+(/^#[0-9a-f]{3,8}$/i.test(s.color)?s.color:'#d4af65')+'">'+esc(local(s,'label'))+(row.statusRounds?.[s.key]?' · '+esc(row.statusRounds[s.key])+' р.':'')+'</small>').join('');
@@ -60,7 +69,44 @@
       '<button class="ed-face" title="'+esc(name(row,b))+'" data-op="inspect" data-id="'+row.id+'">'+portrait(b)+'<strong>'+esc(name(row,b))+'</strong></button>'+
       '<span class="ed-roll">'+esc(row.init)+'</span>'+hp(row,b)+'<div class="ed-tags">'+tags+'</div></article>';
   }
-  function detail(row,b){
+  const gearModel=window.ZargotaCreatureGear;
+  const pickedGear=new Set();
+  let addingGear=false,gearPosition='bag',gearCatalog=[];
+  function resetGear(){
+    pickedGear.clear();addingGear=false;gearCatalog=[];gearPosition='bag';
+  }
+  function gearResults(query){
+    const needle=query.trim().toLocaleLowerCase();
+    const results=gearCatalog.filter(i=>[i.label,i.labelUk].some(label=>label?.toLocaleLowerCase().includes(needle))).slice(0,16);
+    return results.map(i=>'<button type="button" data-op="equip-item" data-id="'+esc(i.key)+'">'+esc(local(i,'label'))+'</button>').join('')||esc(t('Ничего не найдено','Нічого не знайдено'));
+  }
+  function gearStats(source){
+    const model=window.ZargotaItemDetailContent, locale=uk()?'uk':'ru';
+    const item=model.resolve(source);
+    const stats=model.stats(item,locale).filter(value=>!/^\s*[-–—]\s*$/.test(value));
+    const charge=value=>/^\d+$/.test(String(value??''))?Number(value):null;
+    const left=charge(item.charges),max=charge(item.maxCharges);
+    if(left!==null && (max>0 || left>0)){
+      stats.push(t('Заряды ','Заряди ')+left+(max>0?' / '+max:''));
+    }
+    if(!stats.length)return '';
+    return '<span class="ed-loot-stats">'+stats.map(value=>'<span>'+esc(value)+'</span>').join('')+'</span>';
+  }
+  function gearView(row,b,navigation){
+    const lib=window.ZargotaGmStatusLibrary;
+    const cards=row.gear.map(g=>{
+      const checked=pickedGear.has(g.id),label=lib.label(g.item);
+      return '<button type="button" class="ed-loot-item" data-op="pick-gear" data-id="'+esc(g.id)+'" aria-pressed="'+checked+'">'+
+        '<span class="ed-loot-art">'+lib.glyph(g.item)+'</span><span class="ed-loot-copy"><strong>'+esc(label)+(g.qty>1?' × '+esc(g.qty):'')+'</strong>'+gearStats(g.item)+'<small>'+t(...gearModel.positions[g.position])+'</small></span><i aria-hidden="true">'+(checked?'✓':'')+'</i></button>';
+    }).join('');
+    const addLabel=t('Добавить предмет','Додати предмет');
+    const picker=addingGear?'<div class="ed-loot-picker"><input type="search" data-gear-search aria-label="'+addLabel+'" placeholder="'+t('Найти предмет','Знайти предмет')+'"><div class="ed-loot-slots">'+Object.entries(gearModel.positions).map(([id,labels])=>'<button type="button" data-op="gear-slot" data-id="'+id+'" aria-pressed="'+(id===gearPosition)+'">'+t(...labels)+'</button>').join('')+'</div><div class="ed-loot-results">'+gearResults('')+'</div></div>':'';
+    return '<aside class="ed-sheet ed-loot" data-enemy-sheet="'+esc(row.id)+'" data-section="gear"><header><button type="button" data-op="gear-catalog" aria-label="'+addLabel+'" title="'+addLabel+'" aria-expanded="'+addingGear+'">＋</button>'+btn('close','×')+'</header>'+
+      '<div class="ed-scroll"><div class="ed-loot-identity">'+portrait(b)+'<div><strong>'+esc(name(row,b))+'</strong><small>'+esc(local(b,'role')||'')+'</small><b>♥ '+esc(row.hp)+' / '+esc(b.hp)+'</b></div></div>'+
+      picker+'<div class="ed-loot-items">'+(cards||'<p>'+t('При себе ничего нет.','При собі нічого немає.')+'</p>')+'</div></div>'+
+      '<footer><button type="button" data-op="table-loot" '+(!pickedGear.size?'disabled':'')+'><img src="images/vtt-actions/take.png" alt="">'+t('На стол','На стіл')+' · '+pickedGear.size+'</button></footer><nav>'+navigation+'</nav></aside>';
+  }
+  function detail(row,b,section=tab,preview=false){
     const stats=[['str','Сила','Сила'],['dex','Ловкость','Спритність'],['int','Интеллект','Інтелект'],['cha','Харизма','Харизма'],['wis','Мудрость','Мудрість'],['con','Телосложение','Статура']];
     const txt = (entry,key) => {
       const value = entry[key];
@@ -69,20 +115,29 @@
       return local(entry,key);
     };
     let content;
-    if(tab==='actions') content=(b.attacks||[]).map((a,index)=>{
+    if(section==='actions') content=(b.attacks||[]).map((a,index)=>{
       const icon = b.portrait===wolfArt && a.name==='Загнать в круг' ? 'images/ui/bestiary/wolf-bite-encounter.webp' : 'images/vtt-actions/attack.png';
       const summary = [txt(a,'damage'),txt(a,'range')].filter(Boolean).map(esc).join(' · ');
       const used = row.used?.includes(index);
-      return '<details data-attack="'+index+'"><summary><img src="'+icon+'" alt=""><span><b>'+esc(txt(a,'name'))+(used?' ✓':'')+'</b><small>'+summary+'</small></span></summary><p>'+[txt(a,'toHit'),txt(a,'cd'),txt(a,'desc')].filter(Boolean).map(esc).join('<br>')+'</p>'+btn('use',used?t('✓ Использовано','✓ Використано'):t('Использовать','Використати'),index)+'</details>';
+      return '<details data-attack="'+index+'"><summary><img src="'+icon+'" alt=""><span><b>'+esc(txt(a,'name'))+(used?' ✓':'')+'</b><small>'+summary+'</small></span></summary><p>'+[txt(a,'toHit'),txt(a,'cd'),txt(a,'desc')].filter(Boolean).map(esc).join('<br>')+'</p>'+(preview?'':btn('use',used?t('✓ Использовано','✓ Використано'):t('Использовать','Використати'),index))+'</details>';
     }).join('');
-    if(tab==='traits')content=(b.traits||[]).map(a=>'<p><strong>'+esc(txt(a,'name'))+'</strong><br>'+esc(txt(a,'desc'))+'</p>').join('');
-    if(tab==='description')content=['description','behavior','lore'].map(key=>txt(b,key)).filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('');
-    const metric=(key,label,value)=>'<div class="ed-metric"><img src="images/character-derived/'+key+'-v3.webp" alt=""><span>'+label+'<b>'+esc(value)+'</b></span></div>';
-    const tabs=[['actions','Действия','Дії','attack'],['traits','Черты','Риси','custom'],['description','Описание','Опис','inspect']];
-    const navigation=tabs.map(([key,r,u,icon])=>'<button type="button" data-op="tab" data-id="'+key+'" aria-pressed="'+(key===tab)+'"><img src="images/vtt-actions/'+icon+'.png" alt="">'+t(r,u)+'</button>').join('');
-    const attributes=stats.map(([k,r,u])=>'<div data-stat="'+k+'"><img src="images/ui/stats/'+(k==='wis'?'per':k)+'.png" alt=""><span>'+t(r,u)+'</span><b>'+esc(b[k])+'</b></div>').join('');
-    const overview=tab==='actions'?'<div class="ed-info">'+portrait(b)+'<div><strong>'+esc(txt(b,'role')||name(row,b))+'</strong><div class="ed-metrics">'+metric('armor',t('Защита','Захист'),b.ac)+metric('speed',t('Скорость','Швидкість'),b.speed)+'</div>'+hp(row,b)+'<label><img src="images/character-derived/initiative-v3.webp" alt="">'+t('Инициатива','Ініціатива')+' <input type="number" data-init="'+row.id+'" value="'+row.init+'"></label></div></div><div class="ed-stats">'+attributes+'</div>':'';
-    return '<aside class="ed-sheet" data-enemy-sheet="'+esc(row.id)+'" data-section="'+tab+'"><header><b>'+esc(name(row,b))+'</b>'+btn('close','×')+'</header><div class="ed-scroll">'+overview+'<section><h3>'+t(...tabs.find(entry=>entry[0]===tab).slice(1,3))+'</h3>'+(content||'—')+'</section>'+(tab==='description'?btn('remove',t('Убрать из боя','Прибрати з бою'),row.id):'')+'</div><nav>'+navigation+'</nav></aside>';
+    if(section==='traits')content=(b.traits||[]).map(a=>'<p><strong>'+esc(txt(a,'name'))+'</strong><br>'+esc(txt(a,'desc'))+'</p>').join('');
+    if(section==='description')content=['description','behavior','lore'].map(key=>txt(b,key)).filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('');
+    const metric=(key,label,value)=>'<div class="ed-metric"><img src="images/ui/stats/'+key+'.png?v=brush1" alt=""><span>'+label+'<b>'+esc(value)+'</b></span></div>';
+    const speed=String(txt(b,'speed')??'').trim();
+    const alternate=speed.match(/^(\d+(?:[.,]\d+)?(?:\s*м)?)\s*\((.+)\)$/u);
+    const movement=alternate?alternate[2].trim():'';
+    const movementNote=movement?'<small class="ed-movement-note">'+esc(movement.charAt(0).toLocaleUpperCase()+movement.slice(1))+'</small>':'';
+    const tabs=[['actions','Действия','Дії','attack'],['traits','Черты','Риси','custom'],['description','Описание','Опис','inspect'],['gear','Вещи','Речі','take']];
+    const navigation=tabs.filter(([key])=>!preview||key!=='gear').map(([key,r,u,icon])=>'<button type="button" data-op="tab" data-id="'+key+'" aria-pressed="'+(key===section)+'"><img src="images/vtt-actions/'+icon+'.png" alt="">'+t(r,u)+'</button>').join('');
+    if(section==='gear')return gearView(row,b,navigation);
+    const attributes=stats.map(([k,r,u])=>'<div data-stat="'+k+'"><img src="images/ui/stats/'+(k==='wis'?'per':k)+'.png?v=brush1" alt=""><span>'+t(r,u)+'</span><b>'+esc(b[k])+'</b></div>').join('');
+    const vitals=preview
+      ? '<div class="ed-hp"><b style="--health:100%"><img class="ed-hp-icon" alt="" src="images/ui/stats/hp.png?v=brush1"> '+esc(b.hp)+'</b></div><label>'+t('Инициатива','Ініціатива')+' <b>'+esc(b.initiative)+'</b></label>'
+      : hp(row,b)+'<label><img src="images/ui/stats/initiative.png?v=brush1" alt="">'+t('Инициатива','Ініціатива')+' <input type="number" data-init="'+esc(row.id)+'" value="'+esc(row.init)+'"></label>';
+    const overview=section==='actions'?'<div class="ed-info">'+portrait(b)+'<div><strong>'+esc(txt(b,'role')||name(row,b))+'</strong><div class="ed-metrics">'+metric('armor',t('Защита','Захист'),b.ac)+metric('speed',t('Скорость','Швидкість'),alternate?alternate[1]:speed)+movementNote+'</div>'+vitals+'</div></div><div class="ed-stats">'+attributes+'</div>':'';
+    const stageFight=preview&&!state.on?'<footer>'+btn('prepare-creature',t('Подготовить бой','Підготувати бій'),b.id)+'</footer>':'';
+    return '<aside class="ed-sheet'+(preview?' ed-reference':'')+'" data-enemy-sheet="'+esc(row.id)+'" data-section="'+section+'"><header><b>'+esc(name(row,b))+'</b>'+btn('close','×')+'</header><div class="ed-scroll">'+overview+'<section><h3>'+t(...tabs.find(entry=>entry[0]===section).slice(1,3))+'</h3>'+(content||'—')+'</section>'+(!preview&&section==='description'?btn('remove',t('Убрать из боя','Прибрати з бою'),row.id):'')+'</div>'+stageFight+'<nav>'+navigation+'</nav></aside>';
 
   }
   function command(op,label,body,expanded){
@@ -94,8 +149,24 @@
   const roll=b=>1+Math.floor(Math.random()*20)+(Number(b.initiative)||0);
   function enemyRow(b,rows){
     const ref=String(b.id);
-    return {id:globalThis.crypto?.randomUUID?.() || 'enemy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),ref,snapshot:b,
+    return {id:globalThis.crypto?.randomUUID?.() || 'enemy-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),ref,snapshot:b,gear:gearModel.fromBeast(b),
       number:1+Math.max(0,...rows.filter(r=>r.ref===ref).map(r=>r.number)),hp:Number(b.hp)||0,init:null,statuses:[]};
+  }
+  function inspectCreature(id){
+    read();
+    const identity=window.ZargotaPersistentCharacters?.tableIdentity();
+    if(identity?.role!=='admin'||identity.loading||!document.body.classList.contains('zg-irl-table-view'))return false;
+    const b=all().find(entry=>String(entry.id)===String(id))||window.ZargotaMrakochas?.fallback(id);
+    if(!b)return false;
+    const current=panel==='reference'?reference:null;
+    reference={b,section:'actions',trigger:current?.trigger||document.activeElement,previous:current?.previous??panel};
+    panel='reference';render();root.querySelector('.ed-reference [data-op=close]')?.focus({preventScroll:true});
+    return true;
+  }
+  function closeReference(){
+    const previous=reference;
+    reference=null;panel=previous.previous;
+    render();previous.trigger?.focus({preventScroll:true});
   }
   function setup(){
     const playerRows=heroes().map(h=>{
@@ -123,11 +194,33 @@
     }
     markHeroTurn();
   }
+  const pageSize=8;
+  const browse={query:'',type:'',level:'',page:0};
+  function beastResults(){
+    const query=browse.query.trim().toLowerCase();
+    const matches=all().filter(b=>(!browse.type || b.type===browse.type)
+      && (!browse.level || String(b.level)===browse.level)
+      && (!query || [creatureName(b),b.name,b.nameUk].some(n=>n?.toLowerCase().includes(query))));
+    const pages=Math.ceil(matches.length/pageSize);
+    browse.page=Math.min(browse.page,Math.max(0,pages-1));
+    const start=browse.page*pageSize;
+    const rows=matches.slice(start,start+pageSize).map(b=>'<button type="button" data-op="add" data-id="'+esc(b.id)+'">'+portrait(b)+'<span>'+esc(creatureName(b))+'</span></button>').join('');
+    const pageButton=(op,label,text,disabled)=>'<button type="button" data-op="'+op+'" aria-label="'+label+'" '+(disabled?'disabled':'')+'>'+text+'</button>';
+    return '<section>'+(rows||t('Ничего не найдено','Нічого не знайдено'))+'</section>'+(pages>1?'<footer>'+pageButton('prev-page',t('Назад','Назад'),'‹',!browse.page)+'<span>'+String(browse.page+1)+' / '+pages+'</span>'+pageButton('next-page',t('Вперёд','Вперед'),'›',browse.page===pages-1)+'</footer>':'');
+  }
   function bestiary(){
     const label=t('Найти существо','Знайти істоту');
-    const options=all().map(b=>'<button type="button" data-op="add" data-id="'+esc(b.id)+'">'+portrait(b)+'<span>'+esc(local(b,'name'))+'</span></button>').join('');
-    return '<aside class="ed-picker"><header>'+t('Бестиарий','Бестіарій')+btn('close','×')+'</header>'+
-      '<input type="search" data-search aria-label="'+label+'" placeholder="'+label+'"><section>'+options+'</section></aside>';
+    const types=(window.getAllBeastTypes?.()||[]).filter(type=>all().some(b=>b.type===type.key));
+    const levels=[...new Set(all().map(b=>String(b.level??'')).filter(Boolean))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    function choices(key,items,caption){
+      const pick=(id,text)=>'<button type="button" data-op="filter-'+key+'" data-id="'+esc(id)+'" aria-pressed="'+(browse[key]===id)+'">'+esc(text)+'</button>';
+      return '<div class="ed-filter-group"><b>'+caption+'</b>'+pick('',t('Все','Усі'))+items.map(([id,text])=>pick(id,text)).join('')+'</div>';
+    }
+    return '<aside class="ed-picker ed-bestiary"><header>'+t('Бестиарий','Бестіарій')+btn('close','×')+'</header>'+
+      '<input type="search" data-search aria-label="'+label+'" placeholder="'+label+'" value="'+esc(browse.query)+'">'+
+      '<details class="ed-filters"><summary>'+t('Фильтры','Фільтри')+(browse.type||browse.level?' •':'')+'</summary>'+
+      choices('type',types.map(type=>[type.key,local(type,'label')]),t('Тип','Тип'))+
+      choices('level',levels.map(level=>[level,level]),t('Уровень','Рівень'))+'</details><div class="ed-results">'+beastResults()+'</div></aside>';
   }
   function markHeroTurn(){
     const dock=document.getElementById('zg-irl-character-dock');
@@ -139,6 +232,7 @@
   function render(){
     read();
     let html=state.on?'':'<div class="ed-tools">'+btn('toggle',t('⚔ Бой','⚔ Бій'))+'</div>';
+    if(panel==='reference'&&reference)html+=detail({id:String(reference.b.id)},reference.b,reference.section,true);
     if(panel==='setup' && draft)html+=setup();
     if(panel==='picker')html+=bestiary();
     if(state.on){
@@ -177,10 +271,17 @@
     }
     syncHeroes();
   }
+  root.addEventListener('input',e=>{
+    if(e.target.hasAttribute('data-gear-search'))root.querySelector('.ed-loot-results').innerHTML=gearResults(e.target.value);
+  });
   let menuPos;
   function anchor(){const m=root.querySelector('.ed-menu');if(m&&menuPos){m.style.left=Math.max(5,Math.min(menuPos.x,innerWidth-m.offsetWidth-8))+'px';m.style.top=Math.max(5,Math.min(menuPos.y,innerHeight-m.offsetHeight-8))+'px';}}
   root.oncontextmenu=e=>{const card=e.target.closest('[data-enemy]');if(!card)return;e.preventDefault();selected=card.dataset.enemy;panel='status';menuPos={x:e.clientX,y:e.clientY};render();anchor();};
-  root.oninput=e=>{if(e.target.hasAttribute('data-search'))root.querySelectorAll('[data-op=add]').forEach(n=>n.hidden=!n.textContent.toLowerCase().includes(e.target.value.toLowerCase()));};
+  root.oninput=e=>{
+    if(!e.target.matches('[data-search]'))return;
+    browse.query=e.target.value;browse.page=0;
+    root.querySelector('.ed-results').innerHTML=beastResults();
+  };
   function queue(){
     const heroes=(window.ZargotaGmTable?.targets()||[]).filter(h=>!state.players || state.players.includes(h.key)).map(h=>({id:h.key,title:h.name,init:state.heroInit?.[h.key]??0}));
     return heroes.concat(state.rows.map(r=>({id:r.id,title:name(r,definition(r)||{}),init:r.init}))).sort((a,b)=>b.init-a.init);
@@ -270,6 +371,30 @@
     const action=e.target.closest('[data-op]') || e.target.closest('[data-enemy]')?.querySelector('.ed-face');
     if(!action)return;
     read();const {op,id}=action.dataset,row=state.rows.find(r=>r.id===id);
+    if(panel==='reference'&&reference&&action.closest('.ed-reference')){
+      if(op==='close'){closeReference();return;}
+      if(op==='tab'){
+        reference.section=id;render();root.querySelector('.ed-reference [aria-pressed=true]')?.focus({preventScroll:true});
+      }
+      if(op==='prepare-creature'&&!state.on){
+        const b=reference.b;draft??={rows:[],heroInit:{}};
+        if(!draft.rows.some(row=>row.ref===String(b.id)))draft.rows.push(enemyRow(b,draft.rows));
+        reference=null;folderEdit=null;panel='setup';render();
+        root.querySelector('.ed-setup [data-manual]:not(:disabled)')?.focus({preventScroll:true});
+      }
+      return;
+    }
+    if(op==='next-page'||op==='prev-page'){
+      browse.page+=op==='next-page'?1:-1;
+      root.querySelector('.ed-results').innerHTML=beastResults();
+      return;
+    }
+    if(op==='filter-type'||op==='filter-level'){
+      browse[op.slice(7)]=id;browse.page=0;
+      render();root.querySelector('.ed-filters').open=true;
+      root.querySelector('[data-op="'+op+'"][aria-pressed=true]')?.focus();
+      return;
+    }
     if(op==='toggle'){draft=panel==='setup'?null:{rows:[],heroInit:{}};folderEdit=null;panel=draft?'setup':'';}
     if(op==='hero-minus'||op==='hero-plus'){dockHero(id)?.querySelector('[data-gm-hp="'+(op==='hero-minus'?'-1':'1')+'"]')?.click();return;}
     if(op==='hero'){document.querySelector('[data-gm-open="'+CSS.escape(id)+'"]')?.click();return;}
@@ -285,8 +410,69 @@
     if(op==='picker')panel=panel==='picker'?'':'picker';
     if(op==='order')panel=panel==='order'?'':'order';
     if(op==='close'){if(panel==='picker'&&draft)panel='setup';else{panel='';draft=null;}folderEdit=null;}
-    if(op==='inspect'){panel=selected===id&&panel==='sheet'?'':'sheet';selected=id;tab='actions';}
-    if(op==='tab')tab=id;
+    if(op==='inspect'){resetGear();panel=selected===id&&panel==='sheet'?'':'sheet';selected=id;tab='actions';}
+    if(op==='tab'){
+      resetGear();tab=id;
+      if(tab==='gear'){
+        const enemy=state.rows.find(r=>r.id===selected);
+        if(!enemy.gear){enemy.gear=gearModel.fromBeast(enemy.snapshot||definition(enemy));save();}
+      }
+    }
+    if(['pick-gear','table-loot','gear-catalog','equip-item','gear-slot'].includes(op)){
+      const enemy=state.rows.find(r=>r.id===selected);
+      if(!enemy||panel!=='sheet'||tab!=='gear')return;
+      if(op==='pick-gear'){
+        if(!enemy.gear.some(g=>g.id===id))return;
+        if(pickedGear.has(id))pickedGear.delete(id);else pickedGear.add(id);
+        action.setAttribute('aria-pressed',String(pickedGear.has(id)));
+        action.querySelector('i').textContent=pickedGear.has(id)?'✓':'';
+        const send=root.querySelector('[data-op=table-loot]');
+        send.lastChild.textContent=t('На стол','На стіл')+' · '+pickedGear.size;
+        send.disabled=!pickedGear.size;return;
+      }
+      if(op==='gear-slot'){
+        gearPosition=id;
+        action.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===action)));
+        return;
+      }
+      if(op==='gear-catalog'){
+        addingGear=!addingGear;
+        if(addingGear)gearCatalog=window.ZargotaGmStatusLibrary.preparationCatalog('items');
+      }
+      if(op==='equip-item'){
+        const def=window.ZargotaGmStatusLibrary.lookup('items',id);
+        if(!def)return;
+        enemy.gear.push(gearModel.pack(def,gearPosition));
+        if(!save())enemy.gear.pop();
+        addingGear=false;
+      }
+      if(op==='table-loot'){
+        const encounterOwner=owner,chosen=new Set(pickedGear);
+        function transfer(){
+          if(owner!==encounterOwner || selected!==enemy.id || tab!=='gear' || panel!=='sheet')return false;
+          if(localStorage.getItem(owner)!==storedEncounter){
+            owner='';read();panel='sheet';selected=enemy.id;tab='actions';
+            window.showToast?.(t('Бой изменился в другой вкладке. Выберите вещи ещё раз.','Бій змінився в іншій вкладці. Виберіть речі ще раз.'));
+            return false;
+          }
+          const items=enemy.gear.filter(g=>chosen.has(g.id));
+          if(!items.length)return false;
+          return window.ZargotaTableObjects.placeEnemyLoot(enemy.id,items,()=>{
+            const before=enemy.gear,claims=enemy.lootClaims||[];
+            enemy.gear=before.filter(g=>!chosen.has(g.id));
+            enemy.lootClaims=[...claims,...items.map(g=>g.id)];
+            if(save())return true;
+            enemy.gear=before;enemy.lootClaims=claims;return false;
+          });
+        }
+        action.disabled=true;
+        const ok=navigator.locks?await navigator.locks.request(encounterOwner+':gear',transfer):transfer();
+        if(ok)for(const id of chosen)pickedGear.delete(id);
+      }
+      render();
+      if(op==='gear-catalog'&&addingGear)root.querySelector('[data-gear-search]')?.focus();
+      return;
+    }
     if(op==='use'){const enemy=state.rows.find(r=>r.id===selected);if(enemy){const n=Number(id);enemy.used=enemy.used?.includes(n)?enemy.used.filter(k=>k!==n):[...(enemy.used||[]),n];}}
     if(op==='add'){const b=all().find(b=>String(b.id)===id);if(!b)return;
       if(folderEdit){folderEdit.add(b);folderEdit=null;panel='';}
@@ -320,12 +506,20 @@
     render();
     if(op==='next')root.querySelector('.ed-actors .current')?.scrollIntoView({block:'nearest',inline:'nearest'});
     if(panel==='picker')root.querySelector('[data-search]')?.focus({preventScroll:true});
-    if(panel==='picker'&&!all().length){try{const res=await fetch('data.json');catalog=(await res.json()).beasts;render();}catch{window.showToast?.(t('Не удалось загрузить бестиарий','Не вдалося завантажити бестіарій'));}}
+    if(panel==='picker'&&!all().length){
+      try{
+        const res=await fetch('data.json');
+        catalog=(await res.json()).beasts;
+        catalog.forEach(b=>window.ZargotaMrakochas?.enhance(b));
+        render();
+      }catch{window.showToast?.(t('Не удалось загрузить бестиарий','Не вдалося завантажити бестіарій'));}
+    }
   };
   window.addEventListener('keydown',e=>{
     if(e.key==='Escape' && panel && (root.contains(e.target)||e.target===document.body) && document.body.classList.contains('zg-irl-table-view')){
       e.preventDefault();
       e.stopPropagation();
+      if(panel==='reference'&&reference){closeReference();return;}
       const previous=panel;
       panel=panel==='picker'&&draft?'setup':'';folderEdit=null;if(!panel)draft=null;render();
       root.querySelector(previous==='order'?'[data-op=order]':previous==='picker'?'[data-op=picker]':'[data-id="'+CSS.escape(selected)+'"][data-op=inspect]')?.focus({preventScroll:true});
@@ -334,6 +528,8 @@
   document.addEventListener('zargota:localechange',()=>{render();anchor();});
   document.addEventListener('pointerdown',e=>{if(['picker','status','order'].includes(panel)&&!root.contains(e.target)){panel=panel==='picker'&&draft?'setup':'';folderEdit=null;render();}});
   window.ZargotaEnemyDock={
+    inspectCreature,
+    hasLootClaim(enemy,item){read();return state.rows.find(row=>row.id===enemy)?.lootClaims?.includes(item);},
     chooseForFolder(add){draft=null;folderEdit={add};panel='picker';render();},
     acceptFolder(x,y,refs){
       const inside=[...root.querySelectorAll('.ed-rack,.ed-tools button,.ed-setup')].some(el=>{const b=el.getBoundingClientRect();return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom;});
@@ -396,6 +592,6 @@
   render();
   document.addEventListener('DOMContentLoaded',()=>{
     const log=window.ZG_APP_CHANGELOG?.[0];
-    if(log){log.notes+=' В конце раунда истекают временные статусы врагов. В начале хода появляется подсказка об уроне. При удалении противника ход переходит по очереди инициативы. Длительность статуса можно изменить через правую кнопку. Раунд, карточки участников и переход хода собраны в верхней полосе. Перед боем мастер выбирает участников и задаёт инициативу. Папку с существами можно перенести на бой. При изменении HP сохраняется положение очереди. В листе врага действия, черты и описание открываются отдельными страницами.';log.notesUk+=' Наприкінці раунду спливають тимчасові стани ворогів. На початку ходу з’являється підказка про шкоду. Після вилучення ворога хід переходить за чергою ініціативи. Тривалість стану можна змінити правою кнопкою. Раунд, картки учасників і перехід ходу зібрано у верхній смузі. Перед боєм майстер вибирає учасників і задає ініціативу. Папку з істотами можна перетягнути на бій. Під час зміни HP зберігається положення черги. В аркуші ворога дії, риси й опис відкриваються окремими сторінками.';}
+    if(log){log.notes+=' В бестиарии стола появились страницы и фильтры по типу и уровню. В конце раунда истекают временные статусы врагов. В начале хода появляется подсказка об уроне. При удалении противника ход переходит по очереди инициативы. Длительность статуса можно изменить через правую кнопку. Раунд, карточки участников и переход хода собраны в верхней полосе. Перед боем мастер выбирает участников и задаёт инициативу. Папку с существами можно перенести на бой. При изменении HP сохраняется положение очереди. В листе врага действия, черты и описание открываются отдельными страницами.';log.notesUk+=' У бестіарії столу з’явилися сторінки й фільтри за типом і рівнем. Наприкінці раунду спливають тимчасові стани ворогів. На початку ходу з’являється підказка про шкоду. Після вилучення ворога хід переходить за чергою ініціативи. Тривалість стану можна змінити правою кнопкою. Раунд, картки учасників і перехід ходу зібрано у верхній смузі. Перед боєм майстер вибирає учасників і задає ініціативу. Папку з істотами можна перетягнути на бій. Під час зміни HP зберігається положення черги. В аркуші ворога дії, риси й опис відкриваються окремими сторінками.';}
   });
 })();

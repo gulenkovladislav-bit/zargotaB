@@ -7,10 +7,10 @@ const os = require('node:os');
 const crypto = require('node:crypto');
 const D = require('../functions/character-domain');
 const ROOT = path.resolve(__dirname, '..');
-const collections = new Set(['skills', 'mastery', 'inventoryItems', 'journalEntries', 'family']);
+const collections = new Set(['skills', 'mastery', 'inventoryItems', 'journalEntries', 'family', 'contacts']);
 const familyFields = new Set(['name', 'nameUk', 'relation', 'relationUk', 'region', 'regionUk',
   'knownInfo', 'knownInfoUk', 'note', 'noteUk', 'relationshipLevel', 'parentId', 'dir',
-  'portrait', 'image', 'icon', 'lifeStatus', 'dead']);
+  'portrait', 'image', 'icon', 'lifeStatus', 'dead', 'lastKnownPlace', 'lastKnownPlaceUk', 'grantTemplateId']);
 const lifeStatuses = new Set(['alive', 'dead', 'unknown', 'undead']);
 const record = v => v && typeof v === 'object' && !Array.isArray(v);
 function need(ok, message) { if (!ok) throw Error(message); }
@@ -28,7 +28,7 @@ function validateFamilyFields(fields, defaults = false) {
     }
     need(familyFields.has(key) && typeof value === 'string', 'Unsupported family field or value');
     if (key === 'lifeStatus') need(lifeStatuses.has(value), 'Invalid family lifeStatus');
-    if (key === 'relationshipLevel') need(['', 'hostile', 'wary', 'neutral', 'trust', 'close'].includes(value), 'Invalid relationshipLevel');
+    if (key === 'relationshipLevel') need(['', 'hostile', 'wary', 'distrust', 'dislike', 'hate', 'neutral', 'warm', 'trust', 'friendship', 'close', 'kinship'].includes(value), 'Invalid relationshipLevel');
   }
 }
 
@@ -37,9 +37,30 @@ function mergePatch(character, patch) {
   need(String(character.id) === String(patch.characterId) && character.campaignKey === patch.campaignKey, 'Character identity mismatch');
   const hasPortrait = Object.hasOwn(patch, 'portrait');
   const hasBiography = Object.hasOwn(patch, 'biography');
-  const operations = patch.operations === undefined && (hasPortrait || hasBiography) ? [] : patch.operations;
-  need(Array.isArray(operations) && operations.length <= 100 && (operations.length > 0 || hasPortrait || hasBiography), 'Invalid operations');
+  const hasHp = Object.hasOwn(patch, 'currentHp');
+  const hasSpell = Object.hasOwn(patch, 'learnCatalogSpell');
+  const operations = patch.operations === undefined && (hasPortrait || hasBiography || hasSpell || hasHp) ? [] : patch.operations;
+  need(Array.isArray(operations) && operations.length <= 100 && (operations.length > 0 || hasPortrait || hasBiography || hasSpell || hasHp), 'Invalid operations');
   const next = structuredClone(character);
+  if (hasHp) {
+    const change = patch.currentHp;
+    need(record(change) && Number.isInteger(change.from) && Number.isInteger(change.to) &&
+      change.to >= 0 && change.to <= character.hpMax, 'Current HP needs an observed source and valid target');
+    need(next.hpCur === change.from || next.hpCur === change.to, 'HP changed since inspection');
+    next.hpCur = change.to;
+  }
+  if (hasSpell) {
+    const spellId = patch.learnCatalogSpell;
+    need(typeof spellId === 'string' && /^\d+$/.test(spellId), 'A catalog spell ID is required');
+    const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data.json'), 'utf8')).catalog.entries;
+    const entry = catalog.find(s => String(s.id) === spellId);
+    need(entry, 'Unknown catalog spell');
+    if (!next.spellGrantCatalog?.[spellId]) next.spellGrantCatalog = {...next.spellGrantCatalog, [spellId]: entry};
+    const refs = next.spellRefs ?? [];
+    need(Array.isArray(refs), 'Invalid spell references');
+    if (!refs.some(ref => String(ref) === spellId)) next.spellRefs = [...refs, Number(spellId)];
+    next.spellsLearned = {...next.spellsLearned, [spellId]: true};
+  }
   if (hasBiography) {
     const change = patch.biography;
     need(record(change) && Object.keys(change).length === 4 &&
@@ -68,24 +89,40 @@ function mergePatch(character, patch) {
   for (const op of operations) {
     need(record(op) && collections.has(op.collection) && record(op.match) && record(op.set), 'Invalid entry operation');
     const keys = Object.keys(op.match), key = keys[0];
-    need(keys.length === 1 && ['id', 'name'].includes(key) && String(op.match[key] ?? '').length > 0, 'Match one stable id or exact legacy name');
+    need(keys.length === 1 && (['id', 'name'].includes(key) || (key === 'journalId' && op.collection === 'journalEntries')) && String(op.match[key] ?? '').length > 0, 'Match one stable id or exact legacy name');
     need(!Object.hasOwn(op.set, 'id'), 'Entry identity cannot be changed');
-    if (op.collection === 'family') {
+    const person = op.collection === 'family' || op.collection === 'contacts';
+    if (person) {
       need(key === 'id', 'Family updates require a stable id');
       validateFamilyFields(op.set);
       if (Object.hasOwn(op, 'create')) validateFamilyFields(op.create, true);
     }
     const entries = next[op.collection] ?? [];
     need(Array.isArray(entries), 'Collection is not an array');
+    if (op.moveFromFamily) {
+      need(op.collection === 'contacts' && key === 'id' && !op.create, 'Only an identified family entry can move to contacts');
+      const family = next.family || [];
+      const source = family.filter(entry => String(entry.id) === String(op.match.id));
+      if (source.length) {
+        need(source.length === 1 && !entries.some(entry => String(entry.id) === String(op.match.id)), 'Ambiguous contact move');
+        need(!family.some(entry => String(entry.parentId) === String(op.match.id)), 'Inspect linked relatives before moving');
+        entries.push(source[0]);
+        next.family = family.filter(entry => entry !== source[0]);
+      }
+    }
     const matches = entries.map((entry, i) => record(entry) && String(entry[key]) === String(op.match[key]) ? i : -1).filter(i => i >= 0);
     need(matches.length <= 1, 'Ambiguous entry match');
     if (matches.length) {
+      const current = entries[matches[0]];
+      if (op.expect && !Object.entries(op.set).every(([k,v]) => D.equal(current[k],v))) {
+        need(record(op.expect) && Object.entries(op.expect).every(([k,v]) => D.equal(current[k],v)), 'Entry changed since inspection');
+      }
       entries[matches[0]] = {...entries[matches[0]], ...op.set};
     } else {
       need(key === 'id' && record(op.create), 'Entry missing; creation needs a stable id and create defaults');
       need(op.create.id == null || String(op.create.id) === String(op.match.id), 'Create identity mismatch');
       const entry = {...op.create, ...op.set, id: op.match.id};
-      if (op.collection === 'family') need(typeof entry.name === 'string' && entry.name.trim(), 'New family entry needs a name');
+      if (person) need(typeof entry.name === 'string' && entry.name.trim(), 'New family entry needs a name');
       need(!entries.some(e => record(e) && e.name && e.name === entry.name), 'An entry with this name already exists; inspect it before adding');
       entries.push(entry);
     }

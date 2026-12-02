@@ -1,0 +1,14 @@
+{
+  "author": "Kenney",
+  "pack": "Impact Sounds 1.0",
+  "source": "https://kenney.nl/assets/impact-sounds",
+  "license": "CC0-1.0",
+  "original": "impactSoft_heavy_000.ogg",
+  "copiedFrom": "assets/stories/cards/tower-claw/audio/candidates-v2/impact/impactSoft_heavy_000.mp3",
+  "purpose": "Short soft-body impact layered with the existing creature attack cry on confirmed damage.",
+  "derivative": {
+    "file": "flesh-impact-v2.wav",
+    "processing": "Compressed body thump with short generated filtered-noise contact transient and low thud; 420 ms, peak -0.54 dBFS.",
+    "sourceLicense": "CC0-1.0"
+  }
+}

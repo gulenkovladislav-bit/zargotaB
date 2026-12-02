@@ -11,7 +11,8 @@ var html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 var outbox = require(path.join(root, 'character-sync-outbox.js'));
 var equipmentRules = require(path.join(root, 'equipment-rules.js'));
 
-assert.match(html, /zargota-network\.js\?v=2026-08-31\.2/, 'network cache key must load the current scoped Firebase spell, character and cue transport');
+var networkScript = html.match(/<script\b[^>]*\bsrc="zargota-network\.js\?v=(\d{4}-\d{2}-\d{2})(?:[.-][\w.-]+)?"/);
+assert.ok(networkScript && networkScript[1] >= '2026-11-27', 'the loaded Firebase transport must have a cache key at least as recent as the personal equipment update');
 assert.strictEqual(
   network.indexOf("'campaigns/") >= 0 || network.indexOf('"campaigns/') >= 0,
   false,
@@ -57,7 +58,7 @@ assert.strictEqual(vitalsSnapshot.initiative, 2);
 assert.strictEqual(vitalsSnapshot.speed, 7, 'localized speed must remain numeric in Firebase');
 assert.strictEqual(vitalsSnapshot.battleEcho, 'Шрам после боя');
 assert.strictEqual(vitalsSnapshot.family.length, 1, 'family tree must be part of the bounded room snapshot');
-assert.match(html, /saveChars\(vitalsField \? \{reason:'vitals-update'\} : undefined\)/);
+assert.match(html, /saveChars\(vitalsField \? \{reason:'vitals-update'(?:,[^}\n]+)?\} : undefined\)/);
 assert.match(html, /saveChars\(\{reason:'stats-update'\}\)/);
 assert.match(html, /if \(vitalsField && window\.zgVttRefreshDrawer\) window\.zgVttRefreshDrawer\(\)/);
 assert.match(html, /GM_SHEET_SEEN_KEY='zargota_gm_sheet_seen_v1'/);
@@ -658,7 +659,7 @@ assert.match(html, /\.zg-inv2-unequip\{/, 'direct unequip control must have a vi
 assert.match(html, /saveChars\(\{reason:'inventory-add'\}\)/);
 assert.match(html, /saveChars\(\{reason:'inventory-remove'\}\)/);
 assert.match(html, /saveChars\(\{reason:'inventory-quantity'\}\)/);
-assert.match(html, /saveChars\(\{reason:'inventory-equip'\}\)/);
+assert.match(html, /saveChars\(\{reason:'inventory-equip'(?:,[^}\n]+)?\}\)/);
 assert.match(html, /session\.role!=='player'/);
 assert.match(html, /String\(member\.uid\)!==String\(session\.uid\)/);
 assert.match(html, /function drawerMember\(\)/);
@@ -946,8 +947,9 @@ assert.doesNotMatch(temporaryBonusHtml, /Показать временную п�
 assert.match(temporaryBonusHtml, /class="zg-temp-hp"[^>]*aria-label="Показать временные HP: 4"/);
 var missingSpeedHtml = renderCharacterStats({uid:'missing-speed',name:'Без скорости'}, {name:'Без скорости',stats:{},hpCur:1,hpMax:1,ac:10});
 var zeroSpeedHtml = renderCharacterStats({uid:'zero-speed',name:'Неподвижный'}, {name:'Неподвижный',stats:{},hpCur:1,hpMax:1,ac:10,speed:0});
-assert.match(missingSpeedHtml, /<small>Скорость<\/small><i class="zg-vital-emblem speed"><img src="images\/ui\/stats\/speed\.png" alt=""><\/i><b>—<\/b>/);
-assert.match(zeroSpeedHtml, /<small>Скорость<\/small><i class="zg-vital-emblem speed"><img src="images\/ui\/stats\/speed\.png" alt=""><\/i><b>0<\/b>/);
+var speedField = /<small>Скорость<\/small><i class="zg-vital-emblem speed"><img src="images\/ui\/stats\/speed\.png(?:\?v=[\w.-]+)?" alt=""><\/i><b>([^<]*)<\/b>/;
+assert.strictEqual(speedField.exec(missingSpeedHtml)?.[1], '—', 'missing speed is shown as unknown');
+assert.strictEqual(speedField.exec(zeroSpeedHtml)?.[1], '0', 'zero speed is shown explicitly');
 var tolerantStatusHtml = renderCharacterStats(
   {uid:'status-test',name:'Статусный герой'},
   {name:'Статусный герой',stats:{str:2},hpCur:4,hpMax:8,ac:10,statuses:['Горит']},

@@ -20,7 +20,7 @@ const source=fs.readFileSync('story-player.js','utf8');
 const fn=source.slice(source.indexOf('  function openTravelMap('),source.indexOf('  function start(project'));
 let started=[],opened=0,moved=0,choose;
 const state={character:{inventoryItems:[content.item]},flags:{},completedDialogues:{},sceneId:'shore'};
-const guard={state,root:{classList:{contains:()=>true},focus(){}},current:null,sequenceBusy:false,introRunning:false,cardGameStop:null,sceneFadeStop:null,data:{nodes:content.nodes,scenes:[]},frame:0,sound:false,t:a=>a,hint(){},cancelAnimationFrame(){},settleWalk(){},startDialogue(id){assert.ok(opened>0,'Map must already be open before narration');started.push(id);},changeScene(){moved++;},w:{ZargotaStoryActors:{close(){}},ZargotaStoryTravelMap:{isOpen:()=>false,close(){},open(m,s,go){opened++;choose=go;return true;}}}};
+const guard={state,tokenAmbush:null,dreadEncounter:null,forwardTravelStep:()=>0,root:{dataset:{},classList:{contains:()=>true},focus(){}},current:null,sequenceBusy:false,introRunning:false,cardGameStop:null,sceneFadeStop:null,data:{nodes:content.nodes,scenes:[]},frame:0,sound:false,t:a=>a,hint(){},cancelAnimationFrame(){},settleWalk(){},startDialogue(id){assert.ok(opened>0,'Map must already be open before narration');started.push(id);},changeScene(){moved++;},w:{ZargotaStoryActors:{close(){}},ZargotaStoryTravelMap:{isOpen:()=>false,close(){},open(m,s,go){opened++;choose=go;return true;}}}};
 vm.createContext(guard);vm.runInContext(fn,guard);
 assert.equal(guard.openTravelMap(content.item.itemId),true);
 assert.deepEqual(started,['esteros-map-memory']);assert.equal(opened,1);

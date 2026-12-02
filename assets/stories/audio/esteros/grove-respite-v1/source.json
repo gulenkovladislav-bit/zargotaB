@@ -1,0 +1,86 @@
+{
+  "purpose": "False respite and slowly unsettling grove sound cues.",
+  "generator": "scripts/build-grove-respite-audio.py",
+  "provenancePolicy": "Metadata copied from existing project source records; no remote license verification performed.",
+  "runtimeNote": "Use mixer fades for calm-loop. One-shots are quiet recordings, not jump-scare stingers. Delay and spatial placement belong to scene events.",
+  "files": [
+    {
+      "file": "calm-loop.wav",
+      "durationSeconds": 18.0,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -19.58,
+      "rmsDbFS": -36.86,
+      "peakLinear": 0.105011,
+      "loop": true,
+      "sha256": "ca28ee0ed4417d92b2d2729be891f60d5a303a61d206465ebb26e2f0cc101762",
+      "seamDeltaDbFS": -38.05,
+      "adjacentDeltaRmsDbFS": -38.76,
+      "processing": "Existing reed rustle only; 180 Hz high-pass, 3.6 kHz low-pass, soft transient reduction, forward grains at 0.70–1.06 speed with irregular circular overlap and cosine fades; no tones, music, voices, or synthetic noise.",
+      "sources": [
+        {
+          "path": "assets/stories/audio/esteros/route-v1/reeds-rush.wav",
+          "sha256": "c66d76046e7e1c3fdc42ca44d5b07acd7f94b8bb763ba1f2b29d47b910033331",
+          "derivedFrom": "assets/stories/audio/Bushes1.mp3",
+          "preparationScript": "scripts/esteros-route-audio.cjs",
+          "license": "Unknown in existing repository records; not asserted CC0"
+        }
+      ]
+    },
+    {
+      "file": "stray-step.wav",
+      "durationSeconds": 0.7,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -14.89,
+      "rmsDbFS": -32.31,
+      "peakLinear": 0.179993,
+      "loop": false,
+      "sha256": "378515068025f605f634b7482f57534fc7db6f7913844c96cf71f285bfdd919f",
+      "processing": "One overlapping grass/dirt footfall with 23 ms transient spacing, slightly slowed; softened treble, no added reverb, sharp attack, or repeated steps; 12 ms/150 ms fades.",
+      "sources": [
+        {
+          "path": "assets/stories/audio/surfaces/recorded-v1/grass-01.wav",
+          "sha256": "3cd8380e93877935ed1fbd2c4213d2ab96d321cef58adfbee7147491ad792c5b",
+          "author": "EminYILDIRIM",
+          "source": "https://freesound.org/people/EminYILDIRIM/sounds/535467/",
+          "license": "CC0",
+          "provenance": "assets/stories/audio/surfaces/recorded-v1/sources.json"
+        },
+        {
+          "path": "assets/stories/audio/surfaces/recorded-v1/dirt-01.wav",
+          "sha256": "3354576f4fac9cc4a9f05b6028b8e6ebe01bf9b433e97cd30e0fe841da09f471",
+          "author": "aglinder",
+          "source": "https://freesound.org/people/aglinder/sounds/264474/",
+          "license": "CC0",
+          "provenance": "assets/stories/audio/surfaces/recorded-v1/sources.json"
+        }
+      ]
+    },
+    {
+      "file": "breath.wav",
+      "durationSeconds": 4.5415,
+      "sampleRate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "peakDbFS": -18.42,
+      "rmsDbFS": -38.32,
+      "peakLinear": 0.119995,
+      "loop": false,
+      "sha256": "970f065528e45b9ade0d885bf32387615badcec99f929c36c2b14a387ef5ca31",
+      "processing": "One recorded breath at 0.94 speed, 85 Hz high-pass and 3.9 kHz low-pass, gentle 180 ms/550 ms fades; no tonal layer, echo, or impact.",
+      "sources": [
+        {
+          "path": "assets/stories/audio/esteros/village-mora/breath-behind-door.wav",
+          "sha256": "1a453b8258bfc8dde9c42ba63ef1384997b81b5e631faf38e8c20be5bf379b7d",
+          "author": "OwlStorm",
+          "source": "https://freesound.org/people/OwlStorm/sounds/151215/",
+          "license": "CC0 1.0",
+          "provenance": "assets/stories/audio/esteros/village-mora/sources.json"
+        }
+      ]
+    }
+  ]
+}

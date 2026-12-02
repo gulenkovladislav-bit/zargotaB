@@ -94,3 +94,22 @@ vm.runInContext(helpers, context);
   console.error(error);
   process.exitCode = 1;
 });
+
+// The broken dirk uses a D3. Its artwork uses a cube, while its label and roll stay D3.
+const d3Context = vm.createContext({combatAttackWeapons: entry => entry.weaponProfiles, Math: Object.create(Math)});
+vm.runInContext(sourceBetween('  function combatDieImage(', '  var initiativeDrag='), d3Context);
+vm.runInContext(sourceBetween('  function approvedDiceSides(', '  function buildApprovedDiceGhost('), d3Context);
+vm.runInContext(sourceBetween('  function combatQaRollFormula(', '  function combatQaDamageStatBonus('), d3Context);
+for (const critical of [false, true]) {
+  const markup = d3Context.approvedDamageDiceHtml({details:{weaponId:'dirk', critical}}, {weaponProfiles:[{id:'dirk', damageFormula:'1d3'}]});
+  const images = [...markup.matchAll(/src="([^"]+)" alt="([^"]+)"/g)];
+  assert.strictEqual(images.length, critical ? 2 : 1);
+  for (const [, src, alt] of images) {
+    assert.strictEqual(alt, 'd3');
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src)));
+  }
+  const dice = d3Context.approvedDiceSides({querySelectorAll:() => images.map(image => ({alt:image[2]}))});
+  assert.deepStrictEqual(Array.from(dice), critical ? [3, 3] : [3]);
+  d3Context.Math.random = () => 0.99999;
+  assert.strictEqual(d3Context.combatQaRollFormula('1d3', critical).total, critical ? 6 : 3);
+}

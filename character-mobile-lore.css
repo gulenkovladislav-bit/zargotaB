@@ -333,6 +333,24 @@
 
 #zgml-dialog.is-choosing-relationship .zgml-relationship-picker button[data-level="hate"]{background:#450b13;border-color:#b91c2b;color:#ff6262}
 #zgml-dialog.is-choosing-relationship .zgml-relationship-picker button[data-level="hate"][aria-pressed=true]{background:#650e1b;box-shadow:inset 0 0 0 1px #ef3646}
+
+/* Contact previews contain only a name, role and readable relationship. */
+.zgml-person-copy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-content:stretch;align-content:center;align-items:center;gap:5px;padding:6px 9px;overflow:hidden}
+.zgml-person-copy>strong{line-height:1.2;margin:0;font-size:18px;min-height:22px}
+.zgml-person-meta{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;overflow:hidden}
+.zgml-person-meta>small{min-width:0;max-width:100%;font-size:15px;line-height:1.2}
+.zgml-person-meta>small:empty{display:none}
+.zgml-person-meta .zgml-relationship-badge{flex:none;min-width:0;font-size:17px;line-height:1.2;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact{max-height:calc(var(--zg-viewport-height,100dvh) - 30px);margin:8px auto}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-dialog-body{padding:10px 14px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-detail-portrait{max-height:145px;aspect-ratio:2.4}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-person-relation{margin:6px 0;font-size:14px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-person-location{margin:8px 0;font-size:14px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-relationship-row{margin:8px 0;gap:8px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-person-known{margin-top:8px;padding-top:8px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-person-known p{font-size:15px;line-height:1.45;margin:0 0 6px}
+#zgml-dialog.zgml-contact-dialog.is-desktop-contact .zgml-person-note{margin-top:8px;padding-top:8px;font-size:14px;line-height:1.4}
+
 /* A folded note uses the dialog only for focus, dismissal and its backdrop. */
 #zgml-dialog.zgml-folded-reader[open]{inset:0;margin:auto;width:min(94vw,480px);height:fit-content;min-height:0;max-height:90dvh;overflow:visible;border:0;background:none;box-shadow:none;animation:none}
 #zgml-dialog.zgml-folded-reader::backdrop{background:radial-gradient(ellipse at center,#130f0ac9,#080705e8);backdrop-filter:blur(3px)}
@@ -360,7 +378,62 @@
  @keyframes zgml-note-flap{0%,26%{opacity:1;transform:perspective(640px) rotateX(-158deg)}79%{opacity:.65;transform:perspective(640px) rotateX(-12deg)}100%{opacity:0;transform:none}}
 }
 
+.zgml-people{grid-auto-rows:minmax(84px,1fr);overflow-y:auto;scrollbar-width:none}
+.zgml-person .zgml-person-copy{gap:2px;padding-block:3px}
+.zgml-person .zgml-person-meta{gap:2px}
 .gmt-reader-documents:has(.zgml-note-stage) header h2{visibility:hidden}
+
+.zgml-poster{padding:0;width:fit-content;max-width:100%;margin:auto}
+.zgml-poster .zgml-note-writing{position:relative;min-height:0;padding:0}
+.zgml-poster-art{display:block;width:auto;max-width:100%;max-height:calc(82dvh - 80px);margin:auto}
+.zgml-poster-caption{padding:12px 22px 18px}
+.zgml-sealed-envelope{display:block;position:relative;width:min(70vw,285px);aspect-ratio:640/423;isolation:isolate}
+.zgml-note-parcel .zgml-sealed-envelope img{position:absolute;object-fit:fill}
+.zgml-sealed-envelope .zgml-envelope-base,.zgml-sealed-envelope .zgml-envelope-lid{inset:0;width:100%;height:100%}
+.zgml-envelope-lid{clip-path:polygon(1% 2%,99% 2%,98% 9%,50% 69%,2% 10%);transform-origin:50% 3%}
+.zgml-sealed-envelope .zgml-wax{left:40%;top:41%;width:20%;height:auto}
+.zgml-wax.left{clip-path:polygon(0 0,55% 0,43% 27%,53% 42%,40% 53%,47% 65%,35% 100%,0 100%);--dx:-39%;--dy:31%;--spin:-28deg}
+.zgml-wax.right{clip-path:polygon(55% 0,100% 0,100% 100%,35% 100%,64% 72%,47% 65%,40% 53%,53% 42%,43% 27%);--dx:36%;--dy:44%;--spin:24deg}
+.zgml-wax.chip{clip-path:polygon(47% 65%,64% 72%,35% 100%);--dx:9%;--dy:86%;--spin:43deg}
+@media(prefers-reduced-motion:no-preference){
+ .kind-letter .zgml-note-parcel{animation:zgml-letter-arrive 1.85s ease-out both}
+ .kind-letter .zgml-note-leaf,.kind-letter .zgml-note-leaf::before,.kind-letter .zgml-note-writing{animation-delay:1.51s}
+ .zgml-wax{animation:zgml-wax-break .75s .22s cubic-bezier(.45,.04,.64,.9) both}
+ .zgml-envelope-lid{animation:zgml-lift-paper .58s 1.21s ease-out both}
+ @keyframes zgml-letter-arrive{0%{visibility:visible;opacity:0;transform:translateY(5px) rotate(-3deg) scale(.96)}12%,85%{visibility:visible;opacity:1;transform:none}100%{visibility:hidden;opacity:0;transform:translateY(6px) scale(.98)}}
+ @keyframes zgml-wax-break{0%,24%{transform:none}37%{transform:translateX(calc(var(--dx)*.08)) rotate(calc(var(--spin)*.08))}65%{opacity:1;filter:brightness(1.13)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}}
+ @keyframes zgml-lift-paper{from{transform:none}to{transform:perspective(450px) rotateX(110deg);filter:brightness(1.15)}}
+}
+
+.zgml-inner-pocket,.zgml-folded-insert{position:absolute;inset:3% 1%;border-radius:2%;background:linear-gradient(#563c24aa,#7c604397),url(images/ui/character-lore/document-paper-v1.webp) center/cover}
+.zgml-folded-insert{inset:12% 6% 10%;background:linear-gradient(175deg,#fff1 47%,#88683d55 49%,#fff4 50%,transparent 53%),#e0cfac url(images/ui/character-lore/document-paper-v1.webp) center/cover;box-shadow:0 2px 5px #30201166}
+.zgml-envelope-base{clip-path:polygon(0 0,2% 10%,50% 69%,98% 9%,100% 0,100% 100%,0 100%)}
+@media(prefers-reduced-motion:no-preference){
+ .zgml-envelope-lid{animation-delay:1.42s}
+ .zgml-folded-insert{animation:zgml-slip-out .52s 1.58s ease-out both}
+ .kind-letter .zgml-note-parcel{animation-duration:2.17s}
+ .kind-letter .zgml-note-leaf,.kind-letter .zgml-note-leaf::before,.kind-letter .zgml-note-writing{animation-delay:1.86s}
+ @keyframes zgml-slip-out{to{transform:translateY(-28%) rotate(-2deg)}}
+}
+
+/* The sealed packet holds a page folded once across and twice vertically. */
+.zgml-note-stage.kind-letter .zgml-sealed-envelope{width:min(55%,235px)}
+.zgml-note-stage.kind-letter .zgml-note-writing{min-height:min(132vw,70dvh,610px);max-height:min(74dvh,680px)}
+@media(prefers-reduced-motion:no-preference){
+ .kind-letter .zgml-note-leaf{animation-name:zgml-letter-spread;animation-duration:1.05s}
+ @keyframes zgml-letter-spread{
+  0%,12%{opacity:0;clip-path:inset(34% 23%);transform:translateY(-5%) rotate(-2deg)}
+  23%{opacity:1}
+  55%{clip-path:inset(33% 0);transform:translateY(-2%) rotate(-.6deg)}
+  100%{opacity:1;clip-path:inset(0);transform:none}
+ }
+}
+
+.zgml-linen-wrap{position:absolute;inset:0;background:url(images/ui/character-lore/loosening-linen.webp) left center/3600% 100% no-repeat;filter:drop-shadow(0 1px 1px #341e1180)}
+@media(prefers-reduced-motion:no-preference){
+ .zgml-linen-wrap{animation:zgml-release-linen .92s .59s steps(35,end) both}
+ @keyframes zgml-release-linen{from{background-position-x:0%}to{background-position-x:100%}}
+}
 
 /* Keep the torn silhouette on the paper as it unfolds. */
 .kind-note .zgml-note-leaf {
@@ -384,13 +457,27 @@
   }
 }
 
-/* Contact previews contain only a name, role and readable relationship. */
-.zgml-person-copy{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;justify-content:stretch;align-content:center;align-items:center;gap:5px;padding:6px 9px;overflow:hidden}
-.zgml-person-copy>strong{line-height:1.2;margin:0;font-size:18px;min-height:22px}
-.zgml-person-meta{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;overflow:hidden}
-.zgml-person-meta>small{min-width:0;max-width:100%;font-size:15px;line-height:1.2}
-.zgml-person-meta>small:empty{display:none}
-.zgml-person-meta .zgml-relationship-badge{flex:none;min-width:0;font-size:17px;line-height:1.2;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-
-.zgml-person .zgml-person-copy{gap:2px;padding-block:3px}
-.zgml-person .zgml-person-meta{gap:2px}
+#zgml-dialog.zgml-map-viewer { border:0; border-radius:0; background:transparent; box-shadow:none; }
+#zgml-dialog.zgml-map-viewer::backdrop { background:#140f09df; }
+#zgml-dialog.zgml-map-viewer header { display:flex; align-items:center; gap:8px; background:transparent; border:0; }
+#zgml-dialog.zgml-map-viewer header h2 { flex:1; min-width:0; }
+#zgml-dialog.zgml-map-viewer header button { border:0; background:transparent; }
+#zgml-dialog.zgml-map-viewer .zgml-dialog-body { padding:0; background:transparent; }
+.zgml-map-stage { flex:1; min-height:0; display:grid; place-items:center; overflow:hidden; touch-action:none; user-select:none; }
+.zgml-map-paper { width:100%; display:grid; place-items:center; pointer-events:none; filter:drop-shadow(0 5px 5px #0009); }
+.zgml-map-surface { display:block; position:relative; max-width:100%; min-width:0; mask:url('images/ui/character-lore/map-paper-edge-mask.png') center/100% 100% no-repeat; }
+.zgml-map-surface img { display:block; max-height:65dvh; max-width:100%; width:auto; height:auto; }
+.zgml-map-surface::after { content:""; position:absolute; inset:0; background:url('images/ui/character-lore/map-paper-edge-grain.png') center/100% 100% no-repeat; pointer-events:none; }
+.zgml-map-fold { position:relative; max-width:100%; min-width:0; perspective:950px; }
+.zgml-map-wing { display:none; }
+@media(prefers-reduced-motion:no-preference){
+ .zgml-map-fold > .zgml-map-surface { animation:zgml-map-flat 420ms steps(1,end); }
+ .zgml-map-wing { display:block; position:absolute; inset:0; transform-origin:center; visibility:hidden; animation:zgml-map-open 420ms cubic-bezier(.2,.72,.27,1); }
+ .zgml-map-wing.wing-left { --fold-angle:78deg; clip-path:inset(0 49.95% 0 0); }
+ .zgml-map-wing.wing-right { --fold-angle:-78deg; clip-path:inset(0 0 0 49.95%); }
+ .zgml-map-wing .zgml-map-surface, .zgml-map-wing img { width:100%; height:100%; }
+ .zgml-map-wing.wing-left .zgml-map-surface { animation:zgml-map-fold-shade 420ms ease-out; }
+ @keyframes zgml-map-flat { from { opacity:0; } to { opacity:1; } }
+ @keyframes zgml-map-open { from { visibility:visible; transform:rotateY(var(--fold-angle)); } to { visibility:visible; transform:rotateY(0deg); } }
+ @keyframes zgml-map-fold-shade { from { filter:brightness(.55); } to { filter:brightness(1); } }
+}

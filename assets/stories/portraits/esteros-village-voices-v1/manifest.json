@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-05",
+  "generator": "image_gen",
+  "prompt": "Create ONE standalone vertical 2:3 dialogue portrait for a melancholy dark-fantasy medieval swamp village game. Subject: an indistinct human silhouette of a [description]. This is a visual placeholder for an unseen voice behind a closed door, NOT a ghost or monster. Nearly black umber head and shoulders with NO identifiable face, no visible eyes, no glowing features. Very faint broken painterly side light defining only silhouette contour and rough cloth, soft lost edges. Head in slight three-quarter orientation toward viewer's RIGHT, entire crown visible, head occupies large upper central area, suited to circular crop. Dark muted brown charcoal oil-painted backdrop, somber earthy texture like classical oil-painted character portraits, restrained desaturated ochre, absolutely no green or bright gold. Different believable individual outline. Painterly realism, no 3D render, no symbols, no door, no typography, no frame, no collage. Quiet human suffering conveyed only through posture. Crisp fine brush texture at full resolution.",
+  "transparent_background": false,
+  "portraits": [
+    {
+      "file": "old-voice.png",
+      "description": "frail elderly woman slightly bowed head, thin neck, worn simple loose headscarf, narrow tired shoulders",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "weak-voice.png",
+      "description": "frail adult man inclined head, hollow narrow shoulders, short untidy hair, one shoulder lower",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "woman-voice.png",
+      "description": "middle-aged village woman loose tangled shoulder-length hair, small head tilt, plain worn peasant blouse",
+      "size": [
+        1024,
+        1536
+      ]
+    },
+    {
+      "file": "rough-voice.png",
+      "description": "stockier adult village man, hunched shoulders, coarse cropped hair, slight turn, worn open-neck shirt",
+      "size": [
+        1024,
+        1536
+      ]
+    }
+  ]
+}

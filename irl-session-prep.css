@@ -1,7 +1,11 @@
 /* Existing table type is enlarged in its original scoped rules; new controls use the same 125% baseline. */
 body.zg-irl-table-view .irl-prep-launch{position:fixed;right:24px;top:82px;z-index:45;background:#221a0e;color:#ebca7c;border:1px solid #8b682a;border-radius:10px;padding:13px 18px;font:600 17.5px Georgia,serif;cursor:pointer}
-.irl-prep-panel[hidden]{display:none!important}
-.irl-prep-panel{position:fixed;inset:100px 3vw 100px;z-index:160;background:#15120d;color:#ddd0b9;border:1px solid #a37b36;border-radius:15px;box-shadow:0 20px 80px #000c;display:flex;flex-direction:column;font:17.5px/1.55 Georgia,serif;overflow:hidden;text-align:left}
+.irl-prep-panel:not([open]){display:none}
+.irl-prep-panel{position:fixed;inset:clamp(12px,8vh,80px) max(3vw,calc((100vw - 1180px)/2));width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:0;background:#19150e;color:#e6d8c0;border:1px solid #a37b36;border-radius:14px 4px;box-shadow:0 20px 80px #000c;display:flex;flex-direction:column;font:17.5px/1.55 Georgia,serif;overflow:hidden;text-align:left}
+.irl-prep-panel::backdrop{background:#090805b3}
+.irl-prep-panel nav.irl-prep-members{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:6px;padding:0;margin:12px 0 18px}
+.irl-prep-members button{text-align:start}
+.irl-prep-floor-link{display:inline-block;color:#f0cc7a;text-underline-offset:.18em}
 .irl-prep-panel *{box-sizing:border-box}
 .irl-prep-panel button,.irl-prep-panel input,.irl-prep-panel select,.irl-prep-panel textarea{font:inherit;color:inherit;background:#231c12;border:1px solid #665332;border-radius:7px;padding:8px 12px}
 .irl-prep-panel button{cursor:pointer}.irl-prep-panel button:focus-visible,.irl-prep-panel input:focus-visible,.irl-prep-panel textarea:focus-visible{outline:2px solid #edc96d;outline-offset:2px}

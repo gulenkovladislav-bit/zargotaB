@@ -1,6 +1,6 @@
 (function(w){
  'use strict';
- var fields=['image','imageMotion','sound','typingSound','textSpeed','textAnimation','pageDelayMs','textSize','textWidth'];
+ var fields=['image','imageMotion','imageSequence','imageRevealFrom','sound','typingSound','textSpeed','textAnimation','pageDelayMs','textSize','textWidth'];
  function t(a,b){return w.ZargotaI18n&&w.ZargotaI18n.getLocale()==='uk'?b:a;}
  var activeIndex=null;
  function index(data){var byId=new Map(),incoming=new Map();(data.nodes||[]).forEach(function(n){byId.set(n.id,n);(n.links||[]).forEach(function(l){if(!incoming.has(l.to))incoming.set(l.to,[]);incoming.get(l.to).push(n);});});return {data:data,byId:byId,incoming:incoming,sources:new Map()};}

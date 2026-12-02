@@ -1,0 +1,179 @@
+// Prepare a single fog bank in map coordinates. Its colour never comes from
+// the artwork. RG stores total cover before/after a reveal and BA stores the
+// part of each cover painted with the coastal bank style.
+import {createCanvas, maskSize} from './masks.mjs';
+
+export const isConcealment = layer => layer.type === 'fog' && layer.params?.profile === 'concealment';
+const FADE_MS = 620;
+const masks = new WeakMap();
+
+function readCoverage(source) {
+  let result = masks.get(source);
+  if (result) return result;
+  const {width, height} = maskSize(source.width, source.height, 1024);
+  const canvas = createCanvas(width, height);
+  const ctx = canvas.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(source, 0, 0, width, height);
+  const pixels = ctx.getImageData(0, 0, width, height).data;
+  const alpha = new Uint8Array(width * height);
+  let x0=width, y0=height, x1=0, y1=0;
+  for (let y=0; y<height; y++) {
+    let first=width, last=-1;
+    for (let x=0, i=y*width; x<width; x++, i++) {
+      alpha[i] = pixels[i*4+3];
+      if (alpha[i]) { first=Math.min(first,x); last=x; }
+    }
+    if (last>=first) { x0=Math.min(x0,first); x1=Math.max(x1,last+1); y0=Math.min(y0,y); y1=y+1; }
+  }
+  result = {width,height,alpha,x0,x1,y0,y1};
+  masks.set(source, result);
+  return result;
+}
+
+function addZone(group, mask, closed) {
+  const {alpha,width,x0,x1,y0,y1} = mask;
+  for (let y=y0;y<y1;y++) {
+    const end=y*width+x1;
+    for (let i=y*width+x0;i<end;i++) {
+      group[i] = closed ? Math.min(255,group[i]+alpha[i]) : Math.max(group[i],alpha[i]);
+    }
+  }
+}
+
+// Sample a repeatable value-noise lattice for the Canvas2D still, sharing the
+// wind axis and density ramp of the moving player shader.
+const grain=Float32Array.from({length:4096},(_,i)=>{
+  let n=Math.imul(i+8941,1597334677);
+  n=Math.imul(n^(n>>>15),2246822519);
+  return ((n^(n>>>16))>>>0)/4294967296;
+});
+function valueNoise(x,y) {
+  const i=Math.floor(x), j=Math.floor(y);
+  let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);
+  const idx=(a,b)=>((b&63)<<6)+(a&63);
+  const a=grain[idx(i,j)],b=grain[idx(i+1,j)],c=grain[idx(i,j+1)],d=grain[idx(i+1,j+1)];
+  return (a+(b-a)*u)*(1-v)+(c+(d-c)*u)*v;
+}
+function staticCoastalBanks(ctx,width,height,coverage,coastal) {
+  const raster=ctx.getImageData(0,0,width,height);
+  const pixels=raster.data, unit=1/Math.min(width,height);
+  for(let y=0,i=0;y<height;y++) for(let x=0;x<width;x++,i++) {
+    if(!coastal[i] || !coverage[i])continue;
+    const along=(x*.9798-y*.2)*unit, across=(x*.2+y*.9798)*unit;
+    const eddyX=valueNoise(along*13+4.9,across*13+2.3)-.5;
+    const eddyY=valueNoise(along*16+8.7,across*16+1.5)-.5;
+    const lower=valueNoise(along*27+3.2+1.6*eddyX,across*33+8.1+1.6*eddyY);
+    const upper=valueNoise(along*34+6.2,(across+.024*eddyX+.012*(lower-.5))*83+1.7);
+    const light=Math.max(0,Math.min(1,((lower*.63+upper*.37)-.18)/.71));
+    const weight=coastal[i]/coverage[i],alpha=coverage[i]/255,j=i*4;
+    const edge=Math.max(0,Math.min(1,alpha+4*alpha*(1-alpha)*((lower-.5)*.68+(upper-.5)*.52)));
+    pixels[j]+=(15+light*68-pixels[j])*weight;
+    pixels[j+1]+=(23+light*75-pixels[j+1])*weight;
+    pixels[j+2]+=(36+light*81-pixels[j+2])*weight;
+    pixels[j+3]=255*(alpha+(edge-alpha)*weight);
+  }
+  ctx.putImageData(raster,0,0);
+}
+function staticBank(width,height,coverage,coastal) {
+  const canvas=createCanvas(width,height);
+  const ctx=canvas.getContext('2d');
+  const raster=ctx.createImageData(width,height);
+  for(let i=0;i<coverage.length;i++) {
+    raster.data[i*4]=37; raster.data[i*4+1]=51; raster.data[i*4+2]=64;
+    raster.data[i*4+3]=coverage[i];
+  }
+  ctx.putImageData(raster,0,0);
+  ctx.globalCompositeOperation='source-atop';
+  // Soft banks remain visible on systems without WebGL.
+  for(let i=0;i<17;i++) {
+    const x=((i*413+91)%1000)/1000*width, y=((i*619+17)%1000)/1000*height;
+    const radius=Math.min(width,height)*(.17+.04*(i%5));
+    const gradient=ctx.createRadialGradient(x,y,0,x,y,radius);
+    gradient.addColorStop(0,i%2?'rgba(99,127,141,.46)':'rgba(11,23,37,.47)');
+    gradient.addColorStop(1,'rgba(40,56,66,0)');
+    ctx.fillStyle=gradient;ctx.fillRect(x-radius,y-radius,2*radius,2*radius);
+  }
+  if(coastal)staticCoastalBanks(ctx,width,height,coverage,coastal);
+  return canvas;
+}
+
+export class ConcealmentBank {
+  constructor() {
+    this.sources=[];
+    this.texture=null;
+    this.image=null;
+    this.fallback=null;
+    this.started=null;
+    this.visible=false;
+    this.full=false;
+  }
+
+  progress(now) {
+    const f=this.started===null ? 1 : Math.max(0,Math.min(1,(now-this.started)/FADE_MS));
+    return f*f*(3-2*f);
+  }
+
+  update(renderer,project,key) {
+    const sources=(project?.layers || []).filter(isConcealment).map(layer=>({
+      id:layer.id, mask:renderer.layers.get(layer.id).maskCanvas, closed:layer.enabled,
+      seaBank:layer.params.fogStyle==='sea-bank'
+    })).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+    if(key===this.key && sources.length===this.sources.length && sources.every((z,i)=>
+      z.mask===this.sources[i].mask && z.closed===this.sources[i].closed && z.seaBank===this.sources[i].seaBank && z.id===this.sources[i].id))return;
+    const sameGeometry=key===this.key && sources.length===this.sources.length &&
+      sources.every((z,i)=>z.id===this.sources[i].id && z.mask===this.sources[i].mask);
+    const previous=sameGeometry && renderer.gl && this.image;
+    const now=performance.now(), progress=this.progress(now);
+    this.sources=sources;this.key=key;
+    this.visible=false;this.full=false;this.fallback=null;this.started=null;
+    if(!sources.length) {
+      this.image=null;
+      if(renderer.gl && this.texture)renderer.gl.deleteTexture(this.texture);
+      this.texture=null;
+      return;
+    }
+
+    const {width,height}=readCoverage(sources[0].mask);
+    const count=width*height;
+    const closed=new Uint8Array(count),open=new Uint8Array(count);
+    const allCoastal=sources.every(z=>z.seaBank);
+    const coastal=allCoastal ? closed : sources.some(z=>z.seaBank) ? new Uint8Array(count) : null;
+    for(const z of sources) {
+      const coverage=readCoverage(z.mask);
+      addZone(z.closed?closed:open,coverage,z.closed);
+      if(coastal && !allCoastal && z.seaBank && z.closed)addZone(coastal,coverage,true);
+    }
+    const data=new Uint8Array(count*4);
+    this.full=true;
+    for(let i=0;i<count;i++) {
+      const j=4*i;
+      // Sum closes interlocking edges; fully opened ink wins an overlap.
+      let next=Math.min(closed[i],255-open[i]);
+      if(next>=248)next=255;
+      const old=previous?Math.round(previous.data[j]*(1-progress)+previous.data[j+1]*progress):next;
+      const start=Math.max(next,old); // Cover immediately; dissipate only on reveal.
+      const nextSea=allCoastal ? next : Math.min(next,coastal?.[i] || 0);
+      const previousSea=previous && old>next
+        ? Math.round(previous.data[j+2]*(1-progress)+previous.data[j+3]*progress) : nextSea;
+      data[j]=start;data[j+1]=next;data[j+2]=Math.min(start,previousSea);data[j+3]=nextSea;
+      if(start>next)this.started=now;
+      if(next)this.visible=true;
+      if(next<255)this.full=false;
+      closed[i]=next;
+      if(coastal)coastal[i]=nextSea;
+    }
+    this.image={data,width,height};
+    if(renderer.gl && !renderer.lost) {
+      if(this.texture)renderer.gl.deleteTexture(this.texture);
+      this.texture=renderer.makeTexture(this.image);
+    } else if(!renderer.gl && this.visible) {
+      this.fallback=staticBank(width,height,closed,coastal);
+    }
+  }
+
+  destroy(gl) {
+    if(gl && this.texture)gl.deleteTexture(this.texture);
+    this.texture=null;this.image=null;this.sources=[];this.fallback=null;
+    this.started=null;this.visible=false;this.full=false;this.key=null;
+  }
+}

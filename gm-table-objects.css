@@ -153,3 +153,36 @@
 /* Press and drag the folder as one object; global button effects must not shift its face. */
 .gmt-folder .gmt-face,.gmt-folder .gmt-face:hover,.gmt-folder .gmt-face:active{transform:none!important;translate:none!important;scale:none!important;transition:none!important;animation:none!important}
 .gmt-person-preview{padding:20px;color:#ead6a5;font:16px/1.5 Georgia,serif}.gmt-person-preview .gms-icon{display:block;width:150px;height:150px;object-fit:contain;margin:auto}.gmt-person-preview p{white-space:pre-wrap}
+
+#gmt-reader.gmt-reader-people.is-window{--person-top:clamp(8px,var(--reader-top,40px),max(8px,100dvh - 188px));box-sizing:border-box;left:clamp(8px,var(--reader-left,8px),max(8px,100vw - var(--reader-width,480px) - 8px))!important;top:var(--person-top)!important;max-height:calc(100dvh - var(--person-top) - 8px)!important;overflow:hidden!important;color:#eddfbd}
+#gmt-reader.gmt-reader-people .gmt-window-content{width:100%;height:100%;max-height:calc(100dvh - var(--person-top) - 10px);zoom:1;container:person-card / inline-size;display:flex;flex-direction:column}
+.gmt-person-profile{min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 18px 20px;scrollbar-width:thin;scrollbar-color:#70572d transparent;font:16px/1.45 Georgia,serif}
+.gmt-person-identity{display:grid;grid-template-columns:min(46%,290px) minmax(0,1fr);align-items:center;gap:clamp(12px,4cqi,24px);padding-bottom:16px}
+.gmt-person-identity .gms-icon{display:grid;place-items:center;box-sizing:border-box;width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;object-position:50% 30%;border-radius:10px 3px;border:1px solid #886a3b;background:#241b11;font-size:36px}
+.gmt-person-identity:has(>span.gms-icon){grid-template-columns:70px minmax(0,1fr)}
+.gmt-person-identity h2{margin:0;color:#ffe5aa;font:600 clamp(23px,5.45cqi,34px)/1.09 Georgia,serif;overflow-wrap:anywhere;text-wrap:balance}
+.gmt-person-identity p{margin:7px 0 0;color:#c4b18a;overflow-wrap:anywhere}
+@container person-card (max-width:380px){
+  .gmt-person-identity:has(>img){grid-template-columns:minmax(0,1fr);justify-items:center;gap:10px;text-align:center}
+  .gmt-person-identity img.gms-icon{width:min(100%,228px,38dvh)!important}
+  #gmt-reader .gmt-person-tabs{flex-wrap:wrap;gap:2px 8px}
+  #gmt-reader .gmt-person-tabs button{flex:1 1 84px}
+}
+.gmt-person-tabs{display:flex;border-bottom:1px solid #614b2c;gap:8px}
+#gmt-reader .gmt-person-tabs button{min-width:0;flex:1;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;color:#b8a681;padding:8px 0;font:15px/1.2 Georgia,serif;cursor:pointer}
+#gmt-reader .gmt-person-tabs button[aria-pressed=true]{color:#ffe4a3;border-bottom-color:#deb566}
+.gmt-person-body{padding-top:15px}
+.gmt-person-body small{color:#b8a681;font-size:13px}
+.gmt-person-body p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gmt-person-body .gmt-person-place{color:#efcf89;font-size:18px}
+.gmt-person-stats{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 14px}
+.gmt-person-stats div{display:flex;justify-content:space-between;align-items:baseline;gap:4px;padding:4px 0;border-bottom:1px solid #4e3d27}
+.gmt-person-stats dt{font-size:14px;color:#c8b797}
+.gmt-person-stats dd{margin:0;font-size:21px;font-weight:bold;color:#f7d386}
+.gmt-person-trait{background:#241b11;border:1px solid #59462a;border-radius:6px;overflow:hidden}
+.gmt-person-trait+.gmt-person-trait{margin-top:7px}
+.gmt-person-trait summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;padding:9px 12px;color:#f2d297;font:600 17px/1.25 Georgia,serif}
+.gmt-person-trait summary::-webkit-details-marker{display:none}
+.gmt-person-trait summary::after{content:'›';font-size:20px;color:#c9a466}
+.gmt-person-trait[open] summary::after{transform:rotate(90deg)}
+.gmt-person-trait p{padding:0 12px 10px;margin:0;color:#e0d1b3}

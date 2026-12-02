@@ -1,0 +1,18 @@
+{
+  "tool": "user-supplied",
+  "source": "/Users/merkov/Downloads/Мрачный дымный призрак в стиле плёнки.png",
+  "integration": "Copied unchanged; native alpha preserved. Scene opacity remains controlled by existing apparition material.",
+  "output": "whisperer-fog-v4.png",
+  "loreId": "creature.whisperer.fog-form-20261106",
+  "sha256": "e07f60b405fd7798dc3f57972b7cdd6c002dc8dbf957585d55e2e54ab135bb81",
+  "previousAsset": {
+    "tool": "built-in image_gen",
+    "useCase": "stylized-concept",
+    "reference": "images/beasts/beast_1775681828148.png",
+    "referenceUse": "Silhouette only; author corrected material to fog, replacing roots.",
+    "prompt": "output/esteros-grove-review/fog-image-prompt.txt",
+    "output": "whisperer-fog-v4.png",
+    "loreId": "creature.whisperer.fog-form-20261106",
+    "sha256": "a5f5d92fed1a15ccfc0c480b5f9ffff119ad08c4f7ec4b5ba3023b9a9b7c841b"
+  }
+}

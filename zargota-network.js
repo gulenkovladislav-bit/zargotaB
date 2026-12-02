@@ -2639,7 +2639,7 @@
       if (item) directItems.push(Object.assign({}, item, { _sessionEquipped:item.equipped === true }));
     });
     var armoryItems = [];
-    try { if (typeof w.loadArmoryItems === 'function') armoryItems = w.loadArmoryItems() || []; } catch (e) {}
+    try { if (typeof w.loadArmoryItems === 'function') armoryItems = w.loadArmoryItems(character) || []; } catch (e) {}
     Object.keys(character.arenaEquipSlots || {}).forEach(function (slot) {
       var id = character.arenaEquipSlots[slot], item = armoryItems.filter(function (candidate) { return candidate && String(candidate.id) === String(id); })[0];
       if (item) directItems.push(Object.assign({}, item, { equipped:true, _sessionEquipped:true, slot:slot }));

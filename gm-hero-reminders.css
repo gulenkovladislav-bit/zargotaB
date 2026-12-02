@@ -1,4 +1,4 @@
-.zg-gm-hero .zg-gm-reminder-button{position:absolute;right:9px;bottom:8px;width:25px;height:25px;padding:0;border:1px solid #92713b;border-radius:50%;background:#181107;color:#e4c376;font:600 16px Georgia,serif;cursor:pointer;z-index:2}
+.zg-gm-hero .zg-gm-reminder-button{position:absolute;right:7px;bottom:5px;width:32px;height:32px;padding:0;border:1px solid #92713b;border-radius:50%;background:#181107;color:#e4c376;font:600 16px Georgia,serif;cursor:pointer;z-index:4}
 .zg-gm-hero .zg-gm-reminder-button:hover,.zg-gm-hero .zg-gm-reminder-button:focus-visible{border-color:#f3d17e;box-shadow:0 0 10px #cba34b55;outline:1px solid #d6af60;outline-offset:2px}
 .zg-gm-hero .zg-gm-statuses{padding-right:30px}
 dialog.zg-gm-reminder{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(510px,calc(100vw - 32px));max-height:calc(100dvh - 40px);padding:0;border:1px solid #a7833e;border-radius:16px 5px;background:linear-gradient(130deg,#21190e,#0d0a05 70%);color:#dfc997;font:16px/1.5 Georgia,serif;box-shadow:0 24px 90px #000b;overflow:hidden}

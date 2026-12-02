@@ -85,7 +85,7 @@ function validateSheet(result){
     }
   }
   const legacyLists=['skills','mastery','inventoryItems','equipItems'];
-  for(const key of [...legacyLists,'family','journalEntries','levelHistory','effectHistory','tempEffects','statuses','spellRefs']){
+  for(const key of [...legacyLists,'family','contacts','journalEntries','levelHistory','effectHistory','tempEffects','statuses','spellRefs']){
     const values=result[key];
     if(values==null)continue;
     if(!Array.isArray(values)||values.length>1000)fail('invalid-character');
@@ -94,7 +94,11 @@ function validateSheet(result){
         if((typeof entry!=='string'&&typeof entry!=='number')||!keyPattern.test(String(entry)))fail('invalid-character');
       }else if(!isRecord(entry)&&!(legacyLists.includes(key)&&typeof entry==='string'))fail('invalid-character');
     }
-    if(key==='family')validateFamily(values);
+    if(key==='family'||key==='contacts')validateFamily(values);
+    if(key==='contacts'){
+      const familyIds=new Set((result.family||[]).map(person=>String(person.id)));
+      if(values.some(person=>familyIds.has(String(person.id))))fail('invalid-character');
+    }
     if(key==='journalEntries'){
       const seen=new Set();
       for(const entry of values){
