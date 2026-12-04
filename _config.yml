@@ -1,0 +1,22 @@
+# Publish the game, not development reports or desktop/server source trees.
+# All excluded source files remain versioned in Git.
+exclude:
+  - docs
+  - tests
+  - test-evidence
+  - output
+  - apps
+  - scripts
+  - functions
+  - node_modules
+  - lore
+  - package.json
+  - package-lock.json
+  - firebase.json
+  - database.rules.json
+  - database.rules.test.json
+  - WORKTREE_COORDINATION.md
+  - AGENTS.md
+  - PLAN.md
+  - GLOBAL_LORE.md
+  - STORY_ENVIRONMENT.md
