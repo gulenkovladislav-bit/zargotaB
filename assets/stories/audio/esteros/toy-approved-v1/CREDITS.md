@@ -1,0 +1,37 @@
+# Audio credits / Авторы звуков / Автори звуків
+
+- dark-thread-v2.m4a — Magic Smite — spookymodem. Source: https://opengameart.org/content/magic-smite License: https://creativecommons.org/licenses/by/3.0/. Edited excerpt.
+- summon-soft.m4a — Monster Spawn / Rune / Summon — Slastraf (DaGameKnower). Source: https://opengameart.org/content/monster-spawn-rune-summon-sound-obscure License: https://creativecommons.org/publicdomain/zero/1.0/. Edited excerpt.
+- fire-launch.m4a — Fireball spell. Source: https://mixkit.co/free-sound-effects/fire/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- fire-impact.m4a — Fire explosion. Source: https://mixkit.co/free-sound-effects/explosion/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- life-drain.m4a — Healing Full — ViRiX Dreamcore. Source: https://opengameart.org/content/magic-sfx-sample License: https://creativecommons.org/licenses/by/3.0/. Edited excerpt.
+- spirit-drift-v2.m4a — Wind Effects 5 — ViRiX Dreamcore. Source: https://opengameart.org/content/magic-sfx-sample License: https://creativecommons.org/licenses/by/3.0/. Edited excerpt.
+- shield-place.m4a — Holy Protection Skill Buff by EminYILDIRIM. Source: https://freesound.org/people/EminYILDIRIM/sounds/621206/ License: https://creativecommons.org/licenses/by/4.0/. Edited excerpt.
+- shield-block.m4a — Hitting metal armor. Source: https://mixkit.co/free-sound-effects/fight/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- inspire-horn.m4a — Warfare horn. Source: https://mixkit.co/free-sound-effects/cinematic/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- catapult-flight.m4a — Catapult fire whoosh. Source: https://mixkit.co/free-sound-effects/fire/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- catapult-impact.m4a — Explosion with rocks debris. Source: https://mixkit.co/free-sound-effects/explosion/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- renewal.m4a — Healing water spell with deep hit. Source: https://mixkit.co/free-sound-effects/magic/?page=2 License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- sweep.m4a — Heavy_whoosh_sound_122762022 by Artninja. Source: https://freesound.org/people/Artninja/sounds/730774/ License: https://creativecommons.org/licenses/by/4.0/. Edited excerpt.
+- hope-flight.m4a — Magical light sweep. Source: https://mixkit.co/free-sound-effects/magic/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- hope-shield.m4a — Shot light energy flowing. Source: https://mixkit.co/free-sound-effects/magic/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- weapon-swing.m4a — Sword blade attack in medieval battle. Source: https://mixkit.co/free-sound-effects/fight/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- weapon-hit.m4a — Sword Stab  Body Hit by -GeorgeDiamond-. Source: https://freesound.org/people/-GeorgeDiamond-/sounds/718259/ License: https://creativecommons.org/licenses/by/4.0/. Edited excerpt.
+- arrow-flight.m4a — Arrow shot through air. Source: https://mixkit.co/free-sound-effects/medieval-battle/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- arrow-hit.m4a — Metal arrow hit. Source: https://mixkit.co/free-sound-effects/medieval-battle/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- step-ground.m4a — Footsteps in the forest ground. Source: https://mixkit.co/free-sound-effects/footsteps/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- step-armor.m4a — Heavy grass step. Source: https://mixkit.co/free-sound-effects/footsteps/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- step-horse.m4a — Horse fast gallop in the dirt. Source: https://mixkit.co/free-sound-effects/horse/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- horse-fall.m4a — Intense horse stallion neigh. Source: https://mixkit.co/free-sound-effects/horse/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- door.m4a — Creaky closing wood door. Source: https://mixkit.co/free-sound-effects/wood/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- house-break.m4a — Small wood plank pile drop. Source: https://mixkit.co/free-sound-effects/wood/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- fire-ordinary-loop.wav — R28-02-Large Fire Burning.wav by craigsmith. Source: https://freesound.org/people/craigsmith/sounds/483321/ License: http://creativecommons.org/publicdomain/zero/1.0/. Edited excerpt.
+- fire-magic-loop.wav — Big fire spell burning. Source: https://mixkit.co/free-sound-effects/fire/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- select.m4a — Button 01 — independent.nu. Source: https://opengameart.org/content/16-button-clicks License: https://creativecommons.org/publicdomain/zero/1.0/. Edited excerpt.
+- upgrade.m4a — Dark Long Hits · 2 — Marcelo Fernandez. Source: https://opengameart.org/content/dark-long-hits License: https://creativecommons.org/licenses/by/3.0/. Edited excerpt.
+- turn.m4a — Gear fast lock tap. Source: https://mixkit.co/free-sound-effects/click/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- scene-end.m4a — Cinematic mystery trailer drum hit. Source: https://mixkit.co/free-sound-effects/cinematic/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+- final-dash-v2.m4a — Magic Smite — spookymodem. Source: https://opengameart.org/content/magic-smite License: https://creativecommons.org/licenses/by/3.0/. Edited excerpt.
+- spirit-death.m4a — Ghost fire swoosh. Source: https://mixkit.co/free-sound-effects/fire/ License: https://mixkit.co/license/#sfxFree. Edited excerpt.
+
+- fire-camp-228497-loop.wav — camp fire 1 by LazyChillZone. Source: https://pixabay.com/sound-effects/nature-camp-fire-1-228497/ License: https://pixabay.com/service/license-summary/ Original: https://cdn.pixabay.com/audio/2024/07/31/audio_f9656da87c.mp3 . Trimmed first 0.15 s and last 1.5 s; 1.2 s equal-power circular crossfade. Replaces ordinary fire only.

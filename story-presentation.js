@@ -4,7 +4,7 @@
   function hasOverride(node){return node.portraitOverride===true||(node.portraitOverride==null&&!!node.portraitFrame&&Object.keys(node.portraitFrame).length>0);}
   function resolve(data,node){
     node=node||{};if(w.ZargotaStoryBranch)node=w.ZargotaStoryBranch.resolve(data,node);var base=node.speaker==='@player'?Object.assign({},(data.speakers||{})[data.playerSpeakerId]||{},w.ZargotaStoryActors.character(data)):(data.speakers||{})[node.speaker]||{},emotion=(base.emotions||{})[node.emotion]||{},actor=Object.assign({},base,emotion),shared=data.presentation||(data.scene&&data.scene.story||{}).presentation||{},position=(actor.position||'50% 50%').split(' ').map(parseFloat);
-    var style=Object.assign({backdrop:'brush',shape:'oval',border:false,frameSize:actor.frameSize||1,zoom:actor.zoom||1,softEdge:actor.softEdge==null?43:actor.softEdge,cropX:Number.isFinite(position[0])?position[0]:50,cropY:Number.isFinite(position[1])?position[1]:50,offsetX:0,offsetY:0,mirror:false},shared);
+    var style=Object.assign({backdrop:'brush',shape:'oval',border:false,frameSize:actor.frameSize||1.2,panelHeight:240,zoom:actor.zoom||1,softEdge:actor.softEdge==null?43:actor.softEdge,cropX:Number.isFinite(position[0])?position[0]:50,cropY:Number.isFinite(position[1])?position[1]:50,offsetX:0,offsetY:0,mirror:false},shared);
     if(hasOverride(node)){var own=node.portraitFrame||{};Object.assign(style,own);if(own.position){var xy=own.position.split(' ').map(parseFloat);if(Number.isFinite(xy[0]))style.cropX=xy[0];if(Number.isFinite(xy[1]))style.cropY=xy[1];}}
     style.textSize=Math.max(16,Math.min(48,Number(node.textSize)||30));style.textWidth=Math.max(50,Math.min(100,Number(node.textWidth)||100));return style;
   }

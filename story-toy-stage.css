@@ -1,0 +1,719 @@
+.is-toy-story>.zg-story-quest,.is-toy-story>.zg-story-health{visibility:hidden}
+.is-toy-entry-preview>.zg-story-quest{display:none}
+/* The role reveal shares the game's resolve effect and leaves the real answers in place. */
+.has-toy-tally>.zg-story-quest,.has-toy-tally>.zg-story-play-tools,.has-toy-tally>.zg-story-health,.has-toy-tally>[data-test-tools],.has-toy-stage>.zg-story-quest,.has-toy-stage>.zg-story-play-tools,.has-toy-stage>[data-test-tools]{visibility:hidden}
+.zg-story-answers button.zg-toy-role-choice{transition:color .7s ease,text-shadow .7s ease!important}
+.zg-story-answers button.zg-toy-role-choice:disabled{cursor:default;opacity:.85}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-unveiling{animation:zgToyChoiceUnveil 1.9s cubic-bezier(.22,.61,.36,1) both!important}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-unveiling:nth-child(2){animation-delay:.18s!important}
+@keyframes zgToyChoiceUnveil{from{opacity:0;filter:blur(3px)}to{opacity:.85;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.zg-story-answers button.zg-toy-role-choice.is-toy-role-unveiling{animation:none!important;filter:none}}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-fading{pointer-events:none;mask-image:linear-gradient(to right,#000 var(--toy-choice-erasure,100%),transparent calc(var(--toy-choice-erasure,100%) + 15%));-webkit-mask-image:linear-gradient(to right,#000 var(--toy-choice-erasure,100%),transparent calc(var(--toy-choice-erasure,100%) + 15%))}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-unavailable{visibility:hidden;pointer-events:none}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-selected{color:#f2dab1;text-shadow:0 1px 3px #000,0 0 14px #d2a85365;opacity:1}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-selected[data-toy-role=wizard]{color:#e5b5b9;text-shadow:0 1px 3px #000,0 0 14px #ac293e80}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-selected::after{background:#54472f!important}
+.zg-story-answers button.zg-toy-role-choice.is-toy-role-selected[data-toy-role=wizard]::after{background:#44292b!important}
+.zg-toy-stage{position:absolute;inset:0;z-index:950;display:flex;flex-direction:column;overflow:hidden;background:#14100b;color:#e8d2a8;font-family:Georgia,serif;isolation:isolate;animation:zgToyBoardEnter 1.25s ease both}
+.zg-story-player.zg-has-cursor .zg-toy-stage,.zg-story-player.zg-has-cursor .zg-toy-stage *{cursor:default!important}
+.zg-story-player.zg-has-cursor .zg-toy-stage button,.zg-story-player.zg-has-cursor .zg-toy-stage summary{cursor:pointer!important}
+.zg-toy-stage-field{position:relative;flex:1;min-height:260px;background:#30251a url('assets/stories/esteros/toy-stage-v2/meadow.png') center/cover no-repeat;overflow:hidden;touch-action:manipulation;outline-offset:-5px}
+.zg-toy-stage[data-stage=approach] .zg-toy-stage-field,.zg-toy-stage[data-stage=village] .zg-toy-stage-field,.zg-toy-stage[data-stage=outskirts] .zg-toy-stage-field{background-position:center top}
+.zg-toy-stage-surface{position:relative;display:flex;flex-direction:column;flex:1;min-height:260px;overflow:hidden}
+.zg-toy-stage-field::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 10% 75%,#f5ba5122,transparent 48%),linear-gradient(180deg,#0c0b0933,transparent 24%,transparent 76%,#0b0a0944);z-index:1}
+.zg-toy-stage-header{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:22px;padding:22px 30px 30px;background:linear-gradient(#100e0c8c,#100e0c18,transparent);pointer-events:none;text-shadow:0 2px 4px #000}
+.zg-toy-stage-scene-name{display:flex;flex-direction:column;gap:7px;flex:0 0 auto}
+.zg-toy-stage-scene-name>span{font-size:clamp(18px,1.7vw,27px);letter-spacing:.06em;color:#e9cf98}
+.zg-toy-stage-scene-name>small{font-size:12px;letter-spacing:.05em;color:#c0ae8d}
+.zg-toy-stage-objective{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:260px;font-size:12px;line-height:1.4;color:#bdad8a}
+.zg-toy-stage-progress{font-size:12px;color:#bbab8b;letter-spacing:.02em}
+.zg-toy-stage-hope{margin:2px 128px 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.04em;color:#d6c7ab;white-space:nowrap}
+.zg-toy-stage-embers{display:flex;gap:5px;align-items:center}
+.zg-toy-stage-embers i{display:block;opacity:.18;transition:opacity .55s,filter .55s;filter:grayscale(1)}
+.zg-toy-stage-embers i.is-lit{opacity:1;filter:drop-shadow(0 0 5px #ebcf8d65)}
+.zg-toy-stage-embers .zg-toy-stat-icon{width:24px;height:24px}
+.zg-toy-story-hope{position:relative;overflow:hidden;display:inline-block}
+.zg-toy-story-hope>img{position:absolute;height:113.79%;width:auto!important;max-width:none!important;left:calc(50% - 58.575%);top:-7.985%;pointer-events:none}
+.zg-toy-deployment-area{position:absolute;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,#ba9bcd24 25%,#ba9bcd2e 70%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+.zg-toy-deployment-area[hidden],.zg-toy-opening-note[hidden]{display:none}
+.zg-toy-opening-note{position:absolute;z-index:5;top:90px;left:50%;transform:translateX(-50%);width:max-content;max-width:75%;padding:9px 19px;color:#dfcba7;font:14px/1.4 Georgia,serif;text-align:center;pointer-events:none;background:linear-gradient(90deg,transparent,#18130bd9 15%,#18130bd9 85%,transparent);text-shadow:0 2px 3px #000}
+@media(max-width:700px){.zg-toy-opening-note{top:98px;font-size:11px;max-width:85%}.zg-toy-stage-embers .zg-toy-stat-icon{width:18px;height:18px}}
+.zg-toy-stage-hope.is-kindling{animation:zgToyHope 1s ease}
+.zg-toy-stage-tools{position:absolute;z-index:9;right:25px;top:23px;display:flex;gap:8px;align-items:flex-start}
+.zg-toy-stage .zg-toy-stage-tool,.zg-toy-stage-help summary{appearance:none;display:grid;place-items:center;width:31px;height:31px;min-width:0;min-height:0;margin:0;padding:0;background:#1817108c;border:1px solid #b79d693d;border-radius:50%;font:18px Georgia,serif;color:#c9b88f;box-shadow:none;list-style:none}
+.zg-toy-stage .zg-toy-stage-tool:hover,.zg-toy-stage-help summary:hover{color:#f0d8a4;border-color:#d7b77e99;background:#29251ae0;transform:none}
+.zg-toy-stage-help summary::-webkit-details-marker{display:none}
+.zg-toy-stage-help p{position:absolute;right:0;top:38px;box-sizing:border-box;width:min(330px,80vw);padding:18px 21px;margin:0;color:#d6c6a7;border:1px solid #a28d5d5c;background:#131711f5;box-shadow:0 10px 35px #0009;border-radius:6px;font-size:14px;line-height:1.65}
+.zg-toy-stage-exit{position:absolute;z-index:2;left:5.2%;top:44%;height:22%;display:flex;align-items:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.18em;color:#d8c59a9c;text-shadow:0 2px 5px #000;pointer-events:none}
+.zg-toy-stage-exit::before{content:'';position:absolute;left:-12px;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#d1b46d70,transparent);box-shadow:0 0 9px #d1b46d35}
+.zg-toy-stage-tokens{position:absolute;inset:0;z-index:4;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-token{position:absolute;z-index:2;width:clamp(43px,4.3vw,70px);aspect-ratio:1;height:auto;min-width:0;min-height:0;margin:0;padding:0;border:1px solid #655a3f;border-radius:50%;background:#17150c;transform:translate(-50%,-50%);pointer-events:auto;box-shadow:0 5px 8px #0008,inset 0 0 0 2px #17110d;transition:box-shadow .25s,opacity .6s,filter .6s;cursor:pointer;overflow:visible;opacity:1}
+.zg-toy-stage .zg-toy-stage-token:hover{transform:translate(-50%,-50%);background:#17150c;box-shadow:0 0 0 1px #ccb17399,0 4px 7px #0009}
+.zg-toy-stage .zg-toy-stage-token:disabled{opacity:1;filter:none}
+.zg-toy-stage-token[data-team=wizard]{border-color:#734a3e}
+.zg-toy-stage-token[data-team=civilian]{width:clamp(35px,3.4vw,55px);border-color:#74684b}
+.zg-toy-stage-token.is-controlled{box-shadow:0 0 0 2px #d6ac60,0 0 19px #c58e4245,0 5px 8px #0009!important;z-index:3}
+.zg-toy-stage[data-role=wizard] .zg-toy-stage-token.is-controlled{box-shadow:0 0 0 2px #b9786b,0 0 19px #913b3445,0 5px 8px #0009!important}
+.zg-toy-stage-token.is-targetable::after{content:'';position:absolute;inset:-7px;border:1px solid #c67c64aa;border-radius:50%;box-shadow:0 0 12px #ab443e34;animation:zgToyTarget 1.5s ease-in-out infinite;pointer-events:none}
+.zg-toy-stage-token.is-guarding::before{content:none}
+.zg-toy-stage .zg-toy-stage-token[data-status=fallen]{opacity:.3;filter:grayscale(.8);transform:translate(-50%,-50%) rotate(70deg) scale(.78);pointer-events:none;box-shadow:none}
+.zg-toy-stage .zg-toy-stage-token[data-status=escaped]{opacity:0;pointer-events:none}
+.zg-toy-stage-token.is-striking{z-index:6;will-change:transform}.zg-toy-stage-token.is-walking{z-index:5;will-change:left,top,transform}
+.zg-toy-token-health{position:absolute;left:50%;bottom:-9px;display:flex;gap:3px;transform:translateX(-50%);pointer-events:none;opacity:.35;transition:opacity .2s}
+.zg-toy-token-health i{width:4px;height:4px;border-radius:50%;background:#21180c;border:1px solid #927c503e}
+.zg-toy-token-health i.is-lit{background:#c1aa77;border-color:#dfca94aa;box-shadow:0 1px 3px #000}
+.zg-toy-stage-token:hover .zg-toy-token-health,.zg-toy-stage-token.is-controlled .zg-toy-token-health,.zg-toy-stage-token.is-targetable .zg-toy-token-health{opacity:1}
+.zg-toy-figure{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:50%;pointer-events:none}
+.zg-toy-figure img{position:absolute;display:block;max-width:none;pointer-events:none;object-fit:fill}
+.zg-toy-stage-fx{position:absolute;inset:0;z-index:6;pointer-events:none}
+.zg-toy-stage-range{position:absolute;z-index:2;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #d5bf8c49;background:radial-gradient(ellipse,transparent 55%,#e2c27908 91%,#d2bc8430);pointer-events:none;box-sizing:border-box;animation:zgToyRange .35s ease both}
+.zg-toy-stage-range[data-mode=cast],.zg-toy-stage-range[data-mode=summon]{border-color:#c28a7554;background:radial-gradient(ellipse,transparent 55%,#9c3f370b 91%,#bb705328)}
+.zg-toy-stage-destination{position:absolute;z-index:3;width:18px;height:18px;transform:translate(-50%,-50%);border:1px solid #edcc8c99;border-radius:50%;box-shadow:0 0 9px #c9ac6266;pointer-events:none}
+.zg-toy-stage-destination::before,.zg-toy-stage-destination::after{content:'';position:absolute;background:#e3c788b3}
+.zg-toy-stage-destination::before{width:1px;height:28px;left:8px;top:-6px}.zg-toy-stage-destination::after{height:1px;width:28px;top:8px;left:-6px}
+.zg-toy-stage .zg-toy-stage-range[hidden],.zg-toy-stage .zg-toy-stage-destination[hidden]{display:none}
+.zg-toy-projectile{position:absolute;z-index:7;width:13px;height:13px;border-radius:50%;transform:translate(-50%,-50%);background:#d1a37d;box-shadow:0 0 9px 2px #e8c78f80,0 0 25px 5px #c95e4080;transition:left .42s cubic-bezier(.37,.05,.69,.9),top .42s cubic-bezier(.37,.05,.69,.9);pointer-events:none}
+.zg-toy-projectile.is-dark{background:#2b181a;box-shadow:0 0 4px 2px #ba6a5080,0 0 17px 9px #44252daa,inset 0 0 4px #e6b282}
+.zg-toy-effect{position:absolute;z-index:7;left:50%;top:50%;width:66px;height:66px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;animation:zgToyRing .8s ease-out both}
+.zg-toy-effect-anchor{position:absolute;z-index:7;width:0;height:0;pointer-events:none;transform-origin:0 0}
+.zg-toy-effect.is-ward{display:none}
+.zg-toy-effect.is-cast,.zg-toy-effect.is-summon{border:2px solid #a45c52;box-shadow:0 0 23px #8d3c4780,inset 0 0 21px #8f4c404d}
+.zg-toy-effect.is-summon{animation:zgToySummon .85s ease-out both;width:86px;height:86px}
+.zg-toy-effect.is-slash{width:55px;height:12px;border-radius:100%;background:linear-gradient(90deg,transparent,#d8bc82,#ab8c55,transparent);box-shadow:0 0 4px #c7a66c80;animation:zgToySlash .3s ease-out both}
+.zg-toy-effect.is-thrust{width:68px;height:5px;border-radius:40%;background:linear-gradient(90deg,transparent,#ae8a53 30%,#ecd5a2 80%,transparent);animation:zgToySlash .25s ease-out both}
+.zg-toy-arrow{position:absolute;left:0;top:0;width:30px;height:3px;margin-left:-15px;z-index:12;pointer-events:none;transform-origin:center;background:linear-gradient(#d5bb88,#6b4b2c);box-shadow:0 1px 1px #1b120bb0;will-change:transform}
+.zg-toy-arrow:before{content:"";position:absolute;right:-6px;top:-3px;width:10px;height:9px;background:#d1bd93;clip-path:polygon(100% 50%,0 0,20% 50%,0 100%)}
+.zg-toy-arrow:after{content:"";position:absolute;left:0;top:-3px;width:9px;height:9px;background:repeating-linear-gradient(45deg,#b89a69 0 2px,#675139 2px 3px);clip-path:polygon(0 0,100% 32%,100% 68%,0 100%,26% 50%)}
+.zg-toy-arrow-shadow{position:absolute;left:0;top:0;margin:-2px 0 0 -9px;width:18px;height:4px;z-index:3;pointer-events:none;border-radius:50%;background:#24150e;will-change:transform,opacity}
+.zg-toy-effect.is-fall{width:45px;height:45px;border:1px solid #776445;animation:zgToyRing .65s ease-out both}
+/* The illustrated dock is independent of the map and token scale. */
+.zg-toy-stage-controls{--toy-portrait-size:180px;--toy-card-size:150px;position:relative;z-index:8;flex:0 0 208px;display:grid;grid-template-columns:var(--toy-portrait-size) 185px auto minmax(164px,1fr);align-items:center;gap:24px;padding:14px 2.2% 14px 20px;box-sizing:border-box;background:linear-gradient(180deg,#17150fed,#090d0af5),url('assets/stories/esteros/toy-stage-v2/meadow.png') center bottom/cover;border-top:0;box-shadow:0 -9px 32px 8px #0b0b08b0}
+.zg-toy-stage-controls::before{content:'';position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#ab87573d 25%,#ab87573d 70%,transparent);pointer-events:none}
+.zg-toy-stage-selected{position:relative;width:var(--toy-portrait-size);height:var(--toy-portrait-size);box-sizing:border-box;flex:none;border-radius:50%;border:2px solid #967946;outline:1px solid #241d14;outline-offset:2px;box-shadow:0 3px 14px #000b,inset 0 0 0 2px #171209;transform:none;isolation:isolate}
+.zg-toy-stage-selected::after{content:'';position:absolute;inset:1px;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 16px 4px #100c0880,inset 0 0 0 1px #c5a26755;background:linear-gradient(145deg,#f4c2640d,transparent 40%,#0305041f)}
+.zg-toy-stage-selected .zg-toy-figure{filter:saturate(.82) contrast(1.06)}
+.zg-toy-stage-role{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
+.zg-toy-stage-unit-caption{font-size:13px;color:#bbaa84;letter-spacing:.03em;margin-top:5px}.zg-toy-stage-unit-caption[hidden]{display:none}
+.zg-toy-stage-role strong{position:relative;align-self:flex-start;font-size:36px;font-weight:normal;color:#e0bd79;letter-spacing:.025em;line-height:1.15;text-shadow:0 2px 5px #000;white-space:nowrap}
+.zg-toy-stage-role strong::after{content:'';position:absolute;left:0;right:8%;bottom:-8px;height:1px;background:linear-gradient(90deg,#c2a0648c,transparent)}
+.zg-toy-stage-actions{display:flex;align-items:center;gap:8px;font-size:12px;color:#ac9873;margin-top:9px;letter-spacing:.035em}
+.zg-toy-stage-actions i{width:6px;height:6px;display:block;transform:rotate(45deg);border:1px solid #826c4260;background:#17170f;transition:background .3s,box-shadow .3s}
+.zg-toy-stage-actions i.is-lit{background:#c7a363;border-color:#ddc18b99;box-shadow:0 0 7px #c7a25f44}
+.zg-toy-stage-actions>span{margin-left:5px}
+.zg-toy-stage-hint{font-size:12px;line-height:1.4;color:#b8aa8c;max-width:280px;min-height:1.4em}
+.zg-toy-stage-skills{display:grid;grid-template-columns:repeat(3,var(--toy-card-size));align-items:center;gap:15px;min-width:0}
+.zg-toy-stage .zg-toy-stage-skill{position:relative;appearance:none;box-sizing:border-box;flex:0 0 var(--toy-card-size);width:var(--toy-card-size);height:var(--toy-card-size);min-width:0;min-height:0;margin:0;padding:0;border:1px solid #947044;border-radius:12px 15px 10px 13px;background:#1c1711;color:#e2c790;font:20px Georgia,serif;display:block;box-shadow:inset 0 0 0 2px #1b150b,0 4px 9px #0008,0 0 0 2px #34291b80;transition:border-color .25s,box-shadow .25s,filter .25s;isolation:isolate;overflow:visible}
+.zg-toy-stage .zg-toy-stage-skill-art{position:absolute;inset:2px;border-radius:10px 13px 8px 11px;overflow:hidden;background:#221910;pointer-events:none}
+.zg-toy-stage-skill-art img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.88);transition:filter .25s}
+.zg-toy-stage-skill-art::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0c080411,transparent 35%,#100b0580 70%,#0f0b06ee);box-shadow:inset 0 0 12px 3px #160c0780;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-skill-caption{position:absolute;bottom:14px;left:7px;right:7px;text-align:center;line-height:1.1;font-size:20px;color:#e3c68c;text-shadow:0 2px 3px #080604,0 0 7px #000b;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-skill-cost{position:absolute;right:10px;top:8px;display:block;line-height:1;font-size:8px;letter-spacing:3px;color:#dbc18a;text-shadow:0 1px 4px #000,0 0 5px #000;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-skill-tooltip{position:absolute;z-index:20;bottom:calc(100% + 14px);left:50%;width:210px;box-sizing:border-box;transform:translate(-50%,5px);padding:11px 14px;border:1px solid #8c714958;border-radius:5px;background:#14140ef5;box-shadow:0 5px 18px #0008;color:#d1bd97;font:13px/1.5 Georgia,serif;text-align:center;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-skill:hover:not(:disabled),.zg-toy-stage .zg-toy-stage-skill:focus-visible{border-color:#d0a866;background:#1c1711;transform:none;box-shadow:inset 0 0 0 2px #1b150b,0 4px 9px #0008,0 0 0 2px #8e6c383d}
+.zg-toy-stage .zg-toy-stage-skill:hover:not(:disabled) .zg-toy-stage-skill-art img,.zg-toy-stage .zg-toy-stage-skill:focus-visible .zg-toy-stage-skill-art img{filter:saturate(.95) brightness(1)}
+.zg-toy-stage .zg-toy-stage-skill:hover .zg-toy-stage-skill-tooltip,.zg-toy-stage .zg-toy-stage-skill:focus-visible .zg-toy-stage-skill-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.zg-toy-stage .zg-toy-stage-skill::before,.zg-toy-stage .zg-toy-stage-skill::after{content:'';position:absolute;z-index:3;pointer-events:none;transition:opacity .18s}
+.zg-toy-stage .zg-toy-stage-skill::before{inset:-2px;box-sizing:border-box;border:4px solid #b4894eaa;border-radius:12px 15px 10px 13px;opacity:0;background:linear-gradient(105deg,transparent,#edc98a40 45%,#79563224 70%,transparent) 17% top/5px 3px no-repeat,linear-gradient(75deg,transparent,#e2bb7c38,transparent) 71% top/3px 3px no-repeat,linear-gradient(110deg,transparent,#70512f26 35%,#dfb87a30 70%,transparent) 41% bottom/6px 3px no-repeat,linear-gradient(165deg,transparent,#e6bf8038,transparent) right 29%/3px 4px no-repeat,linear-gradient(15deg,transparent,#795a3426,transparent) left 81%/3px 3px no-repeat,linear-gradient(98deg,#b58a50,#c6a064 36%,#b58b50 79%,#bd965a) left top/100% 3px no-repeat,linear-gradient(82deg,#a37c45,#b58d51 43%,#ac8148) left bottom/100% 3px no-repeat,linear-gradient(175deg,#c29b5e,#ae854b 62%,#b68d51) left top/3px 100% no-repeat,linear-gradient(5deg,#ab8249,#bf975b 58%,#b48b4f) right top/3px 100% no-repeat;background-origin:border-box;box-shadow:inset 0 1px 1px #e5bf7e65,inset 0 -1px 1px #412d17b3,0 0 7px #b7873a28}
+.zg-toy-stage .zg-toy-stage-skill::after{inset:2px;border-radius:10px 13px 8px 11px;opacity:.9;box-shadow:inset 0 0 10px 3px #120c08b3}
+.zg-toy-stage .zg-toy-stage-skill[aria-pressed=true],.zg-toy-stage .zg-toy-stage-skill[aria-pressed=true]:hover,.zg-toy-stage .zg-toy-stage-skill.is-activating,.zg-toy-stage .zg-toy-stage-skill.is-activating:hover{border-color:#b58a4e;color:#e8c892;background:#1c1711;box-shadow:inset 0 0 0 1px #503a1d,0 0 7px #b6873c21,0 4px 9px #0008}
+.zg-toy-stage .zg-toy-stage-skill[aria-pressed=true]::before{opacity:1}
+.zg-toy-stage .zg-toy-stage-skill.is-activating::before{animation:zgToyAbilityBrass .65s ease-out both}
+.zg-toy-stage .zg-toy-stage-skill.is-activating:disabled{opacity:1;filter:none}
+.zg-toy-stage .zg-toy-stage-skill[aria-pressed=true] .zg-toy-stage-skill-art img,.zg-toy-stage .zg-toy-stage-skill.is-activating .zg-toy-stage-skill-art img{filter:saturate(.92) brightness(1)}
+@keyframes zgToyAbilityBrass{0%{opacity:.25}20%,55%{opacity:1}100%{opacity:0}}
+.zg-toy-stage .zg-toy-stage-skill:disabled{opacity:.64;filter:saturate(.65);cursor:default!important}
+.zg-toy-stage .zg-toy-stage-end-turn:disabled{opacity:.4;cursor:default!important}
+.zg-toy-stage .zg-toy-stage-end-turn{appearance:none;font:21px Georgia,serif;line-height:1.2;min-height:59px;min-width:164px;padding:15px 20px;border:1px solid #a98550;border-radius:14px 11px 17px 10px;background:radial-gradient(ellipse at 35% 30%,#a0824f1c,transparent 70%),linear-gradient(160deg,#ba9761,#9a7b4b 70%,#806338);color:#211b10;white-space:nowrap;text-shadow:0 1px 0 #edd1a23b;box-shadow:inset 0 0 0 3px #3d2d1733,inset 0 0 10px #39290b47,0 4px 10px #0008;transition:filter .2s,border-color .2s,opacity .2s}
+.zg-toy-stage .zg-toy-stage-end-turn:hover:not(:disabled){border-color:#d8b872;background:radial-gradient(ellipse at 35% 30%,#e3c18021,transparent 70%),linear-gradient(160deg,#c8a670,#a98a56 70%,#8d7044);filter:brightness(1.06);transform:none}
+.zg-toy-stage[data-mode=move] .zg-toy-stage-field,.zg-toy-stage[data-mode=summon] .zg-toy-stage-field{cursor:crosshair!important}
+.zg-toy-stage button:focus-visible,.zg-toy-stage-field:focus-visible,.zg-toy-stage summary:focus-visible{outline:2px solid #dfc282;outline-offset:4px}
+.zg-toy-stage-outcome{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:30px;background:radial-gradient(ellipse,#15130be6,#15130b8c 60%,#15130b42);text-align:center;animation:zgToyBoardEnter 1.2s ease both}
+.zg-toy-stage-outcome strong{font-size:clamp(23px,2.5vw,38px);font-weight:normal;color:#e2c990;text-shadow:0 2px 9px #000}
+.zg-toy-stage-outcome p{font-size:17px;line-height:1.6;color:#caba9a;margin:0 0 12px;max-width:530px;text-shadow:0 2px 7px #000}
+.zg-toy-stage.is-entering .zg-toy-stage-controls{animation:zgToyControls 1.3s .1s ease both}.zg-toy-stage.is-entering .zg-toy-stage-token{animation:zgToyPieceEnter 1.1s ease both}.zg-toy-stage.is-entering .zg-toy-stage-header{animation:zgToyBoardEnter 1.2s .3s ease both}
+@keyframes zgToyBoardEnter{from{opacity:0}to{opacity:1}}
+@keyframes zgToyControls{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes zgToyPieceEnter{from{opacity:0;filter:blur(4px);transform:translate(-50%,-70%)}to{opacity:1;filter:blur(0);transform:translate(-50%,-50%)}}
+@keyframes zgToyRange{from{opacity:0}to{opacity:1}}
+@keyframes zgToyTarget{50%{opacity:.35;inset:-10px}}
+@keyframes zgToyStrike{0%,100%{transform:translate(-50%,-50%)}45%{transform:translate(-45%,-62%) rotate(-6deg)}}
+@keyframes zgToyRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+@keyframes zgToySlash{0%{opacity:0;transform:translate(-50%,-50%) scaleX(.15) scaleY(.7)}25%{opacity:.9;transform:translate(-50%,-50%) scaleX(.7) scaleY(.55)}100%{opacity:0;transform:translate(-50%,-50%) scaleX(1.1) scaleY(.3)}}
+@keyframes zgToySummon{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.35)}}
+@keyframes zgToyHope{40%{filter:brightness(1.8);text-shadow:0 0 20px #efc47e}}
+@media(min-width:1600px) and (min-height:780px){.zg-toy-stage-controls{--toy-portrait-size:210px;--toy-card-size:176px;flex-basis:238px;grid-template-columns:var(--toy-portrait-size) 230px auto minmax(200px,1fr);gap:28px;padding:14px 2.4% 14px 20px}.zg-toy-stage-role strong{font-size:42px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:23px;bottom:17px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:25px;min-height:68px;min-width:200px}}
+@media(max-width:1200px){.zg-toy-stage-controls{--toy-portrait-size:148px;--toy-card-size:124px;flex-basis:178px;grid-template-columns:var(--toy-portrait-size) minmax(155px,1fr) auto minmax(136px,auto);gap:16px;padding:14px 20px}.zg-toy-stage-role strong{font-size:29px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:17px;bottom:13px}.zg-toy-stage-skills{gap:12px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:17px;min-width:136px;padding:13px 14px;min-height:53px}.zg-toy-stage-hint{font-size:11px}.zg-toy-stage-header{padding:19px 24px}}
+@media(max-width:1000px){.zg-toy-stage-controls{--toy-portrait-size:124px;--toy-card-size:104px;flex-basis:154px;grid-template-columns:var(--toy-portrait-size) minmax(140px,1fr) auto minmax(118px,auto);gap:12px;padding:14px}.zg-toy-stage-role strong{font-size:26px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:15px;bottom:10px}.zg-toy-stage-skills{gap:10px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:15px;min-width:118px;padding:12px 10px}.zg-toy-stage-actions{font-size:10px;gap:6px}.zg-toy-stage-role{gap:10px}.zg-toy-stage-hint{font-size:10px}.zg-toy-stage-hope{margin-right:111px}}
+@media(max-width:900px){.zg-toy-stage-controls{--toy-portrait-size:82px;--toy-card-size:100px;flex-basis:218px;grid-template-columns:var(--toy-portrait-size) minmax(110px,1fr) 132px;grid-template-rows:82px 100px;gap:9px 15px;padding:13px 16px}.zg-toy-stage-selected{grid-row:1;grid-column:1}.zg-toy-stage-role{grid-row:1;grid-column:2/4;gap:7px;align-self:center}.zg-toy-stage-role strong{font-size:28px}.zg-toy-stage-role strong::after{bottom:-5px}.zg-toy-stage-actions{margin-top:3px;font-size:11px}.zg-toy-stage-hint{min-height:0;font-size:11px;max-width:none}.zg-toy-stage-skills{grid-row:2;grid-column:1/3;gap:10px}.zg-toy-stage .zg-toy-stage-end-turn{grid-row:2;grid-column:3;font-size:16px;min-width:0;padding:13px 10px;white-space:normal;line-height:1.35}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:15px;bottom:10px}.zg-toy-stage .zg-toy-stage-skill-tooltip{width:185px;font-size:12px;left:0;transform:translate(0,5px)}.zg-toy-stage .zg-toy-stage-skill:hover .zg-toy-stage-skill-tooltip,.zg-toy-stage .zg-toy-stage-skill:focus-visible .zg-toy-stage-skill-tooltip{transform:translate(0,0)}.zg-toy-stage-hope{margin:0 112px 0 auto;align-items:center;font-size:10px;gap:7px}.zg-toy-stage-embers{gap:7px}.zg-toy-stage-tools{right:15px;top:17px}.zg-toy-stage-header{padding:17px 20px;gap:12px}.zg-toy-stage-token[data-team=civilian]{width:35px}.zg-toy-stage .zg-toy-stage-token{width:43px}}
+@media(max-width:500px){.zg-toy-stage-controls{--toy-portrait-size:76px;--toy-card-size:78px;flex-basis:183px;grid-template-columns:var(--toy-portrait-size) minmax(82px,1fr) 105px;grid-template-rows:76px 78px;gap:8px 9px;padding:10px}.zg-toy-stage-skills{gap:7px}.zg-toy-stage-role strong{font-size:26px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:13px;bottom:8px;left:4px;right:4px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:14px;min-height:49px;padding:11px 7px}.zg-toy-stage .zg-toy-stage-skill-cost{font-size:6px;top:7px;right:7px;letter-spacing:2px}.zg-toy-stage-header{padding:15px;gap:10px}.zg-toy-stage-scene-name>span{font-size:16px}.zg-toy-stage-objective{font-size:10px}.zg-toy-stage-hope{position:absolute;left:15px;top:70px;align-items:flex-start;margin:0;font-size:9px;gap:6px}.zg-toy-stage-tools{right:12px;top:13px;gap:5px}.zg-toy-stage .zg-toy-stage-tool,.zg-toy-stage-help summary{width:27px;height:27px;font-size:16px}.zg-toy-stage-exit{font-size:9px;left:4%}.zg-toy-stage-outcome p{font-size:14px}}
+@media(max-width:380px){.zg-toy-stage-controls{--toy-card-size:66px;grid-template-columns:76px minmax(69px,1fr) 88px;grid-template-rows:76px 66px;flex-basis:171px;padding:10px 8px;gap:8px}.zg-toy-stage-skills{gap:5px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:11px;bottom:7px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:12px;padding:9px 5px}.zg-toy-stage-role strong{font-size:23px}.zg-toy-stage-actions{font-size:10px}}
+@media(max-height:650px) and (min-width:1050px){.zg-toy-stage-controls{--toy-portrait-size:120px;--toy-card-size:108px;flex-basis:144px;padding-top:12px;padding-bottom:12px;gap:17px;grid-template-columns:var(--toy-portrait-size) 165px auto minmax(136px,1fr)}.zg-toy-stage-role strong{font-size:29px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:16px;bottom:10px}.zg-toy-stage .zg-toy-stage-end-turn{font-size:17px;min-width:136px;min-height:51px}.zg-toy-stage-header{padding-top:15px}.zg-toy-stage-field{min-height:0}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-stage-field{min-height:0}.zg-toy-stage-controls{--toy-portrait-size:86px;--toy-card-size:80px;flex-basis:106px;grid-template-columns:var(--toy-portrait-size) minmax(112px,1fr) auto minmax(104px,auto);grid-template-rows:auto;padding:10px 12px;gap:11px}.zg-toy-stage-selected{grid-row:auto;grid-column:auto}.zg-toy-stage-role{grid-row:auto;grid-column:auto;gap:7px}.zg-toy-stage-role strong{font-size:25px}.zg-toy-stage-actions{font-size:10px;margin-top:4px}.zg-toy-stage-skills{grid-row:auto;grid-column:auto;gap:8px}.zg-toy-stage .zg-toy-stage-skill-caption{font-size:12px;bottom:8px}.zg-toy-stage .zg-toy-stage-end-turn{grid-row:auto;grid-column:auto;min-width:104px;min-height:45px;font-size:13px;padding:10px 8px;white-space:normal}.zg-toy-stage-hint{font-size:10px;min-height:0}.zg-toy-stage-hope{position:static;margin-right:110px;align-items:center}.zg-toy-stage-header{padding:12px 18px}.zg-toy-stage .zg-toy-stage-skill-tooltip{bottom:calc(100% + 8px);font-size:11px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage,.zg-toy-stage *{animation:none!important;transition:none!important}.zg-toy-stage-fx,.zg-toy-effect,.zg-toy-projectile{display:none}}
+
+.zg-toy-stage .zg-toy-stage-retry{font:13px Georgia,serif;color:#b6a47f;background:transparent;border:0;border-bottom:1px solid #8a795244;border-radius:0;min-height:34px;padding:7px 3px;box-shadow:none}.zg-toy-stage .zg-toy-stage-retry:hover{color:#e4c990;background:transparent;transform:none}
+
+.zg-toy-stage-intent{position:absolute;z-index:3;height:1px;transform-origin:left center;background:repeating-linear-gradient(90deg,#b9846260 0,#b9846260 6px,transparent 6px,transparent 11px);pointer-events:none;animation:zgToyBoardEnter .25s ease both}
+.zg-toy-stage-intent::after{content:'';position:absolute;right:0;top:-3px;width:6px;height:6px;border-right:1px solid #d29b6fa0;border-top:1px solid #d29b6fa0;transform:rotate(45deg)}
+.zg-toy-stage-intent[data-team=knight]{filter:brightness(1.4)}
+.zg-toy-stage-token.is-hit{animation:zgToyHit .23s ease}
+@keyframes zgToyHit{25%{filter:brightness(1.5);transform:translate(-45%,-53%)}65%{filter:brightness(.8);transform:translate(-54%,-47%)}}
+
+body:has(.zg-toy-stage)>.zg-gold-cursor{display:none!important}
+
+/* A dark wooden rim unifies the dedicated portraits and the approved figure atlas. */
+.zg-toy-stage .zg-toy-stage-token{border:1px solid #81613d;box-shadow:0 3px 8px #000b,0 0 0 2px #1e160cb0}
+.zg-toy-stage-token .zg-toy-figure{filter:saturate(.76) contrast(1.06);box-shadow:inset 0 0 0 1px #b390544d}
+.zg-toy-stage-token .zg-toy-figure::after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 7px 2px #120c0878,inset 0 0 0 1px #ba91583b;pointer-events:none}
+.zg-toy-stage-token[data-team=wizard]{border-color:#805a40}
+.zg-toy-stage-token.is-controlled{box-shadow:0 0 0 1px #e8b461,0 0 10px #b6803659,0 4px 8px #000b!important}
+.zg-toy-stage[data-role=wizard] .zg-toy-stage-token.is-controlled{box-shadow:0 0 0 1px #c69061,0 0 10px #9d54343d,0 4px 8px #000b!important}
+
+@media(max-height:650px){.zg-toy-stage-field{min-height:0}}
+@media(max-height:650px) and (min-width:1050px){.zg-toy-stage-role{gap:6px}.zg-toy-stage-unit-caption{font-size:11px;margin:0}.zg-toy-stage-actions{margin-top:4px}.zg-toy-stage-hint{font-size:11px}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-stage-unit-caption{font-size:10px;margin:0}.zg-toy-stage-role{gap:4px}.zg-toy-stage-role strong{font-size:23px}.zg-toy-stage-actions{margin-top:3px}.zg-toy-stage-hint:empty{display:none}}
+
+@media(min-width:1201px){.zg-toy-stage-controls>.zg-toy-stage-end-turn{justify-self:end}}
+@media(max-height:650px) and (min-width:1050px){.zg-toy-stage-controls>.zg-toy-stage-end-turn{justify-self:end}}
+@media(max-height:480px) and (min-width:1201px){.zg-toy-stage-controls{grid-template-columns:var(--toy-portrait-size) 112px auto minmax(104px,1fr)}}
+
+/* One motion owner advances each token; the rim and small cloth prints mark each planted step. */
+.zg-toy-stage-footprint{position:absolute;z-index:2;width:5px;height:9px;border-radius:46% 40% 35% 40%;pointer-events:none;background:#241a0db0;box-shadow:inset 1px 0 1px #a1844933;animation:zgToyFootprint 2.4s ease-out both}
+@keyframes zgToyFootprint{0%{opacity:0}8%,35%{opacity:.48}100%{opacity:0}}
+.zg-toy-stage-token.is-selected{outline:2px solid #e4c58a;outline-offset:7px;z-index:4}
+.zg-toy-stage-token.is-selected:not(.is-friendly){outline-color:#a88a6d;box-shadow:0 0 0 1px #b9957170,0 4px 9px #000a!important}
+.zg-toy-stage-token.is-selected .zg-toy-token-health{opacity:1}
+.zg-toy-stage-selected.is-switching{animation:zgToySelection .38s ease-out}
+@keyframes zgToySelection{0%{filter:brightness(1.32);transform:translateY(3px)}100%{filter:none;transform:none}}
+.zg-toy-stage[data-inspecting=true] .zg-toy-stage-selected{border-color:#887259;outline-color:#3d3124}
+.zg-toy-stage[data-inspecting=true] .zg-toy-stage-unit-caption{color:#c0a489}
+.zg-toy-stage-unit-caption{font-size:12px;line-height:1.3;margin-top:0}
+.zg-toy-stage-role{gap:9px}
+.zg-toy-stage-role strong{white-space:normal;overflow-wrap:normal;font-size:clamp(24px,2.2vw,36px)}
+.zg-toy-stage[data-selected-team=civilian] .zg-toy-stage-role strong{font-size:clamp(22px,2vw,32px)}
+.zg-toy-stage .zg-toy-stage-end-turn{max-width:100%;white-space:normal;max-height:110px}
+.zg-toy-stage .zg-toy-stage-skill-state{display:none}
+.zg-toy-stage-range[data-mode=move]{border:1px solid #e3c8889c;background:radial-gradient(ellipse,transparent 50%,#e2c27908 88%,#d2bc8430);box-shadow:inset 0 0 0 1px #221b0a40}
+@media(min-width:1600px) and (min-height:780px){.zg-toy-stage-role strong{font-size:42px}.zg-toy-stage[data-selected-team=civilian] .zg-toy-stage-role strong{font-size:34px}}
+@media(max-width:500px){.zg-toy-stage-role{gap:5px}.zg-toy-stage-unit-caption{font-size:10px}.zg-toy-stage .zg-toy-stage-skill-state{font-size:9px;left:4px;top:5px;padding:3px 4px}.zg-toy-stage .zg-toy-stage-skill-cost{top:23px}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-stage-role strong{font-size:23px}.zg-toy-stage-unit-caption{font-size:10px}.zg-toy-stage-role{gap:4px}.zg-toy-stage-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-footprint{display:none}}
+
+.zg-toy-stage .zg-toy-stage-token.is-walking,.zg-toy-stage .zg-toy-stage-token.is-striking{animation:none!important}
+
+.zg-toy-stage.is-paused,.zg-toy-stage.is-paused *{animation-play-state:paused!important}
+
+/* Targeting and shelter remain readable at the token's normal scale. */
+.zg-toy-stage .zg-toy-stage-token[hidden]{display:none}
+.zg-toy-stage-token.is-targetable::after{inset:-6px;border:2px solid #e1ad7a;box-shadow:0 0 0 2px #27140d99;animation:none}
+.zg-toy-stage-range[data-mode=strike]{border:1px solid #d4a279aa;background:radial-gradient(ellipse,transparent 62%,#b6743f0d 85%,#dcab7026)}
+.zg-toy-stage-token.is-sheltered::before{content:none}
+.zg-toy-effect.is-hide{display:none}
+.zg-toy-stage-token.is-ducking{animation:zgToyDuck .4s ease-out!important}
+.zg-toy-stage-token.is-dodging{animation:zgToyDodge .45s ease-out!important}
+.zg-toy-stage-miss{position:absolute;z-index:8;pointer-events:none;padding:3px 8px;color:#e7c89a;background:#211a10c4;border-radius:3px;font:12px Georgia,serif;white-space:nowrap;text-shadow:0 1px 3px #000;animation:zgToyMiss .9s ease-out both}
+.zg-toy-stage-token.is-calling{animation:zgToyCalling 1.2s ease-in-out infinite!important}
+.zg-toy-stage-token.is-manifesting{animation:zgToyManifest .28s ease-out both!important}
+@keyframes zgToyShelter{from{opacity:0;transform:translate(-50%,-50%) scale(1.4)}40%{opacity:.8}to{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
+@keyframes zgToyDuck{40%{transform:translate(-50%,-44%) scale(.91)}to{transform:translate(-50%,-50%)}}
+@keyframes zgToyDodge{35%{transform:translate(-66%,-50%) rotate(-5deg)}75%{transform:translate(-48%,-50%) rotate(1deg)}}
+@keyframes zgToyMiss{0%{opacity:0;transform:translate(-50%,-100%)}20%,65%{opacity:1}100%{opacity:0;transform:translate(-50%,-160%)}}
+@keyframes zgToyCalling{50%{transform:translate(-50%,-53%) rotate(-3deg);box-shadow:0 0 0 2px #ac7e5666,0 0 18px #7e3d2940}}
+@keyframes zgToyManifest{from{opacity:0;transform:translate(-50%,-38%) scale(.82)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-token.is-ducking,.zg-toy-stage-token.is-dodging,.zg-toy-stage-token.is-calling,.zg-toy-stage-token.is-manifesting{animation:none!important}.zg-toy-stage-miss{animation:none}}
+
+/* Health, damage and hope use separate painted symbols; AP keeps its diamond. */
+.zg-toy-stage-unit-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px}
+.zg-toy-stage-unit-stats{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.zg-toy-stat{display:inline-flex;align-items:center;gap:5px;font:14px Georgia,serif;letter-spacing:0;color:#dbc8a2;white-space:nowrap}
+.zg-toy-stat-icon{width:22px;height:22px;object-fit:contain;display:block;flex:none;filter:drop-shadow(0 1px 2px #000a)}
+.zg-toy-stage .zg-toy-token-health{bottom:-11px;gap:0;padding:1px 5px;border:1px solid #8d764d55;border-radius:6px;background:#1b160edd;color:#dfcca4;font:9px Georgia,serif;letter-spacing:.025em;white-space:nowrap;opacity:.85;box-shadow:0 1px 3px #0008}
+.zg-toy-stage-token[data-status=retreated]{opacity:0;pointer-events:none}
+.zg-toy-stage-hope-heading{display:flex;align-items:center;gap:7px}
+.zg-toy-stage-hope-count{font-size:14px;font-weight:normal;letter-spacing:0;color:#f0d493}
+.zg-toy-stage-hope-regen{font-size:10px;color:#c5b28a;letter-spacing:.02em}
+.zg-toy-stage-hope{gap:7px}
+.zg-toy-stage-hope.is-spending{animation:zgToyHopeSpend .2s ease-out}
+@keyframes zgToyHopeSpend{40%{filter:brightness(.68)}to{filter:none}}
+.zg-toy-hope-mote{position:absolute;z-index:8;width:4px;height:6px;transform:translate(-50%,-50%);border-radius:60% 40%;background:#eac785;box-shadow:0 0 5px #e8bd6a75;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-skill-cost{display:flex;align-items:center;gap:7px;right:8px;top:8px;padding:4px 6px;border:1px solid #92764345;border-radius:4px;background:#17120ed9;letter-spacing:0;font:12px Georgia,serif;color:#e0c99a}
+.zg-toy-cost-ap{white-space:nowrap;font-size:11px}
+.zg-toy-stage-skill-cost .zg-toy-stat{font-size:12px;gap:2px}
+.zg-toy-stage-skill-cost .zg-toy-stat-icon{width:18px;height:18px}
+.zg-toy-stage-skill-cost .is-short{color:#c58b7a}
+.zg-toy-stage .zg-toy-stage-skill.is-unaffordable{opacity:.62;border-color:#845e42}
+.zg-toy-stage .zg-toy-stage-skill.is-unaffordable .zg-toy-stage-skill-cost{opacity:1}
+@media(max-width:1200px){.zg-toy-stat{font-size:12px}.zg-toy-stat-icon{width:18px;height:18px}.zg-toy-stage-unit-stats{gap:8px}.zg-toy-stage-unit-meta{gap:5px 10px}}
+@media(max-width:900px){.zg-toy-stage-unit-meta{flex-wrap:nowrap;gap:10px}.zg-toy-stage-unit-stats{gap:8px}.zg-toy-stage .zg-toy-stage-skill-cost{font-size:10px;padding:3px 4px;gap:5px;top:5px;right:5px}.zg-toy-stage-skill-cost .zg-toy-stat{font-size:10px}.zg-toy-stage-skill-cost .zg-toy-stat-icon{width:15px;height:15px}.zg-toy-stage-hope-count{font-size:12px}.zg-toy-stage-hope-heading>.zg-toy-stat-icon{width:17px;height:17px}}
+@media(max-width:500px){.zg-toy-stage-unit-meta{gap:6px}.zg-toy-stage-unit-stats{gap:5px}.zg-toy-stage-unit-stats .zg-toy-stat{font-size:10px;gap:2px}.zg-toy-stage-unit-stats .zg-toy-stat-icon{width:15px;height:15px}.zg-toy-stage .zg-toy-stage-skill-cost{top:4px;right:4px;font-size:9px;padding:2px 3px;gap:4px}.zg-toy-cost-ap{font-size:9px}.zg-toy-stage .zg-toy-stage-skill-state{top:29px;left:4px}.zg-toy-stage-hope-regen{font-size:9px}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-stage-unit-stats .zg-toy-stat{font-size:10px}.zg-toy-stage-unit-stats .zg-toy-stat-icon{width:15px;height:15px}.zg-toy-stage-unit-meta{gap:5px}.zg-toy-stage .zg-toy-stage-skill-cost{top:4px;right:4px;padding:2px 3px;gap:4px}.zg-toy-cost-ap,.zg-toy-stage-skill-cost .zg-toy-stat{font-size:9px}.zg-toy-stage-skill-cost .zg-toy-stat-icon{width:14px;height:14px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-hope-mote{display:none}.zg-toy-stage-hope.is-spending{animation:none}}
+.zg-toy-stage-hope.is-kindling{animation:zgToyHopeReserve .32s ease-out}
+@keyframes zgToyHopeReserve{40%{filter:brightness(1.17)}to{filter:none}}
+@media(max-width:1200px){.zg-toy-stage .zg-toy-stage-skill-state{top:34px;left:7px}}
+@media(max-width:500px){.zg-toy-stage .zg-toy-stage-skill-state{top:29px;left:4px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-hope.is-kindling{animation:none}}
+
+.zg-toy-stage-goal{font-size:13px;font-weight:normal;color:#e1ceaa}
+@media(max-width:700px){.zg-toy-stage-goal{font-size:11px}}
+
+/* Approved brass family: stamped footsteps, one broad crescent and separate travelling motes. */
+.zg-toy-stage-aim{--aim-color:#bf965b;--aim-light:#dabb80;position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none;color:var(--aim-color)}
+.zg-toy-stage-aim path{stroke-linecap:round;stroke-linejoin:round}
+.zg-toy-stage-aim stop[offset="0"]{stop-color:#946d3c}
+.zg-toy-stage-aim stop[offset=".5"]{stop-color:#c09a60}
+.zg-toy-stage-aim stop[offset="1"]{stop-color:#d9b87d}
+.zg-toy-stage-aim .zg-toy-aim-halo{fill:none;stroke:#24190e;stroke-width:3.5;opacity:.55}
+.zg-toy-stage-aim .zg-toy-aim-glow{fill:none;stroke:var(--aim-color);stroke-width:1.6;opacity:.14}
+.zg-toy-stage-aim .zg-toy-aim-shape{stroke:#aa824c;stroke-width:.6;paint-order:stroke fill}
+.zg-toy-stage-aim .zg-toy-aim-footprints>.zg-toy-aim-ink{animation:none;opacity:1}
+.zg-toy-stage-aim .zg-toy-aim-footprints[data-invalid=true]{--aim-color:#a15d46;--aim-light:#bc7860}
+.zg-toy-stage-aim .zg-toy-aim-footprints[data-invalid=true] .zg-toy-aim-shape{fill:#a65f49!important;stroke:#c08061}
+.zg-toy-stage-aim .zg-toy-aim-footprints[data-invalid=true] .zg-toy-aim-glow{stroke:#8e4e3c;opacity:.12}
+.zg-toy-stage-aim .zg-toy-aim-swing>.zg-toy-aim-ink{animation:none;opacity:.92}
+.zg-toy-stage-aim .zg-toy-aim-swing .zg-toy-aim-halo{stroke:#25190f;stroke-width:4;opacity:.65}
+.zg-toy-stage-aim .zg-toy-aim-swing .zg-toy-aim-glow{stroke:#9b743e;stroke-width:1.5;opacity:.18}
+.zg-toy-stage-aim .zg-toy-aim-swing .zg-toy-aim-shape{stroke:#5c4025;stroke-width:.9}
+.zg-toy-stage-aim .zg-toy-aim-dust{fill:#e3bf80;stroke:#302116;stroke-width:.65;paint-order:stroke fill;animation:zgToyMoteDrift 1.5s linear infinite;animation-delay:var(--mote-delay,0s);animation-duration:var(--mote-duration,1.5s)}
+.zg-toy-stage-aim[data-aim-state=free],.zg-toy-stage-aim[data-aim-state=valid]{opacity:1}
+.zg-toy-stage-aim[data-aim-state=invalid]{opacity:1}
+.zg-toy-stage[data-mode=strike] .zg-toy-stage-token.is-targetable::after,.zg-toy-stage[data-mode=cast] .zg-toy-stage-token.is-targetable::after{inset:-4px;border:none;box-shadow:none;background:linear-gradient(#e9c68c,#e9c68c) left top/8px 1px no-repeat,linear-gradient(#e9c68c,#e9c68c) right bottom/8px 1px no-repeat;border-radius:0;opacity:.25;animation:none}
+.zg-toy-stage[data-mode] .zg-toy-stage-token.is-aim-valid::after,.zg-toy-stage[data-mode] .zg-toy-stage-token.is-aim-invalid::after{content:'';position:absolute;inset:-7px;box-sizing:border-box;border-radius:50%;background:none;pointer-events:none}
+.zg-toy-stage[data-mode] .zg-toy-stage-token.is-aim-valid::after{border:3px solid #e2bf83;box-shadow:0 0 0 1px #281d0cc4,0 0 9px #e9b96d38;opacity:.94;animation:zgToyAimTargetBreath 2.4s ease-in-out infinite}
+.zg-toy-stage[data-mode] .zg-toy-stage-token.is-aim-invalid::after{border:2px dashed #bc7860;box-shadow:0 0 0 1px #28180ec4;opacity:.95;animation:none}
+.zg-toy-stage .zg-toy-stage-token.is-aim-valid,.zg-toy-stage .zg-toy-stage-token.is-aim-invalid{z-index:6}
+.zg-toy-stage .zg-toy-stage-token.is-aim-valid:focus-visible,.zg-toy-stage .zg-toy-stage-token.is-aim-invalid:focus-visible{outline:none}
+.zg-toy-stage .zg-toy-stage-token.is-recoiling{z-index:7;will-change:transform}
+.zg-toy-stage .zg-toy-stage-token.is-strike-contact{border-color:#fff1c9;box-shadow:0 0 0 1px #fff0c2b3,0 0 12px #e7b86d55,0 5px 8px #0008;filter:brightness(1.25);transition:box-shadow .06s,filter .06s}
+.zg-toy-stage.is-paused .zg-toy-stage-token.is-aim-valid::after,.zg-toy-stage.is-paused .zg-toy-stage-skill.is-activating::before{animation-play-state:paused}
+@keyframes zgToyAimTargetBreath{0%,100%{opacity:.84}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage[data-mode] .zg-toy-stage-token.is-aim-valid::after{animation:none}.zg-toy-stage .zg-toy-stage-skill::before,.zg-toy-stage .zg-toy-stage-skill::after{transition:none}.zg-toy-stage .zg-toy-stage-skill.is-activating::before{animation:none;opacity:1}}
+@keyframes zgToyFootstepGuide{0%,100%{opacity:.65}35%,55%{opacity:1}}
+@keyframes zgToyMoteDrift{0%{opacity:.78;transform:translateX(0)}24%{opacity:1}70%{opacity:.9}100%{opacity:.78;transform:translateX(var(--mote-travel,14px))}}
+.zg-toy-token-statuses{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:3px;width:max-content;z-index:8;pointer-events:none}
+.zg-toy-token-status{position:relative;display:block;width:26px;height:26px;border:0;background:none;flex:0 0 auto;filter:drop-shadow(0 2px 2px #000b);pointer-events:none}
+.zg-toy-token-status[hidden]{display:none}
+.zg-toy-token-status img{display:block;width:100%;height:100%;object-fit:contain}
+.zg-toy-token-status:not([hidden]){animation:zgToyStatusEnter .24s ease-out both}
+.zg-toy-token-status.is-expiring:not([hidden]){animation:zgToyStatusExpire .18s ease-out both}
+@keyframes zgToyStatusExpire{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.88)}}
+@keyframes zgToyStatusEnter{from{opacity:0;transform:translateY(3px) scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:700px){.zg-toy-token-status{width:22px;height:22px}.zg-toy-token-statuses{bottom:-14px;gap:2px}}
+.zg-toy-token-self-pulse{position:absolute;inset:-3px;z-index:4;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none;transform:rotate(-90deg)}
+.zg-toy-token-self-pulse circle{fill:none;stroke:#d7ad67;stroke-width:2;stroke-linecap:round;stroke-dasharray:34 66;stroke-dashoffset:100;opacity:0}
+.zg-toy-stage-token.is-self-activating .zg-toy-token-self-pulse circle{animation:zgToySelfRim .65s ease-out both}
+@keyframes zgToySelfRim{0%{opacity:0;stroke-dashoffset:100}18%{opacity:.95}70%{opacity:.8}100%{opacity:0;stroke-dashoffset:-34}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-token.is-self-activating .zg-toy-token-self-pulse circle{animation:none!important;stroke-dashoffset:0;opacity:.75}}
+.zg-toy-click-impact{position:absolute;z-index:7;width:0;height:0;pointer-events:none}
+.zg-toy-click-impact i{position:absolute;left:-2px;top:-1px;width:4px;height:2px;background:#fff0bd;box-shadow:0 0 6px #e3b564;animation:zgToyClickShard .36s ease-out both;transform:translateX(6px)}
+.zg-toy-click-impact.is-rejected i{background:#b9aa8e;box-shadow:none;animation-duration:.24s}
+@keyframes zgToyClickShard{from{opacity:1;transform:translateX(3px) scaleX(2)}to{opacity:0;transform:translateX(24px) scaleX(.4)}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-aim *{animation:none!important}}
+
+
+/* Wizard-side targeting: pigment only; geometry, timing and invalid red stay shared. */
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-aim{--aim-color:#a17cba;--aim-light:#c9a8df}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-aim stop[offset="0"]{stop-color:#75508d}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-aim stop[offset=".5"]{stop-color:#a47cbb}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-aim stop[offset="1"]{stop-color:#c9a8de}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-aim-footprints:not([data-invalid=true]) .zg-toy-aim-shape{stroke:#9470aa}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-aim-halo{stroke:#24192e}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-aim-swing .zg-toy-aim-shape{stroke:#543862}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-aim-swing .zg-toy-aim-glow{stroke:#8d64a7}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-aim-dust{fill:#d6b8e8;stroke:#312038}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-token.is-selected{outline-color:#c5a0dc}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-token.is-controlled{box-shadow:0 0 0 2px #a17cbb,0 0 19px #9160ab45,0 5px 8px #0009!important}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-selected{border-color:#9672ad}
+.zg-toy-stage[data-selected-team=wizard][data-mode] .zg-toy-stage-token.is-aim-valid::after{border-color:#c5a0db;box-shadow:0 0 0 1px #24172ec4,0 0 9px #ae7bcc38}
+.zg-toy-stage[data-selected-team=wizard][data-mode] .zg-toy-stage-token.is-aim-invalid::after{border-color:#b2766b}
+.zg-toy-stage[data-selected-team=wizard][data-mode=strike] .zg-toy-stage-token.is-targetable:not(.is-aim-valid):not(.is-aim-invalid)::after,.zg-toy-stage[data-selected-team=wizard][data-mode=cast] .zg-toy-stage-token.is-targetable:not(.is-aim-valid):not(.is-aim-invalid)::after{background:linear-gradient(#c9a6df,#c9a6df) left top/8px 1px no-repeat,linear-gradient(#c9a6df,#c9a6df) right bottom/8px 1px no-repeat}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-range[data-mode=summon]{border-color:#ad87c26b;background:radial-gradient(ellipse,transparent 55%,#80509e0b 91%,#ad7bc928)}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-destination{border-color:#cba8df99;box-shadow:0 0 9px #a97bc666}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-destination::before,.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-destination::after{background:#c7a3deb3}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill:hover:not(:disabled),.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill:focus-visible{border-color:#b38bcd;box-shadow:inset 0 0 0 2px #201629,0 4px 9px #0008,0 0 0 2px #8c659f3d}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill[aria-pressed=true],.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill.is-activating{border-color:#a27cba;box-shadow:inset 0 0 0 1px #493153,0 0 7px #a877c421,0 4px 9px #0008}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill::before{inset:-2px;box-sizing:border-box;border:6px solid #b08ac7c9;border-radius:12px 15px 10px 13px;opacity:0;background:linear-gradient(105deg,transparent,#dac0ed40 45%,#60447724 70%,transparent) 17% top/5px 3px no-repeat,linear-gradient(75deg,transparent,#c9a7e038,transparent) 71% top/3px 3px no-repeat,linear-gradient(110deg,transparent,#53386b26 35%,#c3a0da30 70%,transparent) 41% bottom/6px 3px no-repeat,linear-gradient(165deg,transparent,#d4b2e538,transparent) right 29%/3px 4px no-repeat,linear-gradient(15deg,transparent,#64477826,transparent) left 81%/3px 3px no-repeat,linear-gradient(98deg,#9973af,#b18bc8 36%,#9c76b3 79%,#a884bf) left top/100% 3px no-repeat,linear-gradient(82deg,#84619b,#a07cb6 43%,#916da8) left bottom/100% 3px no-repeat,linear-gradient(175deg,#b08ac7,#926ea9 62%,#9f79b7) left top/3px 100% no-repeat,linear-gradient(5deg,#8c69a3,#ab83c2 58%,#9873af) right top/3px 100% no-repeat;background-origin:border-box;box-shadow:inset 0 1px 1px #d0afe865,inset 0 -1px 1px #35213fb3,0 0 7px #9f6ec028}
+
+/* Effects retain the acting side even when a different portrait is inspected. */
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill[aria-pressed=true]::before{opacity:1}
+.zg-toy-click-impact[data-fx-team=wizard]:not(.is-rejected) i{background:#dec1ed;box-shadow:0 0 6px #ae7bcc}
+.zg-toy-effect.is-summon[data-fx-team=wizard]{border-color:#b28aca;box-shadow:0 0 23px #8f60b080,inset 0 0 21px #9465b24d}
+.zg-toy-effect.is-slash[data-fx-team=wizard]{background:linear-gradient(90deg,transparent,#c8a6df,#9973b1,transparent);box-shadow:0 0 4px #aa83c580}
+.zg-toy-stage .zg-toy-stage-token.is-strike-contact[data-impact-team=wizard]{border-color:#e5cef3;box-shadow:0 0 0 1px #d9b9edb3,0 0 12px #ad7dcc55,0 5px 8px #0008}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=summon]{box-sizing:border-box;border:3px solid #c5a0db;background:#9265ac12;box-shadow:0 0 0 1px #24172ec4,0 0 9px #ae7bcc38;animation:zgToyAimTargetBreath 2.4s ease-in-out infinite}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=summon]::before,.zg-toy-stage .zg-toy-stage-destination[data-mode=summon]::after{content:none}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=summon][data-valid=false]{border-color:#b2766b;border-style:dashed;box-shadow:none;background:#88473912;animation:none}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-aim[data-mode=summon][data-valid=false] .zg-toy-aim-dust{fill:#b2766b;stroke:#ca9584}
+
+.zg-toy-aim-pointer{fill:var(--aim-light);stroke:#281d23;stroke-width:1;pointer-events:none}
+.zg-toy-stage .zg-toy-aim-pointer[data-invalid=true],.zg-toy-stage .zg-toy-stage-aim .zg-toy-aim-dust[data-invalid=true]{fill:#bd7963;stroke:#3a201c}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=cast]{box-sizing:border-box;border:2px solid #dfba7c;background:#20160b55;box-shadow:0 0 0 1px #24190ecc;animation:none}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=cast]::before,.zg-toy-stage .zg-toy-stage-destination[data-mode=cast]::after{content:none}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-destination[data-mode=cast]{border-color:#c9a6df;background:#21152c55;box-shadow:0 0 0 1px #24192ecc}
+.zg-toy-stage .zg-toy-stage-destination[data-mode=cast][data-valid=false]{border-color:#bd7963;border-style:dashed;background:#321b1755}
+@media(prefers-reduced-motion:reduce){.zg-toy-token-status:not([hidden]){animation:none}}
+
+/* Painted health sprites: red for knight/residents, violet for wizard/spirits. */
+.zg-toy-stage .zg-toy-token-health{top:auto;bottom:calc(100% + 10px);left:50%;display:flex;align-items:center;justify-content:center;gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;color:transparent;font-size:0;line-height:0;white-space:nowrap;z-index:8}
+.zg-toy-stage .zg-toy-token-health .zg-toy-heart{position:relative;display:block;flex:0 0 auto;width:18px;height:18px;margin:0;padding:0;border:0;border-radius:0;background-image:url('assets/stories/esteros/toy-health-v2/red-whole.png');background-size:100% 100%;background-position:center;background-repeat:no-repeat;background-color:transparent;box-shadow:none;overflow:visible}
+.zg-toy-stage .zg-toy-token-health[data-team=wizard] .zg-toy-heart{background-image:url('assets/stories/esteros/toy-health-v2/violet-whole.png')}
+.zg-toy-stage .zg-toy-token-health .zg-toy-heart.is-breaking{background-image:none}
+.zg-toy-heart-frame{position:absolute;left:50%;top:0;width:18px;height:18px;transform:translateX(-50%);background-size:100% 100%;background-repeat:no-repeat;opacity:0;pointer-events:none}
+.zg-toy-heart-piece{position:absolute;display:block;background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;will-change:transform}
+.zg-toy-stage-token[data-status=fallen] .zg-toy-token-health,.zg-toy-stage-token[data-status=escaped] .zg-toy-token-health{display:none}
+.zg-toy-route-warning{position:absolute;z-index:9;bottom:16px;left:50%;transform:translateX(-50%);max-width:min(440px,80%);padding:9px 15px;border:1px solid #b1844a;border-radius:5px;background:#21170eea;color:#edcb91;font:14px Georgia,serif;text-align:center;pointer-events:none}
+.zg-toy-intercept-point{position:absolute;z-index:8;transform:translate(-50%,-50%);display:grid;place-items:center;width:18px;height:18px;border:1px solid #c09550;border-radius:50%;background:#22190eed;color:#edcb91;font:bold 14px Georgia,serif;pointer-events:none}
+.zg-toy-route-warning[hidden],.zg-toy-intercept-point[hidden]{display:none}
+.zg-toy-stage .zg-toy-stage-token.is-intercept-threat{box-shadow:0 0 0 3px #bd8b47,0 0 12px #a7743450!important}
+.zg-toy-token-status[data-kind=intercept]{border:1px solid #9270a6;border-radius:50%;background:#22192be8;padding:4px}
+.zg-toy-token-status[data-kind=intercept].is-spent{opacity:.38;filter:grayscale(.8);border-style:dashed}
+.zg-toy-stage .zg-toy-passive-card{cursor:help}
+.zg-toy-stage .zg-toy-passive-card .zg-toy-stage-skill-caption{bottom:27px}
+.zg-toy-passive-label{position:absolute;z-index:4;top:8px;left:6px;right:6px;text-align:center;padding:5px 2px;border-radius:4px;background:#1c141be0;color:#e3d0e8;font:14px/1.25 Georgia,serif;pointer-events:none}
+.zg-toy-passive-status{position:absolute;z-index:4;bottom:8px;left:7px;right:7px;text-align:center;font:10px/1.15 Georgia,serif;color:#ceb6d6;pointer-events:none}
+.zg-toy-stage .zg-toy-passive-card.is-passive-spent .zg-toy-stage-skill-art img{filter:grayscale(.75) brightness(.65)}
+.zg-toy-stage .zg-toy-stage-token[data-action-spent=true][data-status=active]{filter:grayscale(1) brightness(.58);opacity:.85}
+
+/* Gameplay surfaces must not start browser selection or image dragging. */
+.zg-toy-stage,.zg-toy-stage *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.zg-toy-stage img{-webkit-user-drag:none}
+.zg-toy-stage :is(input,textarea,[contenteditable=true],[contenteditable=plaintext-only]){-webkit-user-select:text;user-select:text}
+/* Worn sole impressions: bounded SVG pool, opacity only, no blur filters. */
+.zg-toy-stage-aim .zg-toy-aim-footprints .zg-toy-aim-halo{stroke-width:1.2;opacity:.2}
+.zg-toy-stage-aim .zg-toy-aim-footprints .zg-toy-aim-glow{opacity:.07;stroke-width:1}
+.zg-toy-stage-aim .zg-toy-aim-footprints .zg-toy-aim-shape{stroke-width:.35;opacity:.83}
+.zg-toy-stage-aim .zg-toy-aim-tread{fill:none;stroke:#261e19;stroke-width:1;opacity:.42}
+.zg-toy-stage-aim .zg-toy-aim-footprints>.zg-toy-aim-ink{animation:zgToySoleBreath 2.8s ease-in-out infinite;opacity:.76}
+.zg-toy-stage-aim .zg-toy-aim-footprints[data-terminal=true]>.zg-toy-aim-ink{animation:zgToySoleEnd 2.2s ease-in-out infinite}
+.zg-toy-stage-aim .zg-toy-aim-footprints[data-terminal=true] .zg-toy-aim-shape{opacity:1;stroke:var(--aim-light);stroke-width:.8}
+@keyframes zgToySoleBreath{0%,100%{opacity:.58}50%{opacity:.78}}
+@keyframes zgToySoleEnd{0%,100%{opacity:.82}50%{opacity:1}}
+.zg-toy-stage .zg-toy-stage-token.is-sheltered[data-status=active]{filter:grayscale(.9) brightness(.72);opacity:.88}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-aim .zg-toy-aim-footprints>.zg-toy-aim-ink{animation:none;opacity:.8}.zg-toy-stage-aim .zg-toy-aim-footprints[data-terminal=true]>.zg-toy-aim-ink{opacity:1}}
+
+/* Destructible toy cottages: art-shaped props, not circular unit tokens. */
+.zg-toy-stage .zg-toy-house,.zg-toy-stage .zg-toy-house:hover{width:clamp(100px,8.7vw,150px);aspect-ratio:1;background:transparent;border:0;border-radius:0;box-shadow:none!important;z-index:1}
+.zg-toy-house-art{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:brightness(.83) saturate(.8) drop-shadow(0 5px 4px #0008);transition:filter .2s,transform .4s,opacity .4s;transform:rotate(var(--house-rotation,0deg));transform-origin:50% 85%}
+.zg-toy-house:hover .zg-toy-house-art,.zg-toy-house.is-selected .zg-toy-house-art{filter:brightness(1) saturate(.85) drop-shadow(0 0 3px #d5b77f)}
+.zg-toy-house.is-targetable .zg-toy-house-art{filter:brightness(.98) drop-shadow(0 0 5px #d9b982)}
+.zg-toy-stage .zg-toy-house.is-selected{outline:none}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-house.is-targetable .zg-toy-house-art,.zg-toy-stage[data-selected-team=wizard] .zg-toy-house.is-aim-valid .zg-toy-house-art{filter:brightness(.98) drop-shadow(0 0 6px #b58bce)}
+.zg-toy-stage .zg-toy-house.is-aim-invalid .zg-toy-house-art{filter:brightness(.72) drop-shadow(0 0 5px #a85f50)}
+.zg-toy-stage .zg-toy-house::after{display:none!important}
+/* Separate ground contact from portrait highlighting: hover never lifts the prop. */
+.zg-toy-stage .zg-toy-house::before{content:'';display:block!important;position:absolute;left:-6%;bottom:-7%;width:112%;height:28%;z-index:0;pointer-events:none;border:0;border-radius:50%;box-shadow:none;background:radial-gradient(ellipse at 47% 48%,#100905b3 0%,#180e087a 24%,#21150c33 46%,transparent 70%);transform:rotate(-5deg);transition:height .4s,bottom .4s,opacity .4s}
+.zg-toy-house-art,.zg-toy-house-ruin{position:relative;z-index:1}
+.zg-toy-stage .zg-toy-house[data-status=ruined]::before,.zg-toy-stage .zg-toy-house.is-collapsing::before{height:20%;bottom:-4%;opacity:.8}
+.zg-toy-stage .zg-toy-house .zg-toy-token-health{top:-6px;bottom:auto;opacity:1}
+.zg-toy-stage .zg-toy-house[data-status=ruined]{pointer-events:none}
+.zg-toy-house-ruin{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0;filter:brightness(.85) saturate(.75) drop-shadow(0 3px 3px #0006);transition:opacity .4s;transform:rotate(var(--house-rotation,0deg))}
+.zg-toy-house[data-status=ruined] .zg-toy-house-art,.zg-toy-house.is-collapsing .zg-toy-house-art{transform:translateY(10%) scale(.97,.8) rotate(var(--house-rotation,0deg));opacity:0}
+.zg-toy-house[data-status=ruined] .zg-toy-house-ruin,.zg-toy-house.is-collapsing .zg-toy-house-ruin{opacity:1}
+.zg-toy-stage .zg-toy-house-enter{position:absolute;width:44px;height:44px;min-width:0;min-height:0;padding:3px;margin:0;border:1px solid #ad8e54;border-radius:50%;background:#21190de8;box-shadow:0 2px 5px #0009;transform:translate(-50%,-50%);pointer-events:auto;z-index:7;cursor:pointer;animation:zgToyEntranceAppear .2s ease-out}
+.zg-toy-stage .zg-toy-house-enter[hidden]{display:none!important}
+.zg-toy-stage .zg-toy-house-enter:hover,.zg-toy-stage .zg-toy-house-enter:focus-visible{background:#332616;border-color:#e8c887;outline:1px solid #e8c887;outline-offset:2px;transform:translate(-50%,-50%)}
+.zg-toy-house-enter img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@keyframes zgToyEntranceAppear{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.zg-toy-house[data-status=ruined] .zg-toy-token-health{visibility:hidden}
+.zg-toy-stage .zg-toy-stage-token.is-in-house{margin-top:24px;z-index:3}
+.zg-toy-stage-token.is-in-house .zg-toy-token-health{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.zg-toy-house-art,.zg-toy-house-ruin,.zg-toy-stage .zg-toy-house::before{transition:none}.zg-toy-stage .zg-toy-house-enter{animation:none}}
+
+/* A single optional introduction cue, never a persistent selected state. */
+.zg-toy-stage-skill.is-intro-hint{animation:zgToySummonHint 1.8s ease-in-out 1}
+@keyframes zgToySummonHint{0%,100%{box-shadow:0 0 0 transparent}45%{box-shadow:0 0 18px #ad83c775,inset 0 0 12px #c2a0da30;border-color:#c5a5db}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-skill.is-intro-hint{animation:none}}
+
+/* Preserve field geometry while the story dialogue occupies the controls area. */
+.zg-toy-stage.has-story-dialogue>.zg-toy-stage-controls{visibility:hidden;pointer-events:none}
+
+/* Extra acquired abilities keep the field and portrait scale; the skill strip scrolls. */
+.zg-toy-stage-controls.has-extra-skills{grid-template-columns:var(--toy-portrait-size) minmax(112px,185px) minmax(0,1fr) minmax(104px,auto)}
+.zg-toy-stage-controls.has-extra-skills .zg-toy-stage-skills{display:flex;overflow-x:auto;overflow-y:hidden;padding:5px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.zg-toy-stage-controls.has-extra-skills .zg-toy-stage-skill{scroll-snap-align:start}
+@media(max-width:900px){.zg-toy-stage-controls.has-extra-skills{grid-template-columns:var(--toy-portrait-size) minmax(110px,1fr) 132px}}
+@media(max-width:500px){.zg-toy-stage-controls.has-extra-skills{grid-template-columns:var(--toy-portrait-size) minmax(82px,1fr) 105px}}
+@media(max-width:380px){.zg-toy-stage-controls.has-extra-skills{grid-template-columns:76px minmax(69px,1fr) 88px}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-stage-controls.has-extra-skills{grid-template-columns:var(--toy-portrait-size) minmax(112px,150px) minmax(0,1fr) minmax(104px,auto)}}
+.zg-toy-stage .zg-toy-stage-skill.is-text-skill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px 12px 12px;background:linear-gradient(155deg,#362b21,#17140f 70%);border-color:#9b8258}
+.zg-toy-stage[data-selected-team=wizard] .zg-toy-stage-skill.is-text-skill{background:linear-gradient(155deg,#36273e,#19141c 70%);border-color:#8b6a9a}
+.zg-toy-stage .is-text-skill .zg-toy-stage-skill-caption{position:static;line-height:1.15;font-size:clamp(13px,1.15vw,19px)}
+.zg-toy-stage-skill-description{font-size:clamp(9px,.72vw,12px);line-height:1.3;color:#b9ab92;text-align:center;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.zg-toy-turn-area{position:relative;justify-self:end;min-width:0;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.zg-toy-stage .zg-toy-ready-note{border:0;background:none;color:#c6aece;font:13px Georgia,serif;padding:5px 0;cursor:pointer;text-align:center}
+.zg-toy-ready-note:hover{color:#ead2ec}
+.zg-toy-ready-panel{position:absolute;z-index:40;bottom:calc(100% + 10px);right:0;width:265px;max-width:calc(100vw - 32px);padding:16px;border:1px solid #746079;border-radius:10px 13px 9px 12px;background:linear-gradient(145deg,#29212cfa,#151217fc);box-shadow:0 8px 26px #0009,inset 0 0 0 3px #44344438;color:#d9c6a5;font:15px Georgia,serif;animation:zgToyReadyIn .18s ease-out both}
+.zg-toy-ready-panel[hidden],.zg-toy-ready-note[hidden]{display:none}
+.zg-toy-ready-panel>strong{display:block;margin-bottom:10px;font-weight:normal;font-size:17px}
+.zg-toy-ready-list{display:flex;flex-direction:column;gap:5px;max-height:220px;overflow:auto}
+.zg-toy-stage .zg-toy-ready-unit{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #75627b4d;border-radius:6px;background:#ffffff03;color:#dacbb4;padding:7px;text-align:left;cursor:pointer;font:14px Georgia,serif}
+.zg-toy-ready-unit>.zg-toy-figure{position:relative;flex:0 0 36px;width:36px;height:36px;overflow:hidden;border-radius:50%;border:1px solid #8c7498}
+.zg-toy-ready-unit small{display:block;color:#bba4c4;margin-top:4px;font-size:12px}
+.zg-toy-stage .zg-toy-ready-unit:hover,.zg-toy-stage .zg-toy-ready-unit:focus-visible{background:#a683bd21;border-color:#ad8cbb}
+.zg-toy-stage .zg-toy-ready-skip{display:block;margin-top:12px;width:100%;padding:9px 6px;border:1px solid #8f754652;border-radius:5px;background:#9b7a3f12;color:#c8b89a;font:13px Georgia,serif;cursor:pointer}
+.zg-toy-stage .zg-toy-ready-skip:hover{background:#9b7a3f29;color:#ead5ad}
+@keyframes zgToyReadyIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.zg-toy-turn-area{grid-row:2;grid-column:3;align-self:center}.zg-toy-stage .zg-toy-ready-note{font-size:11px}.zg-toy-ready-panel{width:240px}}
+@media(max-height:480px) and (min-width:761px){.zg-toy-turn-area{grid-row:auto;grid-column:auto}.zg-toy-ready-list{max-height:125px}}
+@media(prefers-reduced-motion:reduce){.zg-toy-ready-panel{animation:none}}
+/* A finite burn keeps the original straw silhouette until the roof gives way. */
+.zg-toy-stage .zg-toy-house.is-burning{z-index:7;pointer-events:none}
+.zg-toy-stage .zg-toy-house.is-burning .zg-toy-house-art{transition:none;opacity:var(--burn-intact,1);filter:brightness(var(--burn-brightness,.83)) saturate(var(--burn-saturation,.8)) drop-shadow(0 4px 3px #0008);transform:translateY(calc(var(--burn-collapse,0)*14%)) scaleY(calc(1 - var(--burn-collapse,0)*.38)) rotate(var(--house-rotation,0deg))}
+.zg-toy-house.is-burning .zg-toy-house-ruin{transition:none;opacity:var(--burn-ruin,0)}
+.zg-toy-house.is-burning .zg-toy-house-ruin,.zg-toy-house[data-burned=true] .zg-toy-house-ruin{filter:brightness(.72) saturate(.4) drop-shadow(0 3px 3px #0007)}
+.zg-toy-house.is-burning .zg-toy-token-health{visibility:hidden}
+.zg-toy-house-fire{position:absolute;inset:0;z-index:3;pointer-events:none;transform:rotate(var(--house-rotation,0deg));isolation:isolate}
+.zg-toy-house-fire-glow{position:absolute;inset:7% -13% -12%;background:radial-gradient(ellipse at 48% 72%,#ee8c354d,#e8541724 37%,transparent 69%);mix-blend-mode:screen;opacity:0}
+.zg-toy-house-flame,.zg-toy-edge-flame{position:absolute;aspect-ratio:1/1.6;transform-origin:50% 88%;pointer-events:none;filter:saturate(.73) brightness(.91);mix-blend-mode:screen}
+/* Dissolve the rounded sprite base into the material; wider overlapping tongues share one fire bed. */
+.zg-toy-house-flame::before,.zg-toy-edge-flame::before{content:'';position:absolute;inset:0 -7% -5%;background:url('assets/stories/animations/fire-overlay-v2.png') center bottom/100% 100% no-repeat;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,#000d 71%,#0005 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 55%,#000d 71%,#0005 88%,transparent 100%);transform-origin:50% 90%;animation:zgToyLivingFire var(--fire-period,1.6s) ease-in-out var(--fire-delay,0s) infinite alternate}
+.zg-toy-house-flame::before{inset:0 -15% -7%}
+.zg-toy-house-smoke{position:absolute;inset:0;z-index:4;opacity:0}
+.zg-toy-house-smoke-puff{position:absolute;top:13%;aspect-ratio:1;border-radius:48% 56% 42% 57%;background:radial-gradient(ellipse,#3934308c 0%,#27262260 28%,#1b1a182e 52%,transparent 72%);animation:zgToyFireSmoke 2.6s ease-out var(--smoke-delay,0s) infinite;transform-origin:50% 80%}
+.zg-toy-fire-spark{position:absolute;width:2px;height:3px;border-radius:50%;background:#f9c06c;box-shadow:0 0 3px #e68131;opacity:0;animation:zgToyFireSpark 1.45s ease-out var(--spark-delay,0s) infinite}
+.zg-toy-house-fire .zg-toy-fire-spark{z-index:5;animation-duration:1.05s;filter:opacity(var(--burn-sparks,0))}
+@keyframes zgToyLivingFire{0%{opacity:.72;transform:scaleX(calc(var(--fire-flip,1)*.86)) scaleY(.91) skewX(-4deg)}48%{opacity:.94;transform:scaleX(calc(var(--fire-flip,1)*1.03)) scaleY(1.06) skewX(2deg)}100%{opacity:.8;transform:scaleX(calc(var(--fire-flip,1)*.94)) scaleY(1.14) skewX(-1deg)}}
+@keyframes zgToyFireSmoke{0%{opacity:0;transform:translate(0,10%) scale(.55)}20%{opacity:.7}75%{opacity:.35}100%{opacity:0;transform:translate(var(--smoke-drift,25%),-125%) scale(1.65)}}
+@keyframes zgToyFireSpark{0%,12%{opacity:0;transform:translate(0,0) scale(.5)}25%{opacity:.85}75%{opacity:.55}100%{opacity:0;transform:translate(var(--spark-drift,14px),-75px) scale(.3)}}
+.zg-toy-stage-token.is-final-charge{z-index:8;box-shadow:0 0 0 2px #e2c58a,0 0 22px #c9a76399}
+
+/* Toy scenery: the base shadow sits on cloth; the collision footprint stays in world units. */
+.zg-toy-bottom-fire{position:absolute;inset:auto 0 0;height:clamp(95px,18vh,190px);z-index:3;pointer-events:none;overflow:hidden;contain:layout paint}
+.zg-toy-bottom-fire::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 22% 125%,#ed84292e,transparent 60%),radial-gradient(ellipse at 78% 130%,#d55b2529,transparent 62%);animation:zgToyBottomGlow 5.3s ease-in-out infinite alternate}
+.zg-toy-bottom-spark{position:absolute;bottom:-5px;width:2px;height:4px;border-radius:50%;background:#e8a858;opacity:0;animation:zgToyBottomSpark var(--spark-duration,6s) linear var(--spark-delay,0s) infinite}
+@keyframes zgToyBottomGlow{from{opacity:.48}to{opacity:.95}}
+@keyframes zgToyBottomSpark{0%,28%{opacity:0;transform:translate(0,0) scale(.7)}36%{opacity:.6}68%{opacity:.22}88%,100%{opacity:0;transform:translate(var(--spark-drift,20px),-150px) scale(.35)}}
+@media(prefers-reduced-motion:reduce){.zg-toy-bottom-fire::before{animation:none;opacity:.65}.zg-toy-bottom-spark{display:none}}
+.zg-toy-haystack{position:absolute;aspect-ratio:1;transform:translate(-50%,-80%);pointer-events:none;z-index:1}
+.zg-toy-haystack::before{content:'';position:absolute;inset:69% -5% -4%;background:radial-gradient(ellipse,#100905a6 0%,#20120b55 35%,transparent 70%);pointer-events:none}
+.zg-toy-haystack img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:brightness(.76) saturate(.65);user-select:none;-webkit-user-drag:none}
+.zg-toy-burning-edge{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:layout paint}
+.zg-toy-burning-edge::before{content:'';position:absolute;inset:0;background:linear-gradient(270deg,#10070485,transparent 14%)}
+.zg-toy-edge-fire{position:absolute;aspect-ratio:1;transform:translate(-50%,-78%);isolation:isolate}
+.zg-toy-edge-fire::before{content:'';position:absolute;inset:-12% -25% -22%;background:radial-gradient(ellipse at 50% 73%,#e3762548,#8d361c20 38%,transparent 68%);animation:zgToyEdgeGlow 3.7s ease-in-out var(--fire-delay,0s) infinite alternate}
+.zg-toy-edge-flame{transform:translate(-50%,-87%);opacity:.8}
+.zg-toy-edge-smoke{position:absolute;left:15%;top:7%;width:82%;aspect-ratio:1;border-radius:47% 55% 43% 60%;background:radial-gradient(ellipse,#211d19a6,#25211b66 32%,#231e1730 53%,transparent 72%);animation:zgToyFireSmoke 4.7s ease-out var(--smoke-delay,0s) infinite;z-index:2}
+.zg-toy-edge-fire .zg-toy-fire-spark{z-index:3;animation-duration:2.6s}
+@keyframes zgToyEdgeGlow{from{opacity:.55}to{opacity:.9}}
+@media(prefers-reduced-motion:reduce){.zg-toy-house-flame::before,.zg-toy-edge-flame::before,.zg-toy-edge-fire::before,.zg-toy-house-smoke-puff,.zg-toy-edge-smoke,.zg-toy-fire-spark{animation:none}.zg-toy-edge-smoke{opacity:.25;transform:translate(15%,-15%)}.zg-toy-fire-spark{display:none}}
+
+/* Short diegetic reactions over the straw figures during the meadow entrance. */
+.zg-toy-panic-line{position:absolute;z-index:24;pointer-events:none;transform:translate(-50%,calc(-100% - 50px));max-width:190px;padding:6px 12px;color:#e6d6b4;background:radial-gradient(ellipse,rgba(24,19,14,.94) 45%,rgba(24,19,14,0) 75%);font:clamp(15px,1.1vw,23px) Georgia,serif;text-align:center;text-shadow:0 2px 3px #000;animation:zg-toy-panic-in .35s ease-out both}
+.zg-toy-panic-line.is-battle-cry{max-width:245px;line-height:1.35;padding:10px 18px;color:#e5d7c1;background:radial-gradient(ellipse,#16110de8 20%,#201711a6 55%,transparent 75%);font-size:clamp(15px,1vw,19px);transform:translate(-50%,calc(-100% - var(--zg-cry-gap,50px)));animation:zgToyBattleCry 2.8s ease both}
+.zg-toy-panic-line.is-battle-cry[data-kind=grief]{color:#e8c5b5}
+@keyframes zgToyBattleCry{0%{opacity:0}10%,79%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.zg-toy-panic-line.is-battle-cry{animation:none}}
+.zg-toy-stage .zg-toy-stage-token.is-startled{animation:zg-toy-startled .65s ease-out both}
+.zg-toy-stage .zg-toy-stage-token[data-status=fallen].is-raisable{pointer-events:auto;opacity:.7;filter:none;cursor:pointer}
+.zg-toy-stage .zg-toy-stage-token[data-status=fallen].is-raisable.is-targetable{box-shadow:0 0 12px #8665ad}
+.zg-toy-stage .zg-toy-stage-token[data-status=fallen].is-raised{opacity:0;pointer-events:none}
+.zg-toy-stage .zg-toy-stage-token.is-being-raised{transition:none;filter:sepia(.3) hue-rotate(215deg);box-shadow:0 0 16px #8e63ad65}
+.zg-toy-rising-spirit{position:absolute;z-index:6;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;isolation:isolate}
+.zg-toy-rising-spirit>.zg-toy-figure{border:1px solid #9879ac;box-sizing:border-box;box-shadow:0 0 17px #86629b65,0 4px 10px #0008;transform-origin:50% 85%;will-change:transform,opacity}
+.zg-toy-rising-wisp{position:absolute;z-index:-1;left:40%;bottom:8%;width:20%;height:70%;border-radius:65% 35% 50% 50%;background:linear-gradient(transparent,#ac87c25c,transparent);pointer-events:none}
+@keyframes zg-toy-panic-in{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@keyframes zg-toy-startled{0%,100%{translate:0 0}25%{translate:3px -2px}60%{translate:-2px 0}}
+@media(prefers-reduced-motion:reduce){.zg-toy-panic-line,.zg-toy-stage .zg-toy-stage-token.is-startled{animation:none}}
+
+/* Mounted art shares the knight portrait; this small separate row belongs to the mount HP. */
+.zg-toy-mount{position:absolute;left:50%;top:calc(100% + 4px);width:max-content;transform:translateX(-50%);pointer-events:none;z-index:8}
+.zg-toy-mount-health{display:flex;gap:2px;padding:2px 4px;background:#17120cde;border:1px solid #8b70444f;border-radius:8px;box-shadow:0 2px 3px #0006}
+.zg-toy-stage-token.is-mounted .zg-toy-token-statuses{bottom:-51px}
+.zg-toy-mount-health .zg-toy-heart{display:block;flex:0 0 14px;width:14px;height:15px;background:url('assets/stories/esteros/toy-health-v2/red-whole.png') center/contain no-repeat}
+.zg-toy-mount-health .is-empty{opacity:.2;filter:grayscale(1)}
+.zg-toy-mount.is-hit{animation:zgToyMountHit .23s ease-out}
+@keyframes zgToyMountHit{30%{transform:translateX(-50%) translate(-4px,1px);filter:brightness(1.5)}70%{transform:translateX(-50%) translate(2px,0)}}
+/* Textured linen standards remain static at rest; only the cast animates. */
+.zg-toy-inspire-banner{position:absolute;left:78%;top:-39%;width:52%;height:104%;pointer-events:none;z-index:7;filter:drop-shadow(1px 2px 1px #0009)}
+.zg-toy-inspire-banner[data-commander=true]{left:76%;top:-52%;width:65%;height:125%}
+.zg-toy-inspire-banner img{display:block;width:100%;height:100%;object-fit:contain;object-position:left bottom;user-select:none;-webkit-user-drag:none}
+.zg-toy-stage-token.is-inspired-cast .zg-toy-inspire-banner{animation:zgToyStandardRise 1.05s ease-out both}
+.zg-toy-stage-token.is-inspired-cast>.zg-toy-figure{animation:zgToyInspiredWarmth 1.05s ease-out both}
+.zg-toy-inspire-wave{position:absolute;z-index:4;pointer-events:none;border:1px solid #d8b570;border-radius:50%;box-shadow:0 0 10px #d9ae4630,inset 0 0 9px #d9ae4615;opacity:0}
+.zg-toy-inspire-mote{position:absolute;z-index:10;pointer-events:none;width:4px;height:7px;border-radius:65% 35% 55% 45%;background:#f4dba1;box-shadow:0 0 6px #d6a74b;opacity:0}
+@keyframes zgToyStandardRise{0%{opacity:0;translate:0 10px;clip-path:inset(80% 0 0)}35%{opacity:1;translate:0 -3px;clip-path:inset(0)}100%{opacity:1;translate:0 0;clip-path:inset(0)}}
+@keyframes zgToyInspiredWarmth{0%,100%{filter:none}45%{filter:brightness(1.18) drop-shadow(0 0 5px #e2be7680)}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-token.is-inspired-cast .zg-toy-inspire-banner,.zg-toy-stage-token.is-inspired-cast>.zg-toy-figure{animation:none}}
+.zg-toy-stage .zg-toy-house.is-barricade .zg-toy-house-art,.zg-toy-stage .zg-toy-house.is-barricade .zg-toy-house-ruin{object-fit:contain}
+.zg-toy-sweep{position:absolute;width:180px;height:180px;border:2px solid transparent;border-top-color:#d5bc85;border-right-color:#a58a54;border-radius:50%;pointer-events:none;z-index:7;box-shadow:0 -3px 9px #d1ad5830}
+.zg-toy-charge-echo{position:absolute;width:var(--echo-size,60px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:5;opacity:0;filter:sepia(.3) saturate(.6);transform:translate(-50%,-50%)}
+.zg-toy-charge-echo .zg-toy-figure{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.zg-toy-stage.is-cinematic-finale .zg-toy-stage-controls{pointer-events:none}
+.zg-toy-stage.is-cinematic-finale .zg-toy-stage-token{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.zg-toy-mount.is-hit,.zg-toy-inspire-banner i{animation:none}.zg-toy-charge-echo{display:none}}
+.zg-toy-stage.is-cinematic-finale .zg-toy-stage-progress,.zg-toy-stage.is-cinematic-finale .zg-toy-stage-hope-regen,.zg-toy-stage.is-cinematic-finale .zg-toy-stage-exit{display:none}
+
+/* Keep the field scale: lift overlapping tokens above the noninteractive heading. */
+.zg-toy-stage-tokens{z-index:6}
+.zg-toy-stage-unit-stats[data-team=wizard] .zg-toy-stat-health img{filter:hue-rotate(265deg) saturate(.65) brightness(.85)}
+.zg-toy-edge-fire{opacity:.55}
+.zg-toy-edge-fire:nth-child(3n){opacity:.36}
+.zg-toy-edge-flame::before{filter:saturate(.65);mix-blend-mode:screen}
+
+.zg-toy-stage .zg-toy-skill-shortcut{position:absolute;z-index:5;left:9px;top:9px;display:grid;place-items:center;min-width:20px;height:21px;padding:0 4px;border:1px solid #ab8a5055;border-radius:4px;background:#18130ce6;color:#d9bd88;font:13px/1 Georgia,serif;pointer-events:none;box-shadow:0 1px 4px #0006}
+
+/* Props stay below every unit, including while targeted or selected. */
+.zg-toy-stage .zg-toy-stage-token.zg-toy-house{z-index:1!important}
+
+/* Persistent fire survives the short impact/collapse presentation. */
+.zg-toy-sustained-fire{position:absolute;inset:0;pointer-events:none;z-index:3;isolation:isolate}
+.zg-toy-stage-token:not(.zg-toy-house)>.zg-toy-sustained-fire{border-radius:50%;overflow:hidden;opacity:.8}
+.zg-toy-sustained-fire>.zg-toy-house-flame{transform:translate(-50%,-85%)}
+.zg-toy-house.is-burning>.zg-toy-sustained-fire{visibility:hidden}
+.zg-toy-house[data-status="ruined"]>.zg-toy-sustained-fire{inset:28% 4% -3%;opacity:.85}
+/* Hope belongs to the scene title; the player's objective stays opposite. */
+.zg-toy-stage-header{justify-content:space-between;align-items:flex-start}
+.zg-toy-stage .zg-toy-stage-hope{position:static;margin:6px 0 0;align-items:flex-start;gap:7px;font-size:14px}
+.zg-toy-stage .zg-toy-stage-hope-count{font-size:18px}
+.zg-toy-stage .zg-toy-stage-embers{gap:7px}
+.zg-toy-stage .zg-toy-stage-embers .zg-toy-stat-icon{width:34px;height:34px}
+.zg-toy-stage .zg-toy-stage-objective{margin:8px 130px 0 24px;align-items:flex-end;text-align:right;max-width:310px;font-size:16px;line-height:1.35}
+.zg-toy-stage .zg-toy-stage-progress{font-size:13px}
+.zg-toy-stage-embers i.is-consuming{opacity:.12;filter:brightness(2);transition:opacity .14s}
+.zg-toy-hope-flight{position:absolute;z-index:12;pointer-events:none;filter:drop-shadow(0 0 7px #ffe5aa)}
+.zg-toy-hope-flight .zg-toy-stat-icon{width:25px;height:31px}
+.zg-toy-hope-flight-trail{position:absolute;z-index:11;width:4px;height:6px;border-radius:50%;background:#fff0bf;box-shadow:0 0 6px #f8d07a;pointer-events:none;transform:translate(-50%,-50%)}
+.zg-toy-stage-token.is-hope-absorbing{filter:brightness(1.65) drop-shadow(0 0 12px #ffe8b9)}
+.zg-toy-last-hope-shield{position:absolute;z-index:13;pointer-events:none;aspect-ratio:100/116;filter:drop-shadow(0 0 9px #fff7dd)}
+.zg-toy-last-hope-shield svg{width:100%;height:100%;overflow:visible}
+.zg-toy-last-hope-shield path{fill:#ffffed55;stroke:#fffdf0;stroke-width:3;stroke-linejoin:round}
+@media(max-width:700px){.zg-toy-stage .zg-toy-stage-objective{font-size:13px;margin:48px 0 0 12px;max-width:44%}.zg-toy-stage .zg-toy-stage-hope{font-size:12px}.zg-toy-stage .zg-toy-stage-embers{gap:4px}.zg-toy-stage .zg-toy-stage-embers .zg-toy-stat-icon{width:27px;height:29px}.zg-toy-stage .zg-toy-stage-progress{font-size:11px}}
+@media(max-width:500px){.zg-toy-stage .zg-toy-stage-hope{font-size:10px;gap:5px}.zg-toy-stage .zg-toy-stage-hope-count{font-size:14px}.zg-toy-stage .zg-toy-stage-embers{gap:3px}.zg-toy-stage .zg-toy-stage-embers .zg-toy-stat-icon{width:22px;height:25px}.zg-toy-stage .zg-toy-stage-objective{font-size:11px;margin-top:42px}.zg-toy-stage .zg-toy-stage-hope-regen{font-size:9px}}
+/* Action hints never change the battle/footer geometry. Full rules stay in the popover. */
+.zg-toy-stage .zg-toy-stage-hint,.zg-toy-stage .zg-toy-stage-hint:empty{display:block;flex:none;min-height:4.2em;height:4.2em;max-height:4.2em;overflow:auto;scrollbar-width:thin}
+.zg-toy-stage .zg-toy-stage-controls{min-height:0}
+.zg-toy-sustained-fire>.zg-toy-house-smoke-puff{top:25%;animation-duration:3.2s;pointer-events:none}
+.zg-toy-house .zg-toy-house-smoke-puff{animation-name:zgToyChimneySmoke;animation-duration:5.4s;animation-timing-function:linear}
+.zg-toy-house>.zg-toy-sustained-fire>.zg-toy-house-smoke-puff{top:22%;z-index:4;background:radial-gradient(ellipse,#898279b3 0%,#645e5599 25%,#403b345e 48%,transparent 72%)}
+@keyframes zgToyChimneySmoke{0%{opacity:0;transform:translate(-8%,15%) scale(.5)}15%{opacity:.74;transform:translate(-4%,-35%) scale(.85)}50%{opacity:.6;transform:translate(6%,-145%) scale(1.45)}78%{opacity:.32;transform:translate(12%,-235%) scale(1.9)}100%{opacity:0;transform:translate(18%,-320%) scale(2.35)}}
+.zg-toy-sustained-fire>.zg-toy-fire-spark{width:3px;height:3px;animation-duration:2.3s;pointer-events:none}
+[data-fire-kind=hellfire]>.zg-toy-house-flame{filter:hue-rotate(235deg) saturate(.8) brightness(1.1)}
+[data-fire-kind=hellfire]>.zg-toy-house-fire-glow{background:radial-gradient(ellipse,#ae63d968,#64329225 45%,transparent 70%)}
+[data-fire-kind=hellfire]>.zg-toy-fire-spark{background:#d4adf1;box-shadow:0 0 4px #a971d4}
+.zg-toy-stage.is-busy .zg-toy-sustained-fire{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.zg-toy-sustained-fire>.zg-toy-house-smoke-puff{opacity:.3;transform:translateY(-20%)}.zg-toy-sustained-fire>.zg-toy-fire-spark{display:none}}
+
+/* Only the last hope breathes, using opacity on a small static halo, never an animated filter. */
+.zg-toy-stage-embers i.is-lit:not(.is-consuming){filter:none}
+.zg-toy-stage-hope[data-last-hope=true] .zg-toy-stage-embers i.is-lit:not(.is-consuming){position:relative;isolation:isolate}
+.zg-toy-stage-hope[data-last-hope=true] .zg-toy-stage-embers i.is-lit:not(.is-consuming)::before{content:'';position:absolute;inset:-9px;z-index:-1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#ffe8ae85, #e5bd643d 35%,transparent 70%);opacity:.35;animation:zgToyHopeHalo 2.4s ease-in-out infinite}
+@keyframes zgToyHopeHalo{0%,100%{opacity:.2}50%{opacity:.8}}
+.zg-toy-stage:not(.is-cinematic-finale)[data-mode]:not([data-mode=""]) .zg-toy-stage-embers i::before,.zg-toy-stage.is-busy:not(.is-cinematic-finale) .zg-toy-stage-embers i::before{animation:none!important;opacity:.3}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-hope[data-last-hope=true] .zg-toy-stage-embers i.is-lit:not(.is-consuming)::before{animation:none!important;opacity:.5}}
+
+@media(prefers-reduced-motion:reduce){.zg-toy-house .zg-toy-house-smoke-puff{animation:none;opacity:.35;transform:translateY(-65%) scale(1.3)}}
+
+/* Short, cast-only tier-three effects; the targeting circle is static. */
+.zg-toy-stage-destination[data-mode=area]{border:3px solid #c19adb;background:#a36bc426;box-shadow:none;border-radius:50%;animation:none;pointer-events:none}
+.zg-toy-stage-destination[data-mode=area][data-valid=false]{border-color:#bb6d58;background:#aa513820}
+.zg-toy-stage-token.is-area-target{outline:3px solid #e4c5ff;outline-offset:3px}
+.zg-toy-area-impact{position:absolute;z-index:44;pointer-events:none;border:3px solid #bd85de;background:radial-gradient(ellipse,transparent 45%,#ae6ac94d);border-radius:50%;transform:translate(-50%,-50%)}
+.zg-toy-area-impact[data-team=knight]{border-color:#e7cf92;background:radial-gradient(ellipse,transparent 45%,#d1a55f55)}
+.zg-toy-catapult-stone{position:absolute;left:0;top:0;z-index:45;pointer-events:none;object-fit:contain;transform-origin:0 0;will-change:transform}
+.zg-toy-stage-field.is-catapult-shaking{will-change:transform}
+.zg-toy-catapult-impact{position:absolute;z-index:45;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse,#fff5ce 0%,#ffd37ac2 12%,#ef7b3870 36%,#c65a2020 58%,transparent 72%);will-change:transform,opacity}
+.zg-toy-upgrade-emblem{display:grid;place-items:center;height:140px;font-size:76px;color:#c9a3dd;background:radial-gradient(ellipse,#714b5b44,transparent 65%);flex-shrink:0}
+.zg-toy-upgrades[data-role=knight] .zg-toy-upgrade-emblem{color:#edcc80}
+
+.zg-toy-stage-destination[data-mode=area]::before,.zg-toy-stage-destination[data-mode=area]::after{content:none}
+.zg-toy-stage[data-selected-team=knight] .zg-toy-stage-destination[data-mode=area][data-valid=true]{border-color:#edcc8c;background:#dcb86820}
+
+.zg-toy-stage-controls.has-extra-skills .zg-toy-stage-skills::-webkit-scrollbar{display:none;width:0;height:0}
+
+.zg-toy-finale-black{position:absolute;inset:0;background:#000;z-index:10000;opacity:0;pointer-events:auto}
+.zg-toy-finale-black.is-fading{animation:zgToyFinalBlack .7s ease-out forwards}
+@keyframes zgToyFinalBlack{to{opacity:1}}
+.is-auto-dialogue .zg-card-dialogue-layer{pointer-events:none}
+.is-auto-dialogue .zg-story-dialogue button{visibility:hidden}
+
+.zg-toy-finale-start{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);max-width:calc(100% - 48px);box-sizing:border-box;padding:16px 24px;border-radius:12px;z-index:9999;display:grid;place-content:center;justify-items:center;gap:16px;background:#080705d9;color:#e8d2a8;font:20px Georgia,serif}
+.zg-toy-finale-start p{margin:0}.zg-toy-finale-start button{padding:14px 24px;font:inherit;color:inherit;background:#29251a;border:1px solid #a38a58;border-radius:8px;cursor:pointer}
+
+/* The cinematic uses the full field; dialogue remains an overlay and never resizes it. */
+.zg-toy-stage.is-cinematic-finale>.zg-toy-stage-controls{display:none}
+.is-cinematic-finale.is-auto-dialogue .zg-story-dialogue{animation:zgToyFinaleLineIn .35s ease-out both}
+.is-cinematic-finale.is-finale-line-leaving .zg-story-dialogue{animation:zgToyFinaleLineOut .18s ease-in both}
+@keyframes zgToyFinaleLineIn{from{opacity:0}to{opacity:1}}
+@keyframes zgToyFinaleLineOut{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){.is-cinematic-finale.is-auto-dialogue .zg-story-dialogue{animation:none}}
+
+/* The crown strike releases the army's souls; the player's next spell ends the film. */
+.zg-toy-finale-energy{position:absolute;inset:0;z-index:14;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.zg-toy-finale-strands{position:absolute;width:100%;height:100%;inset:0;overflow:visible;filter:drop-shadow(0 0 7px #fff1d4)}
+.zg-toy-finale-strands path{stroke:#fff9ed;stroke-linecap:round;opacity:.82}
+.has-finale-film .zg-toy-charge-echo{filter:brightness(2.1) saturate(.25);box-shadow:0 0 20px #fff1d480}
+.has-finale-film .zg-toy-stage-token.is-final-charge{box-shadow:0 0 8px #fff,0 0 28px #fff3d7;filter:brightness(1.55)}
+.zg-toy-finale-soul{position:absolute;width:var(--soul-size,8px);height:calc(var(--soul-size,8px)*2.7);border-radius:60% 40% 70% 30%;background:radial-gradient(ellipse at 45% 25%,#fff 0%,#eac9ff 15%,#b569ef 40%,#6516c400 75%);box-shadow:0 0 12px #c880ff,0 0 28px #8f35eab3;transform:translate(-50%,-50%)}
+.zg-toy-finale-soul::after{content:"";position:absolute;top:60%;left:35%;width:35%;height:300%;border-radius:50%;background:linear-gradient(#c481f9aa,#682bc100);transform:rotate(14deg);transform-origin:top}
+.zg-toy-stage-token.is-crown-broken{box-shadow:0 0 24px #ad68df75}
+.zg-toy-stage-token.is-soul-destroyed{animation:zgToySoulShatter var(--soul-shatter-ms,850ms) ease-out forwards;pointer-events:none!important}
+@keyframes zgToySoulShatter{0%{filter:brightness(2.8) drop-shadow(0 0 20px #c58aff);opacity:1}45%{filter:brightness(1.7) blur(2px);opacity:.65}100%{transform:translate(-50%,-50%) scale(.65);filter:blur(8px);opacity:0;visibility:hidden}}
+.zg-toy-stage-token.is-ready-again{box-shadow:0 0 0 1px #fff4db88,0 0 16px #fff4db44}
+.zg-toy-finale-response{position:absolute;z-index:65;bottom:6%;left:50%;transform:translateX(-50%);width:min(900px,90%);text-align:center;font:clamp(18px,1.7vw,26px)/1.5 Georgia,serif;color:#f0dfc1;text-shadow:0 2px 5px #000,0 0 14px #000}
+.zg-toy-finale-response>strong{color:#c395ef;font-size:.85em;font-weight:normal;letter-spacing:.04em}
+.zg-toy-finale-response p{margin:.45em 0 .8em}
+.zg-toy-finale-response-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.zg-toy-finale-response button{max-width:100%;padding:12px 20px;border:1px solid #a183b2;border-radius:8px;background:#17101bdd;color:#eddcf7;box-shadow:0 3px 18px #0008;font:inherit;font-size:.8em;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.zg-toy-finale-response button:hover,.zg-toy-finale-response button:focus-visible{border-color:#e0b9ff;box-shadow:0 0 20px #a75ce955;outline:2px solid #c395ef;outline-offset:3px}
+.zg-toy-finale-response .zg-toy-finale-cast{padding:16px 34px;border-color:#c189ed;background:linear-gradient(135deg,#331d43f2,#1d1129f2);box-shadow:0 0 26px #8d3ac242}
+.zg-toy-finale-rupture-core{position:absolute;width:48px;height:48px;border-radius:50%;opacity:0;background:radial-gradient(#fff 0%,#eed5ff 12%,#c480ff 28%,#8743d88c 45%,#5621a000 72%);box-shadow:0 0 30px #ae62f0;transform:translate(-50%,-50%)}
+.zg-toy-finale-shockwave{position:absolute;border:3px solid #ebcaff;border-radius:50%;box-sizing:border-box;opacity:0;background:radial-gradient(transparent 58%,#9d48ef08 62%,#c58fff44 68%,#fff2ff99 70%,#9c43e822 71%,transparent 74%);box-shadow:inset 0 0 32px #b96df5,0 0 40px #c486ff;transform:translate(-50%,-50%) scale(.01)}
+.zg-toy-stage-token.is-soul-ruptured{filter:grayscale(.6) drop-shadow(0 0 18px #c88aff);pointer-events:none!important}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage-token.is-soul-destroyed{animation:none;opacity:0;visibility:hidden}.zg-toy-finale-strands,.zg-toy-finale-soul::after{display:none}.zg-toy-finale-shockwave{box-shadow:none}}
+
+.is-effects-paused *,.is-effects-paused *::before,.is-effects-paused *::after{animation-play-state:paused!important}
+.is-effects-preview .zg-toy-stage-tools{display:none}
+
+/* Authored A3 / B1 preview; the story keeps its current take until approved. */
+.is-concept-effects .zg-toy-finale-strands{filter:drop-shadow(0 0 3px #fff4de) drop-shadow(0 0 10px #e9d3ab88)}
+.is-concept-effects .zg-toy-finale-strands path{stroke-width:1.25;opacity:.8}
+.is-concept-effects .zg-toy-finale-strands path:first-child{stroke-width:2.4;opacity:1}
+.zg-toy-soul-trails{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #8d3bd9)}
+.zg-toy-soul-trails path{stroke:#a762dd;stroke-width:3.5;opacity:.42;stroke-linecap:round;stroke-linejoin:round}
+.zg-toy-finale-soul.is-ragged-soul{width:calc(var(--soul-size)*1.25);height:calc(var(--soul-size)*1.65);border-radius:37% 63% 42% 58% / 61% 38% 62% 39%;background:radial-gradient(ellipse at 52% 65%,#f6dcff 0%,#d5a4ef 8%,#a45fd9 24%,#6931acbb 48%,#30114b00 74%);box-shadow:0 0 9px #a461e2aa,0 0 19px #60239588}
+.zg-toy-finale-soul.is-ragged-soul::after{top:-90%;left:0;width:100%;height:145%;background:linear-gradient(0deg,#a666d4aa,#622ca855 45%,transparent);clip-path:polygon(13% 100%,0 57%,29% 66%,12% 13%,40% 39%,57% 0,69% 45%,94% 24%,81% 76%,100% 93%);transform:rotate(-12deg);filter:blur(1px)}
+.zg-toy-finale-energy.is-smoke-wave{mix-blend-mode:normal;z-index:18}
+.zg-toy-rupture-smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.zg-toy-soul-trails{display:none}}
+
+.zg-toy-crown-fragment{position:absolute;width:18px;height:24px;overflow:visible;filter:drop-shadow(0 0 4px #bfa0cf);transform:translate(-50%,-50%)}
+.zg-toy-crown-fragment path{fill:#b79a69;stroke:#f0dbad;stroke-width:.7}
+
+/* Painted veils and released figures: preview only, driven by the shared clock. */
+.zg-toy-finale-energy.is-soul-release{mix-blend-mode:normal}
+.zg-toy-freed-soul{position:absolute;width:var(--released-soul-width,90px);height:var(--released-soul-width,90px);mix-blend-mode:screen;filter:blur(.85px) drop-shadow(0 0 5px #cfabef99) drop-shadow(0 0 12px #a56bd74d);transform-origin:50% 82%;pointer-events:none}
+.zg-toy-stage-token.is-soul-freed{animation:none!important;transition:none!important;pointer-events:none!important}
+.zg-toy-soul-impact{position:absolute;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,#fff0ffcc 0%,#d6a6f699 15%,#ae66d64d 36%,transparent 68%);mix-blend-mode:screen;pointer-events:none}
+.zg-toy-stage-token[data-soul-released="true"]{display:none!important}
+@media(prefers-reduced-motion:reduce){.zg-toy-freed-soul{display:none}.zg-toy-stage-token.is-soul-freed{animation:none;opacity:0;visibility:hidden}}
+
+/* Overlay the finale controls so opening and dismissing them never resize the field. */
+.zg-toy-stage.is-cinematic-finale>.zg-toy-stage-controls{position:absolute;inset:auto 0 0}
+.zg-toy-stage.is-cinematic-finale.is-final-player-turn>.zg-toy-stage-controls{display:grid;pointer-events:auto;z-index:21;animation:zgToyFinalControlsReveal 1s cubic-bezier(.22,0,.25,1) both}
+.zg-toy-stage.is-final-player-turn .zg-toy-turn-area{visibility:hidden;pointer-events:none}
+.zg-toy-stage.is-cinematic-finale.is-final-player-turn .zg-toy-stage-token[data-entity=knight]{pointer-events:auto;cursor:crosshair}
+.zg-toy-stage.is-final-player-turn .zg-toy-stage-skill[data-action=soul-rupture]{box-shadow:0 0 18px #b575ed55;border-color:#b68bd6}
+.zg-toy-stage.is-final-player-turn .zg-toy-stage-skill[data-action=soul-rupture][aria-pressed=true]{border-color:#ebd3ff;box-shadow:0 0 0 2px #c69bea,0 0 28px #a75cdd88}
+.zg-toy-gather-mote{position:absolute;border-radius:50%;background:#fffff5;box-shadow:0 0 3px #fff,0 0 var(--mote-glow,12px) #fff2ca99;pointer-events:none}.zg-toy-gather-mote.is-wisp{background:linear-gradient(transparent,#fffef4 40%,#fffef4 65%,transparent);box-shadow:0 0 8px #fff2d588}.zg-toy-gather-mote.is-flare{box-shadow:0 0 4px 1px #fff9e9,0 0 18px #fff1bf88}
+.zg-toy-stage-token.is-preparing-strike{filter:brightness(1.18);box-shadow:0 0 16px #fff4d975}
+
+.zg-toy-spear-light{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zg-toy-hope-impact-flash{position:absolute;inset:0;mix-blend-mode:screen}.zg-toy-hope-impact-fracture{position:absolute;width:clamp(120px,17vw,240px);height:clamp(120px,17vw,240px);background:conic-gradient(from 13deg,transparent 0deg 7deg,#fff9e5 8deg 10deg,transparent 11deg 72deg,#fff 73deg 75deg,transparent 76deg 163deg,#fff4d9 164deg 166deg,transparent 167deg 229deg,#fff 230deg 232deg,transparent 233deg 309deg,#fffae8 310deg 312deg,transparent 313deg);mask-image:radial-gradient(circle,#000 0 25%,transparent 69%);filter:drop-shadow(0 0 7px #fff0c4);mix-blend-mode:screen}
+
+.zg-toy-soul-flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;filter:blur(.65px) drop-shadow(0 0 5px #bc89e6aa)}
+
+/* Finale embers stay in screen space above art, below dialogue and loading curtains. */
+.zg-toy-bottom-fire.is-finale-embers{height:100%;z-index:36;transition:opacity .8s}
+.is-finale-embers .zg-toy-bottom-spark{width:var(--ember-size,4px);height:calc(var(--ember-size,4px)*1.6);background:#ffe3a3;box-shadow:0 0 5px #ffdc92,0 0 13px #f48232aa;animation-name:zgToyFinalEmber}
+.is-finale-embers .zg-toy-bottom-spark:nth-child(3n){width:4px;height:8px;filter:blur(.45px)}
+@keyframes zgToyFinalEmber{0%{opacity:0;transform:translate(0,0) scale(.7)}9%{opacity:var(--ember-brightness,.85)}32%{opacity:var(--ember-brightness,.85);transform:translate(var(--ember-sway,8px),calc(-.32 * var(--ember-height,250px))) scale(.8)}65%{opacity:.38;transform:translate(calc(var(--spark-drift,20px) * .65),calc(-.65 * var(--ember-height,250px))) scale(.5)}94%,100%{opacity:0;transform:translate(var(--spark-drift,20px),calc(-1 * var(--ember-height,250px))) scale(.2)}}
+.zg-toy-stage[data-film-shot="ending"]>.is-finale-embers{opacity:0}
+.film-hidden>.is-finale-embers,.film-hidden>.is-finale-embers::before,.film-hidden>.is-finale-embers i{animation-play-state:paused}
+
+.zg-toy-bottom-fire.is-finale-embers::before{inset:auto 0 0;height:34%;background:radial-gradient(ellipse at 24% 125%,#ed84296b,transparent 61%),radial-gradient(ellipse at 77% 130%,#e467315e,transparent 64%)}
+
+@keyframes zgToyFinalControlsReveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zg-toy-stage.is-cinematic-finale.is-final-player-turn>.zg-toy-stage-controls{animation:none}}
+
+/* Remove the overlay completely once the player confirms the spell target. */
+.zg-toy-stage.is-cinematic-finale.is-final-controls-dismissed>.zg-toy-stage-controls{display:none}

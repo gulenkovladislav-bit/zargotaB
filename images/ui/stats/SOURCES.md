@@ -1,9 +1,16 @@
-# Character-sheet combat stat icons
+# Character stat icons
 
-Generated with OpenAI ImageGen on 2026-08-04 for Zargota.
+The December 2026 set uses the approved “Знак кистью” oil-painted silhouettes. The ten 256 × 256 RGBA PNGs are shared by character sheets and the bestiary. The painted masters were exported with their dark presentation ground removed.
 
-- `armor.png`: bright cool-silver tower shield, intentionally distinct from the red HP heart.
-- `speed.png`: forward-leaning winged leather boot with restrained motion streaks.
-- `initiative.png`: raised pale-steel dueling sword crossing a compact gold spark.
-
-All assets use the project's realistic dark medieval-fantasy UI style. They were generated without text or enclosing frames against `#ff00ff`, converted to transparent RGBA, and resized to 256×256.
+| Asset | Motif |
+| --- | --- |
+| hp | Red heart, two curved strokes |
+| armor | Faceted silver shield |
+| speed | Two sage chevrons |
+| initiative | Amber lightning in a broken ring |
+| str | Red fist, including all four knuckles |
+| dex | Green hand catching a feather |
+| con | Ochre oak leaf |
+| int | Open blue book |
+| per | Pale blue eye |
+| cha | Plum theatre mask |

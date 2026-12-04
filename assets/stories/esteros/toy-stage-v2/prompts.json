@@ -1,0 +1,33 @@
+[
+  {
+    "key": "meadow",
+    "args": {
+      "referenced_image_paths": [
+        "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-stage-v1/base.png",
+        "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-stage-v1/approved-figures.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Use case precise-object-edit. Production game background, wide landscape 3:2. Image1 is locked edit target: preserve the exact orthographic top-down camera, frayed rectangular burlap cloth almost filling the frame, patched corners, narrow wooden table/bed edge, cropped wooden spoon and bowl at far left, loose straw at far right, warm low firelight from left. Image2 is STYLE reference for painting on coarse cloth, ignore its characters, tokens, cards and interface. Change ONLY the blank central cloth surface of image1: add an evocative but restrained hand-painted meadow map in soot, earth ochre and dull green natural pigments. Broad open central clearing with subtle worn grass marks, a small irregular dirt path sweeping toward left edge, woodland and tiny meadow flowers restricted to far upper and right perimeter, small distant windmill as handpainted flat miniature motif near upper edge. Sparse faded stitches/cloth visible through all painted landscape. All marks look absorbed into coarse burlap fibers, not a real landscape/window. Playable central 75% remains spacious, visually quiet with organic faint terrain. NO grid, NO cells, NO lines dividing regions, NO pieces, NO tokens, NO characters, NO interface or text, NO horizon/perspective. Preserve household context only at very thinnest border as in image1. Rich painterly dark folk fantasy, not cartoon, no bright glow. Return background only."
+    }
+  },
+  {
+    "key": "knight",
+    "args": {
+      "referenced_image_paths": [
+        "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-stage-v1/approved-figures.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Use case stylized-concept. Production portrait art for circular token and larger selected portrait in a dark folk-fantasy tabletop game. Reference image is material and artstyle guide: central straw knight and lower-left portrait. Generate ONE square, tightly composed portrait of that handmade straw KNIGHT toy, bust and shoulders, entirely woven straw, twine, small rough wood pieces. Noble silent intimidating silhouette, face is a dark narrow slit beneath simple bundled straw helmet, recognizable crownlike rough straw crest, a little worn wooden shield partly visible and toy wooden sword edge. No living human face, no skin, no metal armor, no cloak or cape. Handcrafted poor family's toy, simple but compelling. Warm restrained firelight from upper left, almost black warm brown vignette background, painterly realism with fine fibers, cinematic somber mood. Subject centered and fills square; head has safe top margin, suitable round crop. Match reference knight identity rather than redesign as human. No frame, no text, no labels, no button, no watermark."
+    }
+  },
+  {
+    "key": "wizard",
+    "args": {
+      "referenced_image_paths": [
+        "/Users/merkov/Documents/GitHub/zargotaB/assets/stories/esteros/toy-stage-v1/approved-figures.png"
+      ],
+      "transparent_background": false,
+      "prompt": "Use case stylized-concept. Production square portrait for a circular token and larger selected portrait of the dark sorcerer opponent in a folk horror straw-toy game. Reference image guides materials and painterly artstyle, but create a new distinct sinister DARK-CROWNED straw wizard. Entirely handmade toy from soot-blackened straw, thin twine, rough splintered wood. A deliberately fashioned crooked BLACK crown of narrow charred wooden points tied to its head; crown is clearly recognizable and separable, important story motif. Tall narrow head, ominous empty shadow where face would be, few faint ember-colored fibers, no actual glowing laser eyes. Angular shoulders, simple twine torso, small branching twig staff at edge. NO human skin, NO literal human skull, NO fabric robes or cloak, NO purple, NO metal armor. Still clearly a poor family's straw figurine, just uglier more frightening and dark than the noble knight. Centered bust filling square, safe crown top margin for circular crop. Muted warm side firelight against almost-black brown background; painterly realism, fine tactile fibers, restrained dread. No frame, no UI, no text, no watermark."
+    }
+  }
+]

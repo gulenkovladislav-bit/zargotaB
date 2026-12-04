@@ -1,0 +1,48 @@
+{
+  "mode": "built-in image_gen",
+  "status": "author-requested local visual test; not canonical futures or live character data",
+  "date": "2026-12-04",
+  "reference": "assets/stories/portraits/Portraits/ChatGPT Image 9 сент. 2026 г., 21_32_14 (1).png",
+  "sources": [
+    {
+      "key": "01",
+      "path": "/Users/merkov/.codex/generated_images/01a23df0-8e02-77a2-95f9-fe0a881bdae6/exec-1c85972a-16e0-452a-9cfb-1034319fb448.png"
+    },
+    {
+      "key": "02",
+      "path": "/Users/merkov/.codex/generated_images/01a23df0-8e02-77a2-95f9-fe0a881bdae6/exec-2c6a1ab1-f460-4db6-b923-e6c82c1e9050.png"
+    },
+    {
+      "key": "03",
+      "path": "/Users/merkov/.codex/generated_images/01a23df0-8e02-77a2-95f9-fe0a881bdae6/exec-e312c4b9-185f-4023-9e4b-e088f15cf389.png"
+    }
+  ],
+  "prompts": {
+    "common": "Use case: illustration-story. Production artwork asset for a hidden possible-future vision in Zargota's character sheet, for the elf Lin'In. Attached portrait is her FACE/IDENTITY reference only. Preserve her long hair, pointed elf ears, slender face, reserved severe expression and dark modest clothing. This is a SYMBOLIC possible future, not a canonical event or exposition. Output a single independent full-bleed PORTRAIT painting, about 4:5 aspect ratio, no interface, lettering, titles, numbers, signature, frame, border, cutout or transparency. ALL PURE NEUTRAL GRAYSCALE: black, charcoal, silver, white only. The user's specific established art style is expressive visible OIL PAINT BRUSHSTROKES, bold broken painterly marks, scumbled paint, hand-painted dark fantasy, deliberately unfinished LOST EDGES, softly smeared facial details, gentle defocus and atmospheric veil obscuring precise information. Not photorealism, not smooth AI digital rendering, no crisp face or small legible objects. But strong readable large silhouette and coherent composition: blur is slight overall, detail is intentionally withheld through broad paint. The focal figure and motif occupy the central 65% so a reusable soft UI mask may crop margins. Background edges quiet and darker. No gore, injuries, horror faces, occult text, cartoon pointed witch hat, eroticisation, glowing colorful effects. Young elf fully clothed. No specific future is promised; visual metaphor only.",
+    "variants": [
+      {
+        "key": "01",
+        "desc": "truth",
+        "prompt": "A fragile young elf with Lin'In's silhouette, seen from behind and three-quarter side, stands in a dim old household room facing a TALL MISTED MIRROR. One hand rests close to the glass, her reflected outline is indistinct and incomplete, not a second clear person. A closed worn sketchbook on a low sill, a few broad smudges of black ink on pale paper barely discernible; these echo her obscured childhood drawings and uncertain memory. A slim slit of daylight grazes the mirror surface and the side of her hair. Her stance is quiet, confronting uncertainty. No flames, no pendant, no parents or family silhouettes, no explanatory flashback, no visible handwriting. There is a suggestion that an obscuring layer can be wiped away, but the mirror reveals NOTHING specific. Distinct large vertical mirror and figure silhouette, contemplative chiaroscuro."
+      },
+      {
+        "key": "02",
+        "desc": "witch",
+        "prompt": "Lin'In as a possible future sorceress stands in a shadowed grove, fully clothed in a worn dark long cloak, long loose hair. A loose, incomplete current of PALE GREY PAINT-LIKE THREADS gathers between her lowered hands and curls softly through the air; her fragile silhouette is still, the surroundings respond in an unruly way. Bare branching trees and mist behind her, roots implied by broad dark strokes. The composition evokes her magic strengthening when her convictions fracture, not a particular spell or known secret pact. No skulls, candles, cauldron, magic circles, runes, sharp stars, cosmic galaxy, costume pointy hat or diadem. Her face is distant, softened, not recognizable in fine detail. Strong centre silhouette and broad circling gesture, expressive brushwork. Neutral grayscale highlights only."
+      },
+      {
+        "key": "03",
+        "desc": "empress",
+        "prompt": "A speculative future Lin'In seated very still on a tall austere STONE THRONE, in a dark long high-necked robe. Her long hair frames an indistinct reserved face. A small plain silver-grey CIRCLET silhouette barely suggested at the brow, no ornate distinct crown artefact. Broad empty vaulted hall recedes into haze, no legible heraldry, no banners or symbols, no other people, no army. One high window sends muted white light across the throne's edge; the rest is broad charcoal oil-paint shadow. Quiet authority and isolation, not triumph or glamour. Preserve the elf's fragile physical presence rather than making her muscular or older. This is the author's suggested possible future, not an assertion of royal ancestry or an actual imperial office. Large vertical throne silhouette is readable through soft painterly haze; face and circlet details remain uncertain."
+      }
+    ]
+  },
+  "exportedAssets": [
+    "images/ui/character-lore/lin-in-visions-v1/01.webp",
+    "images/ui/character-lore/lin-in-visions-v1/02.webp",
+    "images/ui/character-lore/lin-in-visions-v1/03.webp"
+  ],
+  "recording": "docs/art-references/lin-in/path-visions-preview.webp",
+  "previewCommand": "node scripts/preview-linin-paths.cjs",
+  "previewUrl": "http://127.0.0.1:18805/"
+}

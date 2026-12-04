@@ -45,6 +45,7 @@
   return config?.replies?.[source.speaker]?.[source.event]?.[source.index]||null;
  }
  function dialogue(project,entry,host,api,finish){
+  const uk=()=>api.lang?api.lang==='uk':w.ZargotaI18n?.getLocale()==='uk',t=(ru,ua)=>uk()?ua:ru,local=(v,k)=>uk()&&v[k+'Uk']||v[k]||'';
   const skin=document.createElement('div');skin.className='zg-story-player open zg-card-dialogue-layer';host.appendChild(skin);
   const pane=document.createElement('section');pane.className='zg-story-dialogue';pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.setAttribute('aria-label',t('Разговор за столом','Розмова за столом'));skin.appendChild(pane);
   let node=entry,index=0,closed=false,steps=0,textTimer=0,revealText=null,editing=null;let livePosition=null;const visited=[];const acted=new Set(),musicPages=new Set(),pageMusicDone=new Set(),nodeMusicDone=new Set();
@@ -60,13 +61,15 @@
    }
    edit.refresh();fit();
   }
-  function stopText(){if(textTimer)clearInterval(textTimer);textTimer=0;}
+  let stopPageVoice=null,pageTransition=null,pageChanging=false;
+  function stopText(){stopPageVoice?.();stopPageVoice=null;if(textTimer)clearInterval(textTimer);textTimer=0;}
   function editModeChanged(e){if(e.target?.dataset?.cardEditDialogue!==undefined&&!pane.hidden){if(livePosition&&!api.textEditing?.enabled?.())returnLive();else draw();}}
-  function dispose(){finishEdit(false);stopText();api.stopMusicScope?.('dialogue');skin.remove();w.removeEventListener?.('resize',fit);host.removeEventListener?.('keydown',keydown,true);host.removeEventListener?.('change',editModeChanged);}
+  function dispose(){pageTransition?.cancel();pageTransition=null;pageChanging=false;finishEdit(false);stopText();api.stopMusicScope?.('dialogue');skin.remove();w.removeEventListener?.('resize',fit);host.removeEventListener?.('keydown',keydown,true);host.removeEventListener?.('change',editModeChanged);}
   function close(){if(closed)return;closed=true;finishNodeMusic();api.complete?.(node.id);dispose();finish();}
   function fit(){w.ZargotaStoryDialogueLayout?.fit(skin,pane,project,node);}
-  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(textTimer){revealText();return;}fn();};return b;}
+  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(pageChanging)return;if(textTimer){revealText();return;}fn();};return b;}
   function advance(){
+   if(api.automatic||pageChanging)return;
    if(closed||pane.hidden||editing)return;
    if(textTimer){revealText();return;}
    const buttons=Array.from(pane.querySelectorAll('.zg-story-answers button'));
@@ -75,6 +78,7 @@
    else buttons[0]?.focus({preventScroll:true});
   }
   function keydown(e){
+   if(api.automatic)return;
    if(closed||pane.hidden)return;
    if(e.target?.className==='zg-card-choice-pencil'||e.target?.closest?.('.zg-live-page-tools,[data-live-page-target]'))return;
    if(editing){if(e.key==='Escape'){e.preventDefault();finishEdit(true);skin.focus({preventScroll:true});}else if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();finishEdit(false);skin.focus({preventScroll:true});}e.stopPropagation();return;}
@@ -114,13 +118,21 @@
    finishEdit(false);entry.checkpoint();visited.splice(livePosition.history);livePosition=null;return true;
   }
   function enter(next,checkpoint){visited.push({node,index,checkpoint});finishNodeMusic();api.complete?.(node.id);node=next;index=0;draw();}
-  function draw(){
+  function draw(afterFade=false){
+   if(closed)return;
+   if(api.pageFadeMs&&pane.animate&&!w.matchMedia?.('(prefers-reduced-motion: reduce)').matches&&!afterFade&&pane.children.length){
+    if(pageChanging)return;pageChanging=true;stopText();
+    pageTransition?.cancel();pageTransition=pane.animate([{opacity:1},{opacity:0}],{duration:api.pageFadeMs*.4,easing:'ease-in',fill:'forwards'});
+    pageTransition.onfinish=()=>{if(closed)return;pageTransition.cancel();pageTransition=null;pageChanging=false;draw(true);};return;
+   }
    finishEdit(false);stopText();
    pane.classList?.remove('speaking');
    if(closed)return;if(!livePosition&&++steps>100){close();return;}
-   if(!livePosition&&!acted.has(node.id)){acted.add(node.id);musicActions(node.beforeWorldActions);const action=api.action(node.cardAction||{});if(action&&typeof action.then==='function'){skin.style.visibility='hidden';pane.hidden=true;const resume=()=>{if(!closed){skin.style.visibility='';pane.hidden=false;draw();}};action.then(resume,resume);return;}}
+   if(!livePosition&&!acted.has(node.id)){acted.add(node.id);musicActions(node.beforeWorldActions);const action=api.action?.(node.cardAction||{});if(action&&typeof action.then==='function'){skin.style.visibility='hidden';pane.hidden=true;const resume=()=>{if(!closed){skin.style.visibility='';pane.hidden=false;draw();}};action.then(resume,resume);return;}}
    const effective=w.ZargotaStoryBranch?.resolve(project,node)||node;
    const pages=w.ZargotaStoryPages?.pages(effective)||[effective,...(effective.slides||[])],page=pages[index],s=w.ZargotaStoryActors?.portrait(project,page,api.character)||(project.speakers||{})[page.speaker]||{},emotion=s.emotions?.[page.emotion]||{};
+   api.onPage?.(page);
+   if(afterFade&&pane.animate){pageTransition=pane.animate([{opacity:0},{opacity:1}],{duration:api.pageFadeMs*.6,easing:'ease-out',fill:'forwards'});}
    const musicKey=node.id+':'+index;if(!livePosition&&!musicPages.has(musicKey)){musicPages.add(musicKey);if(page.musicEvent)api.music?.(page.musicEvent);}
    pane.replaceChildren();const body=document.createElement('div');body.className='zg-story-dialogue-body';
    const portrait=w.ZargotaStoryActors?s.portrait:(page.portrait||emotion.portrait||s.portrait);
@@ -145,11 +157,12 @@
       if(link.cardGift&&!api.gift(Number(link.cardGift)))return;
       if(link.cardTopUp&&!api.topUp?.(Number(link.cardTopUp)))return;
       if(link.cardPurchase&&!api.purchase?.(link.cardPurchase))return;
+      if(api.choose?.(link,next)===true){node=next;close();return;}
       if(link.effect){api.flags[link.effect]=true;if(link.rememberEffect)api.remember?.(link.effect);}enter(next,checkpoint);
      });choices.appendChild(answer);
      if(api.textEditing?.enabled?.()){const pencil=document.createElement('span');pencil.setAttribute('role','button');pencil.tabIndex=0;pencil.className='zg-card-choice-pencil';pencil.textContent='';pencil.setAttribute('aria-label',t('Изменить ответ','Змінити відповідь')+': '+local(link,'label'));pencil.onclick=e=>{e.stopPropagation();editChoice(link,answer);};pencil.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();editChoice(link,answer);}};answer.appendChild(pencil);}
     }
-    if(!choices.children.length)choices.appendChild(button(t('Продолжить игру','Продовжити гру'),()=>{if(livePosition)returnLive();else close();}));
+    if(!choices.children.length)choices.appendChild(button(api.continueLabel||t('Продолжить игру','Продовжити гру'),()=>{if(livePosition)returnLive();else close();}));
    }
    const singleAdvance=choices.children.length===1&&/^(далее|дальше|далі|продолжить|продовжити|продолжить игру|продовжити гру|→)\s*[→›]?$/i.test(choices.children[0].textContent.trim());
    const choice=choices.children.length>1||index===pages.length-1&&page.kind==='choice'&&!singleAdvance;choices.className+=' '+(choice?'':'is-single-advance');
@@ -173,8 +186,8 @@
      visited.forEach(p=>{if(p.node===node&&p.index>index)p.index++;});
     }
     return true;
-   },at=>{index=at;draw();});
-   fit();skin.focus({preventScroll:true});
+   },(at,inserted)=>{index=at;draw();if(inserted)pane.querySelector('.zg-story-line')?.click();});
+   fit();if(!api.automatic)skin.focus({preventScroll:true});
    let full=text.textContent;const chars=Array.from(full);let at=0;
    text.dataset&&(text.dataset.animation=page.textAnimation||'typewriter');
    revealText=()=>{stopText();text.textContent=full;choices.hidden=false;pane.classList?.remove('speaking');if(!livePosition&&!pageMusicDone.has(musicKey)){pageMusicDone.add(musicKey);musicActions(page.afterPageActions);}};
@@ -191,10 +204,11 @@
    text.onblur=()=>finishEdit(false);
    if((!page.textAnimation||page.textAnimation==='typewriter')&&chars.length&&!w.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
     text.textContent='';choices.hidden=true;pane.classList?.add('speaking');
+    stopPageVoice=api.onSpeaking?.(page);
     textTimer=setInterval(()=>{text.textContent=chars.slice(0,++at).join('');if(at>=chars.length)revealText();},1000/Math.max(5,Math.min(100,Number(page.textSpeed)||37)));
    }else revealText();
   }
-  skin.tabIndex=-1;host.addEventListener?.('keydown',keydown,true);host.addEventListener?.('change',editModeChanged);w.addEventListener?.('resize',fit);draw();skin.focus();return ()=>{if(closed)return;closed=true;dispose();};
+  skin.tabIndex=-1;host.addEventListener?.('keydown',keydown,true);host.addEventListener?.('change',editModeChanged);w.addEventListener?.('resize',fit);draw();return ()=>{if(closed)return;closed=true;dispose();};
  }
  function editNode(project,node,host,save){
   const box=document.createElement('details'),legend=document.createElement('summary');box.className='zg-card-event-settings';legend.textContent=t('Мини-игра · событие и действия','Мінігра · подія та дії');box.appendChild(legend);

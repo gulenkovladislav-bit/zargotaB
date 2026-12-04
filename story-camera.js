@@ -1,6 +1,6 @@
 (function(w){
  'use strict';
- function layout(vw,vh,width,height,zoom,x,y,fit){var z=Math.max(1,Math.min(3,Number(zoom)||1)),scale=(fit==='cover'?Math.max(vw/width,vh/height):Math.min(vw/width,vh/height))*z,limitX=Math.max(0,(width*scale-vw)/2),limitY=Math.max(0,(height*scale-vh)/2);return {scale:scale,x:Math.max(-limitX,Math.min(limitX,Number(x)||0)),y:Math.max(-limitY,Math.min(limitY,Number(y)||0))};}
+ function layout(vw,vh,width,height,zoom,x,y,fit){var z=Math.max(1,Math.min(3,Number(zoom)||1)),scale=(fit==='cover'||fit==='contain-wide'&&vw<vh?Math.max(vw/width,vh/height):Math.min(vw/width,vh/height))*z,limitX=Math.max(0,(width*scale-vw)/2),limitY=Math.max(0,(height*scale-vh)/2);return {scale:scale,x:Math.max(-limitX,Math.min(limitX,Number(x)||0)),y:Math.max(-limitY,Math.min(limitY,Number(y)||0))};}
  function keyboard(options){
   var keys={},frame=0,last=0,vx=0,vy=0;
   function clear(){keys={};vx=vy=last=0;if(frame)w.cancelAnimationFrame(frame);frame=0;}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="fade">
+      <stop offset=".48" stop-color="white"/>
+      <stop offset=".73" stop-color="white" stop-opacity=".95"/>
+      <stop offset=".88" stop-color="white" stop-opacity=".6"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drift" x="-10%" y="-15%" width="120%" height="130%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".016 .034" numOctaves="3" seed="7" result="mist"/>
+      <feDisplacementMap in="SourceGraphic" in2="mist" scale="40" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <ellipse cx="160" cy="100" rx="155" ry="96" fill="url(#fade)" filter="url(#drift)"/>
+</svg>

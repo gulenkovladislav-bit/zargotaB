@@ -9,6 +9,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  const open=()=>p.evaluate(()=>{window.result=null;window.cleanup=ZargotaSnakeReach.open({},false,r=>window.result=r);});
  const at=async q=>{const box=await p.locator('.zg-snake-stage canvas').boundingBox();return {x:box.x+q[0]/1000*box.width,y:box.y+q[1]/562*box.height};};
  const pts=await p.evaluate(()=>ZargotaSnakeReach.path);
+ // Fullscreen background and reachable path at desktop, ultrawide and portrait sizes.
+ for(const viewport of [{width:1280,height:900},{width:1920,height:1080},{width:2560,height:1080},{width:390,height:844}]){
+  await p.setViewportSize(viewport);await open();
+  const box=await p.locator('.zg-snake-stage').boundingBox();
+  assert(box.x<=1&&box.y<=1&&box.x+box.width>=viewport.width-1&&box.y+box.height>=viewport.height-1,'Scene must cover viewport');
+  assert(Math.abs(box.width/box.height-1000/562)<.001,'Scene must not stretch');
+  for(const q of pts){const pixel=await at(q);assert(pixel.x>12&&pixel.x<viewport.width-12&&pixel.y>12&&pixel.y<viewport.height-12,'Entire path must remain reachable');}
+  const button=await p.locator('.zg-snake-reach button').boundingBox();
+  assert(button.x>=0&&button.x+button.width<=viewport.width&&button.y>=0,'Exit stays on screen');
+  await p.evaluate(()=>cleanup());
+ }
+ await p.setViewportSize({width:1280,height:900});
  await open();await p.screenshot({path:'output/esteros-snake-reach/mini-game.png'});
  let a=await at(pts[0]);await p.mouse.move(a.x,a.y);await p.mouse.down();for(const q of pts.slice(1)){a=await at(q);await p.mouse.move(a.x,a.y,{steps:12});}await p.mouse.up();await p.waitForFunction(()=>result==='success');
  await open();a=await at(pts[0]);await p.mouse.move(a.x,a.y);await p.mouse.down();a=await at([800,500]);await p.mouse.move(a.x,a.y);await p.mouse.up();await p.locator('.zg-snake-strike').waitFor();assert.equal(await p.locator('.zg-snake-reach.is-striking').count(),1);assert.equal(await p.locator('.zg-snake-bite-vignette:popover-open').count(),1);await p.waitForFunction(()=>document.querySelector('.zg-snake-strike').naturalWidth>0);await p.waitForTimeout(320);await p.screenshot({path:'output/esteros-snake-reach/strike.png'});await p.waitForFunction(()=>result==='failed');assert.equal(await p.locator('.zg-snake-reach.is-striking').count(),0);

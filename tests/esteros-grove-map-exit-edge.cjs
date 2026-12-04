@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chromium}=require('playwright');
+const out=path.resolve('output/grove-map-exit-review'),episode=JSON.parse(fs.readFileSync(process.argv[2]||out+'/candidate.exchange.json')).episode;
+const GROVE='scene-esteros-route-whisper-wood',VILLAGE='scene-esteros-route-village-path';
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',args:['--mute-audio']});try{
+ const page=await browser.newPage({viewport:{width:1500,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.route('http://127.0.0.1:17349/**',r=>r.abort());await page.addInitScript(()=>localStorage.setItem('zargota_ui_locale_v1','uk'));
+ await page.goto('file://'+path.resolve('index.html'));await page.locator('#zg-data-loader-splash').waitFor({state:'hidden',timeout:60000});await page.clock.install();await page.clock.pauseAt(new Date(await page.evaluate(()=>Date.now())+100));
+ const tick=ms=>page.clock.runFor(ms),state=()=>page.evaluate(()=>ZargotaStoryPlayer.getState());
+ await page.evaluate(({episode,GROVE})=>{const e=structuredClone(episode);e.intro={enabled:false};e.testLocation=true;e.activeSceneId=e.startSceneId=GROVE;e.scene=e.scenes.find(s=>s.id===GROVE).scene;e.testPreparedState=ZargotaStoryRules.createState(e);e.testPreparedState.flags['food-planned']=true;e.testPreparedState.flags['route-grove-known']=true;e.testPreparedState.completedDialogues={'esteros-map-memory':true};e.testPreparedState.visitedScenes={[GROVE]:true,'scene-esteros-route-reeds':true};ZargotaStoryPlayer.start(e);},{episode,GROVE});await tick(1500);
+ async function finish(){for(let i=0;i<12&&(await state()).nodeId;i++){await tick(2200);await page.keyboard.press('Space');await tick(100);}assert(!(await state()).nodeId);}
+ await finish();assert.equal(await page.locator('[data-zone-id="route-grove-reeds-passage"]').count(),0);assert.equal(await page.locator('.zg-story-zone-marker.is-travel').count(),0);
+ await page.locator('.zg-story-bag-button').click();await tick(100);
+ const mapItem=page.locator('#zg-story-actors').getByRole('button',{name:/Мамина мапа Мещери/});await mapItem.click();
+ await page.getByRole('button',{name:'Відкрити мапу',exact:true}).click();await tick(400);assert(await page.locator('.zg-story-travel-map').isVisible());
+ const destination=page.locator('[data-destination-id="route-village-path"]');assert(await destination.isVisible(),'Martyuk route visible without visiting snake channel');await page.screenshot({path:out+'/01-map.png'});
+ await destination.click();await tick(2200);assert.equal((await state()).nodeId,'route-map-village-path');await page.keyboard.press('Space');await tick(500);await page.screenshot({path:out+'/map-dialogue.png'});await page.locator('.zg-story-answers button').filter({hasText:'Піти туди'}).click({timeout:5000});await tick(10000);
+ assert.equal((await state()).sceneId,VILLAGE);assert.equal((await state()).nodeId,'route-village-martyuk-arrival');assert.equal(await page.locator('.zg-story-travel-map[open],.zg-dread-world-creature,.zg-dread-look,.zg-dread-vignette').count(),0);await page.screenshot({path:out+'/02-martyuk.png'});
+ assert.deepEqual(errors,[]);fs.writeFileSync(out+'/validation.json',JSON.stringify({passed:true,physicalInventoryMapFlow:true,destination:VILLAGE,noExitMarker:true,errors},null,2));console.log('PASS no grove exit, physical bag/map opening, map destination reveal, onward Martyuk arrival and encounter cleanup');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});

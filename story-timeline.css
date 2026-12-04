@@ -45,15 +45,18 @@
 .zg-timeline-editor .zg-timeline-lane{height:42px}
 .zg-timeline-editor .zg-timeline-lane .zg-timeline-cue{top:15px;height:26px}
 .zg-timeline-editor .zg-timeline-scroll{margin-top:4px}
-.zg-timeline-stage>.zg-timeline-dialogue-root{position:absolute!important;inset:0 auto auto 0!important;width:1920px!important;height:1080px!important;min-height:0!important;transform-origin:0 0;background:transparent!important;z-index:2;pointer-events:none;display:block!important}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue{height:auto!important;min-height:0!important;max-height:none!important;grid-template-columns:max-content minmax(0,1fr)!important;align-items:center;padding:16px 48px;gap:24px}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue[data-narrator=true]{grid-template-columns:minmax(0,1fr)!important}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-speaker-frame{position:relative;left:auto;bottom:auto;width:calc(210px * var(--portrait-size,1));height:auto;max-height:none;align-self:center;margin:0}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-speaker-frame[hidden]{display:none!important}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-dialogue-body{grid-column:2;align-self:center;box-sizing:border-box;overflow:auto;max-height:500px!important;padding:8px 0;justify-content:center}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue[data-narrator=true] .zg-story-dialogue-body{grid-column:1}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-line{font-size:var(--dialogue-text-size,30px)!important;width:var(--dialogue-text-width,100%);max-width:none;min-height:0;margin:0;line-height:1.4;overflow-wrap:anywhere}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-speaker-name{font-size:34px!important;margin:0 0 8px;padding-bottom:6px}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-speaker-name:empty{display:none}
-.zg-story-player.zg-timeline-dialogue-root .zg-story-dialogue .zg-story-dialogue-backdrop{inset:4px 2%}
+/* Reuse the player panel and portrait rules, including its responsive dimensions. */
+.zg-timeline-viewport>.zg-timeline-dialogue-root{position:absolute!important;inset:0 auto auto 0!important;min-height:0!important;transform-origin:0 0;background:transparent!important;z-index:2;pointer-events:none;display:block!important}
 @media(max-width:850px){.zg-timeline-editor .zg-timeline-layout{grid-template-columns:minmax(0,1fr) 230px}.zg-timeline-preview{height:32vh}}
+
+.zg-timeline-viewport.zg-lecture-opening>.zg-timeline-stage{width:100%;height:100%;aspect-ratio:auto}
+.zg-lecture-opening .zg-story-line,.zg-lecture-opening .zg-story-speaker-name{text-shadow:0 1px 3px #211209,0 0 7px #26190bd9}
+.zg-lecture-dust{position:absolute;inset:0;z-index:1;pointer-events:none;transition:opacity 1.2s}
+.zg-lecture-dust i{position:absolute;border-radius:50%;background:#ffedc3;box-shadow:0 0 4px 1px #ffda9670;animation:zg-lecture-mote 9s linear infinite}
+@keyframes zg-lecture-mote{
+ 0%{opacity:0;transform:translate(-16px,18px)}
+ 35%{opacity:.78;transform:translate(0,4px)}
+ 70%{opacity:.52;transform:translate(13px,-7px)}
+ 100%{opacity:0;transform:translate(28px,-22px)}
+}
+@media(prefers-reduced-motion:reduce){.zg-lecture-dust{display:none}}

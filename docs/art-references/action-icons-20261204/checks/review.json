@@ -1,0 +1,23 @@
+{
+  "screenshots": [
+    "path-overview-phone",
+    "path-expanded-phone",
+    "path-bonus-explanation",
+    "path-uk",
+    "bestiary-skills-phone",
+    "bestiary-reaction-phone",
+    "character-skills-phone",
+    "character-skill-detail",
+    "path-320",
+    "path-gm-panel"
+  ],
+  "errors": [],
+  "checks": [
+    "phone: marker entry, 3 bonus explanations, switching, rapid clicks, Escape, mid-entry close, reopen, unchanged heroes",
+    "real bestiary ability list and detail load new action/category PNGs",
+    "real character ability list and detail render",
+    "320px containment; reduced motion",
+    "GM hosted sheet containment; final phone/GM transparent controls verified after scoped style correction"
+  ],
+  "finalReview": "passed"
+}

@@ -1,0 +1,42 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-07",
+  "reference": "assets/stories/esteros/toy-stage-v1/approved-figures.png",
+  "assets": [
+    {
+      "key": "move",
+      "subject": "A close view of a handmade straw toy's bound lower legs taking one deliberate step on coarse burlap, rough wooden sole and a short trail of dusty fibers. Emphasize the act of stepping, cropped knees downward. No real human body.",
+      "prompt": "Use case: stylized-concept. Asset type: one square illustrated ability-card painting for the existing Zargota bedside toy game. Input image is a style reference, specifically its lower row of painted ability cards; do not reproduce the interface or landscape. Create ONLY the edge-to-edge square illustration, with no border, labels, letters, numbers, UI or collage. A close view of a handmade straw toy's bound lower legs taking one deliberate step on coarse burlap, rough wooden sole and a short trail of dusty fibers. Emphasize the act of stepping, cropped knees downward. No real human body. Style: textured dark fantasy oil painting, visible rough brushwork on linen, muted warm firelight from left, ochre straw, soot brown and charcoal. Match the reference's rustic handmade toy world and painterly card art. Readable as a small 110px icon, one focal action in upper central 75%, bottom 20% stays dark and quiet for code-rendered caption. No glossy 3D, no photoreal people, no modern costume, no purple, no bright game effects. Square composition.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-1492f6ca-aa05-465a-a462-4571ea2f84ee.png",
+      "target": "assets/stories/esteros/toy-stage-v3/skill-move.png"
+    },
+    {
+      "key": "strike",
+      "subject": "A bundled straw hand gripping a rough carved wooden toy sword, cutting diagonally from lower left to upper right with restrained pale ochre motion brushstrokes against dark umber and muted rust red. The wood grain and twine are clear. No metal weapon, no blood.",
+      "prompt": "Use case: stylized-concept. Asset type: one square illustrated ability-card painting for the existing Zargota bedside toy game. Input image is a style reference, specifically its lower row of painted ability cards; do not reproduce the interface or landscape. Create ONLY the edge-to-edge square illustration, with no border, labels, letters, numbers, UI or collage. A bundled straw hand gripping a rough carved wooden toy sword, cutting diagonally from lower left to upper right with restrained pale ochre motion brushstrokes against dark umber and muted rust red. The wood grain and twine are clear. No metal weapon, no blood. Style: textured dark fantasy oil painting, visible rough brushwork on linen, muted warm firelight from left, ochre straw, soot brown and charcoal. Match the reference's rustic handmade toy world and painterly card art. Readable as a small 110px icon, one focal action in upper central 75%, bottom 20% stays dark and quiet for code-rendered caption. No glossy 3D, no photoreal people, no modern costume, no purple, no bright game effects. Square composition.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-c79db18a-9ba1-4bcd-ab85-8236fd5d68c3.png",
+      "target": "assets/stories/esteros/toy-stage-v3/skill-strike.png"
+    },
+    {
+      "key": "guard",
+      "subject": "A simple handmade straw knight with a crest of stalks and a rough round wooden shield leans protectively over two much smaller humble straw village dolls, one child doll. Make shield and sheltering silhouette immediately readable. All heads are bundles of straw, no human faces.",
+      "prompt": "Use case: stylized-concept. Asset type: one square illustrated ability-card painting for the existing Zargota bedside toy game. Input image is a style reference, specifically its lower row of painted ability cards; do not reproduce the interface or landscape. Create ONLY the edge-to-edge square illustration, with no border, labels, letters, numbers, UI or collage. A simple handmade straw knight with a crest of stalks and a rough round wooden shield leans protectively over two much smaller humble straw village dolls, one child doll. Make shield and sheltering silhouette immediately readable. All heads are bundles of straw, no human faces. Style: textured dark fantasy oil painting, visible rough brushwork on linen, muted warm firelight from left, ochre straw, soot brown and charcoal. Match the reference's rustic handmade toy world and painterly card art. Readable as a small 110px icon, one focal action in upper central 75%, bottom 20% stays dark and quiet for code-rendered caption. No glossy 3D, no photoreal people, no modern costume, no purple, no bright game effects. Square composition.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-bd2e499d-4411-4771-bece-ad7e620dd23a.png",
+      "target": "assets/stories/esteros/toy-stage-v3/skill-guard.png"
+    },
+    {
+      "key": "cast",
+      "subject": "The bound straw hand and twig staff of a dark charred straw wizard pull a thin smoky crimson-black thread toward a small straw doll silhouette. A small ember at the origin, a graceful curling dark thread, restrained magic with no neon. All characters are handmade toys, no living humans.",
+      "prompt": "Use case: stylized-concept. Asset type: one square illustrated ability-card painting for the existing Zargota bedside toy game. Input image is a style reference, specifically its lower row of painted ability cards; do not reproduce the interface or landscape. Create ONLY the edge-to-edge square illustration, with no border, labels, letters, numbers, UI or collage. The bound straw hand and twig staff of a dark charred straw wizard pull a thin smoky crimson-black thread toward a small straw doll silhouette. A small ember at the origin, a graceful curling dark thread, restrained magic with no neon. All characters are handmade toys, no living humans. Style: textured dark fantasy oil painting, visible rough brushwork on linen, muted warm firelight from left, ochre straw, soot brown and charcoal. Match the reference's rustic handmade toy world and painterly card art. Readable as a small 110px icon, one focal action in upper central 75%, bottom 20% stays dark and quiet for code-rendered caption. No glossy 3D, no photoreal people, no modern costume, no purple, no bright game effects. Square composition.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-a2d09de1-f7d6-4e33-874a-3ae4ce3c27e4.png",
+      "target": "assets/stories/esteros/toy-stage-v3/skill-cast.png"
+    },
+    {
+      "key": "summon",
+      "subject": "A small ominous straw servant doll with a loose twig crown rises from scattered straw and a dark curling wisp on rough burlap. Above it at one corner is the wizard's twig staff, suggesting a command lifting the toy upright. Strong clear silhouette, no human flesh or faces, no skull.",
+      "prompt": "Use case: stylized-concept. Asset type: one square illustrated ability-card painting for the existing Zargota bedside toy game. Input image is a style reference, specifically its lower row of painted ability cards; do not reproduce the interface or landscape. Create ONLY the edge-to-edge square illustration, with no border, labels, letters, numbers, UI or collage. A small ominous straw servant doll with a loose twig crown rises from scattered straw and a dark curling wisp on rough burlap. Above it at one corner is the wizard's twig staff, suggesting a command lifting the toy upright. Strong clear silhouette, no human flesh or faces, no skull. Style: textured dark fantasy oil painting, visible rough brushwork on linen, muted warm firelight from left, ochre straw, soot brown and charcoal. Match the reference's rustic handmade toy world and painterly card art. Readable as a small 110px icon, one focal action in upper central 75%, bottom 20% stays dark and quiet for code-rendered caption. No glossy 3D, no photoreal people, no modern costume, no purple, no bright game effects. Square composition.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-57ed1c63-f4c4-4af9-b0a8-e0c298ad5bc0.png",
+      "target": "assets/stories/esteros/toy-stage-v3/skill-summon.png"
+    }
+  ]
+}

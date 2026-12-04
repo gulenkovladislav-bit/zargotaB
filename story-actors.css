@@ -17,4 +17,32 @@
 .zg-story-item-inspection{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:#efd295;overflow:hidden}
 .zg-story-item-inspection::backdrop{background:radial-gradient(ellipse at center,#080b0926,#080b0980)}
 .zg-story-item-inspection img{width:100%;height:100%;object-fit:contain}
+.zg-story-item-inspection.has-thought>img{height:calc(100% - 155px);padding:30px 0 0;box-sizing:border-box}
+.zg-story-item-thought{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 48px));padding:18px 24px;box-sizing:border-box;background:linear-gradient(90deg,transparent,#0b120ee8 10% 90%,transparent);text-shadow:0 2px 3px #000;font:22px/1.45 Georgia,serif;text-align:center;color:#e8dfce}
+.zg-story-item-thought strong{display:block;font-size:18px;color:#d4bc82}.zg-story-item-thought p{margin:8px 0 0}
+@media(max-width:600px){.zg-story-item-thought{font-size:18px;padding:12px;width:calc(100% - 24px)}.zg-story-item-inspection.has-thought>img{height:calc(100% - 175px);padding-top:70px}}
 .zg-story-item-inspection button{position:absolute;right:24px;top:24px;padding:12px 20px;background:#16241eee;border:1px solid #c8994d;border-radius:10px;color:#efd295;font:inherit;cursor:pointer}
+
+.zg-story-item-inspection.is-city-map[open] {
+  box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr);justify-items:center;
+  gap:clamp(12px,2vh,26px);padding:clamp(16px,2.8vh,36px) 4vw clamp(20px,3.6vh,50px);
+  background:radial-gradient(ellipse at 50% 46%,#504032 0%,#24201b 55%,#11110f 94%);
+}
+.is-city-map header {
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;
+  border-bottom:1px solid #ba9b6447;padding-bottom:.6rem;
+}
+.is-city-map h2 {grid-column:2;margin:0;color:#efdbb7;font:normal clamp(20px,2.4vh,32px) Georgia,serif}
+.zg-story-item-inspection.is-city-map button {
+  position:static;justify-self:end;font:normal clamp(14px,1.65vh,19px) Georgia,serif;color:#e7d3b0;
+  padding:.4em .8em;background:#27231e;border:1px solid #947b53;border-radius:3px;
+}
+.is-city-map figure {
+  position:relative;margin:0;align-self:center;line-height:0;min-height:0;min-width:0;
+  display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+}
+.zg-story-item-inspection.is-city-map figure img {
+  box-sizing:border-box;width:auto;height:auto;max-width:100%;max-height:100%;padding:4px;
+  background:#ccb184;border:1px solid #786044;outline:1px solid #b79b6e;outline-offset:2px;
+  box-shadow:0 10px 28px #0009,0 2px 5px #000;
+}

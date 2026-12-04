@@ -1,17 +1,31 @@
-.zg-snake-reach{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:#070907;color:#ddd1b4;box-sizing:border-box}
-.zg-snake-reach[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}.zg-snake-reach::backdrop{background:#000c}.zg-snake-reach p{max-width:850px;text-align:center;font:18px/1.4 Georgia,serif;margin:0}.zg-snake-stage{position:relative;width:min(96vw,calc((100dvh - 150px)*1.78));aspect-ratio:1000/562;background-size:cover;background-position:center;overflow:hidden}.zg-snake-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}.zg-snake-reach button{background:#29281f;border:1px solid #8c7b57;color:inherit;padding:10px 24px;font:18px Georgia,serif}/* The bite vignette outlives the minigame and remains above dialogue/resolve. */
-.zg-snake-strike{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:51% 58%;animation:zg-snake-lunge .56s cubic-bezier(.2,.7,.2,1) both;filter:brightness(.68) saturate(.35) drop-shadow(0 0 20px #000)}
+/* Full-bleed scene; the canvas and image share one uniformly scaled coordinate space. */
+.zg-snake-reach{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#070907;color:#ddd1b4;box-sizing:border-box;overflow:hidden}
+.zg-snake-reach[open]{display:block}
+.zg-snake-reach::backdrop{background:#000c}
+.zg-snake-stage{position:absolute;left:50%;bottom:0;translate:-50% 0;width:max(100vw,177.935943dvh);height:max(100dvh,56.2vw);background-size:cover;background-position:center;overflow:hidden}
+.zg-snake-stage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+.zg-snake-reach p{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));left:20px;right:190px;max-width:850px;text-align:left;font:18px/1.4 Georgia,serif;margin:0;padding:12px 16px;background:#070907a8;border-radius:8px;text-shadow:0 1px 3px #000;pointer-events:none}
+.zg-snake-reach button{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));background:#29281fdf;border:1px solid #8c7b57;border-radius:8px;color:inherit;padding:10px 24px;font:18px Georgia,serif}
+@media(max-aspect-ratio:1/1){.zg-snake-stage{translate:-55% 0}}
+@media(max-width:600px){.zg-snake-reach p{top:70px;left:12px;right:12px;padding:8px 12px;font-size:14px}.zg-snake-reach button{font-size:16px;padding:8px 16px}}
+/* The bite vignette outlives the minigame and remains above dialogue/resolve. */
+/* Keep the lunge in viewport coordinates, separate from the cover-scaled puzzle. */
+.zg-snake-reach{background-size:cover;background-position:center bottom}
+.zg-snake-strike{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;pointer-events:none;z-index:4;transform-origin:51% 58%;animation:zg-snake-lunge .56s cubic-bezier(.2,.7,.2,1) both;filter:brightness(.68) saturate(.35) blur(5px) drop-shadow(0 0 20px #0008)}
+.zg-snake-strike-edges{position:absolute;inset:0;z-index:3;pointer-events:none;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);mask-image:radial-gradient(ellipse at center,transparent 36%,#000 86%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 36%,#000 86%);animation:zg-snake-edge-blur 1.1s ease-out both}
 .zg-snake-reach.is-striking .zg-snake-stage{animation:zg-snake-impact .48s .14s ease-out both}
 .zg-snake-reach.is-striking canvas{opacity:0;transition:opacity .08s}
+.zg-snake-reach.is-striking>p,.zg-snake-reach.is-striking>button{visibility:hidden}
 @keyframes zg-snake-lunge{
- 0%{transform:translate(5%,8%) scale(.24) rotate(-9deg);opacity:.3;filter:brightness(.04) saturate(.35) drop-shadow(0 0 20px #000)}
- 24%{transform:translate(2%,4%) scale(.42) rotate(-5deg);opacity:1;filter:brightness(.12) saturate(.35) drop-shadow(0 0 20px #000)}
- 48%{transform:translate(-2%,-1%) scale(1.48) rotate(3deg);filter:brightness(.78) saturate(.35) drop-shadow(0 0 20px #000)}
- 68%{transform:translate(1%,1%) scale(1.28) rotate(-2deg)}
- 100%{transform:scale(1.32);opacity:1;filter:brightness(.68) saturate(.35) drop-shadow(0 0 20px #000)}
+ 0%{transform:translate(3%,5%) scale(.24) rotate(-7deg);opacity:.3;filter:brightness(.04) saturate(.35) blur(5px)}
+ 24%{transform:translate(1%,3%) scale(.42) rotate(-4deg);opacity:1;filter:brightness(.12) saturate(.35) blur(5px)}
+ 48%{transform:translate(-1%,0) scale(1.08) rotate(2deg);filter:brightness(.78) saturate(.35) blur(5px)}
+ 68%{transform:translate(.5%,.5%) scale(.98) rotate(-1deg);filter:brightness(.7) saturate(.35) blur(5px)}
+ 100%{transform:scale(1);opacity:1;filter:brightness(.68) saturate(.35) blur(5px) drop-shadow(0 0 20px #0008)}
 }
+@keyframes zg-snake-edge-blur{0%{opacity:0}18%{opacity:.35}42%,75%{opacity:1}100%{opacity:.45}}
 @keyframes zg-snake-impact{0%{transform:translate(0,0)}18%{transform:translate(-12px,7px) rotate(-.6deg)}37%{transform:translate(9px,-5px) rotate(.4deg)}57%{transform:translate(-5px,3px)}78%{transform:translate(2px,-1px)}100%{transform:none}}
-@media(prefers-reduced-motion:reduce){.zg-snake-strike{animation:none;transform:scale(1.15)}.zg-snake-reach.is-striking .zg-snake-stage{animation:none}}
+@media(prefers-reduced-motion:reduce){.zg-snake-strike{animation:none;transform:none}.zg-snake-reach.is-striking .zg-snake-stage{animation:none}.zg-snake-strike-edges{animation:none;opacity:.6}}
 
 .zg-snake-bite-vignette{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;pointer-events:none;z-index:2147483647;background:radial-gradient(ellipse at center,transparent 43%,#69071466 72%,#a00b21dd 100%);box-shadow:inset 0 0 5vw #94051d55}
 .zg-snake-bite-vignette::backdrop{background:transparent;pointer-events:none}

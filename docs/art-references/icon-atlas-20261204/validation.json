@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-04",
+  "browser": "Microsoft Edge, headless",
+  "icons": 282,
+  "withoutPreviousVariants": 236,
+  "brokenImages": [],
+  "pageErrors": [],
+  "checks": [
+    "RU and UK search",
+    "previous-version filter",
+    "grayscale toggle",
+    "390px horizontal fit",
+    "9 contact sheets"
+  ],
+  "sheets": [
+    "01-actions-effects-bonuses.png",
+    "02-stats-damage-sources.png",
+    "03-statuses.png",
+    "04-creatures.png",
+    "05-fame-time.png",
+    "06-gear.png",
+    "07-table-injuries.png",
+    "08-navigation.png",
+    "09-previous.png"
+  ]
+}

@@ -7,3 +7,4 @@ b.restartMotion=true;assert.equal(api.camera(s,b,10),'scale(1)');delete b.restar
 let count=0,prevented=0;function key(editable,repeat=false){return{code:'Space',repeat,target:{closest:()=>editable},preventDefault(){prevented++;},stopPropagation(){}};}
 assert.equal(api.spaceToggle(key(true),()=>count++),false);api.spaceToggle(key(false),()=>count++);api.spaceToggle(key(false,true),()=>count++);assert.equal(count,1);assert.equal(prevented,2);
 console.log('PASS: zoom continuity, seek determinism, explicit reset, gaps and Space keyboard guards');
+const anchored={...a,cameraStartScale:1.016,restartMotion:true};assert.equal(api.camera({cues:[anchored]},anchored,0),'scale(1.016)','Opening titles and first montage frame share the exact scale');

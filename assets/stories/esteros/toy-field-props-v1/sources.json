@@ -1,0 +1,6 @@
+{
+  "tool": "built-in image_gen",
+  "asset": "haystack.png",
+  "reference": "../toy-houses-v1/house.png",
+  "prompt": "Create one transparent PNG game prop: a small handmade conical haystack, NOT a house, matching the straw material, warm subdued brown-gold colors, painterly realism and elevated three-quarter viewpoint of the reference toy house. Compact rounded mound of loose dry straw around a short twig pole, uneven silhouette, broad base, a few stray stalks. Whole isolated object centered with a small clear margin on transparent background. No scenery, no ground platform, no text, no UI, no figures, no bright yellow cartoon style. It will be used as an obstacle on a burlap toy battlefield. Reference is material/style only, do not reproduce its roof or doors."
+}

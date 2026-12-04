@@ -1,0 +1,36 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-07",
+  "assets": [
+    {
+      "key": "spirit",
+      "reference": "assets/stories/esteros/toy-stage-v2/knight.png",
+      "target": "assets/stories/esteros/toy-stage-v4/spirit.png",
+      "prompt": "Use case: stylized-concept. Asset type: a dedicated square token portrait for the Zargota bedside toy game. The reference is style/material/lighting only, not the character to copy. Create a single frightening dead-spirit servant represented by a handmade straw and twig doll: pale ash-gray dry straw head with deep empty eye slits, angular worn wooden face slats, bound dark twine neck and shoulders, ragged broken straw ribs and a few frayed threads. It must visibly remain a humble handmade toy, not a living human, not metal armor. A subordinate without a crown, sword or shield, distinct from the golden straw knight and the black crowned wizard. Composition: frontal head-and-shoulders portrait, centered strongly, figure fills the central 85 percent, clear silhouette legible inside a small circular token crop; head and neck fully in frame. Style: detailed dark fantasy oil painting matching reference, tactile crisp straw fibers and twine, sharp high-resolution edges and coherent shapes, muted warm firelight from upper left against a plain deep soot-brown background. Palette: desaturated ash straw, charred brown, faint warm highlights. No fog in front of the face, no blur, no depth-of-field blur, no neon eyes, no purple, no real human skin, no extra figures, no text, no letters, no border, no circular frame, no interface. Square edge-to-edge illustration."
+    },
+    {
+      "key": "hide",
+      "reference": "assets/stories/esteros/toy-stage-v3/skill-guard.png",
+      "target": "assets/stories/esteros/toy-stage-v4/skill-hide.png",
+      "prompt": "Use case: stylized-concept. Asset type: one square painted ability-card illustration for the existing Zargota bedside toy game. Reference image is style/material/lighting only. Depict ONE small humble handmade straw villager doll crouching low behind the corner of a rough wooden plank with a folded piece of coarse brown burlap draped over it. It is actively sheltering, head lowered, straw hands holding the edge of cloth; clearly visible simple faceless bundled-straw head and bent straw legs, no real human face or body. Emphasize hiding behind the cloth and wood, not knight protection: no knight, no shield, no weapons. Textured dark fantasy oil painting, restrained warm firelight from left, ochre straw, warm soot brown and charcoal matching the reference. Clear simple silhouette readable as a 110px ability icon, one focal action in central upper 75 percent; lower 20 percent dark and quiet for code-rendered caption. Crisp straw and twine texture, no blur. Create only the edge-to-edge square illustration: no border, labels, letters, numbers, UI, collage, modern items, purple or bright game effects."
+    },
+    {
+      "key": "villager",
+      "references": [
+        "assets/stories/esteros/toy-stage-v1/approved-figures.png",
+        "assets/stories/esteros/toy-stage-v4/skill-hide.png"
+      ],
+      "target": "assets/stories/esteros/toy-stage-v4/villager.png",
+      "prompt": "Use case: stylized-concept. Asset type: dedicated square portrait for a circular civilian game token, Zargota bedside straw-toy game. Reference 1 is the approved board: take only the identity and proportions of the simple straw villagers on its left, not its layout. Reference 2 is the existing Hide card, use its precise straw, twine and painterly firelight style. Create one simple humble peasant doll made entirely from bundled natural straw and rough twine, absolutely no living human face. Simple elongated oval faceless straw head, tied with one plain twine band; unadorned bound straw shoulders, chest and plain arms, hands brought slightly forward. No helmet, no crown, no cape, no armor, no weapon, no ornate costume. Frontal waist-up portrait centered with face and shoulders fully in frame, generous readable silhouette inside a circular crop, figure occupies 80 percent. Background plain dark soot brown oil-painted texture. Warm subdued hearth light from upper left, golden-ochre straw and brown twine. Crisp coherent bundles and fibers, high-resolution small-token readability; detailed dark fantasy oil painting, not glossy 3D, no blur or depth-of-field blur. Square edge-to-edge image, no text, letters, border, frame, UI or other figures."
+    },
+    {
+      "key": "mother",
+      "references": [
+        "assets/stories/esteros/toy-stage-v1/approved-figures.png",
+        "assets/stories/esteros/toy-stage-v4/skill-hide.png"
+      ],
+      "target": "assets/stories/esteros/toy-stage-v4/mother.png",
+      "prompt": "Use case: stylized-concept. Asset type: dedicated square portrait for a circular civilian mother-with-child game token, Zargota bedside straw-toy game. Reference 1 is approved board: preserve identity of the mother doll holding a small child on the left. Reference 2 provides crisp material and painterly style. Make a humble handmade straw mother doll holding one tiny straw child securely in both bent arms against her chest. Both have simple faceless oval bundled-straw heads, twine ties, no human skin or human faces. The larger head is inclined gently toward the smaller one, the child clearly distinguishable and readable at small size. Clothing is only a simple tightly tied skirtlike bundle of straw, no cloak, no hat, no ornate costume, no weapon. Waist-up portrait, mother head in upper center, child head in right-middle, both fully visible inside a circular crop, centered combined silhouette fills 80 percent. Plain deep soot-brown background. Warm muted hearth light from upper left; golden ochre straw and brown twine. Detailed tactile dark fantasy oil painting matching reference, crisp bundles and twine, coherent forms, no fog, blur, depth-of-field blur or glossy 3D. Square edge-to-edge illustration with no text, border, circular frame or interface."
+    }
+  ]
+}

@@ -67,13 +67,13 @@
   if(node.imageRevealFrom&&!reduced){
    cover=art.cloneNode(false);cover.removeAttribute('src');cover.alt='';cover.setAttribute('aria-hidden','true');
    cover.style.cssText=art.style.cssText;cover.style.position='absolute';cover.style.inset='0';cover.style.pointerEvents='none';
-   cover.src=node.imageRevealFrom;view.appendChild(cover);
+   cover.src=node.imageRevealFrom;view.appendChild(cover);if(node.imageRevealDark)art.style.opacity='0';
    Promise.all([art.decode?art.decode():Promise.resolve(),cover.decode?cover.decode():Promise.resolve()]).then(function(){
     if(stopped)return;drift(art);drift(cover);
-    animate(cover,[{opacity:1},{opacity:0}],{delay:250,duration:2600,easing:'ease-in-out',fill:'forwards'});
-   }).catch(function(){if(!stopped&&cover)cover.remove();});
+    if(node.imageRevealDark){animate(cover,[{opacity:1},{opacity:0}],{duration:900,easing:'ease-in',fill:'forwards'});animate(art,[{opacity:0},{opacity:0,offset:.48},{opacity:1}],{duration:2400,easing:'ease-in-out',fill:'forwards'});art.style.opacity='1';}else animate(cover,[{opacity:1},{opacity:0}],{delay:250,duration:2600,easing:'ease-in-out',fill:'forwards'});
+   }).catch(function(){if(!stopped&&cover){cover.remove();if(node.imageRevealDark)art.style.opacity='1';}});
   }else drift(art);
-  return function(){stopped=true;animations.forEach(function(a){a.cancel();});if(cover)cover.remove();};
+  return function(){stopped=true;animations.forEach(function(a){a.cancel();});if(cover)cover.remove();if(node.imageRevealDark)art.style.opacity='1';};
  }
  w.ZargotaStoryImageReveal={play:play,phase:phase};
 })(window);

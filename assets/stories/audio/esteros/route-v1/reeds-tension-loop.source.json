@@ -1,0 +1,11 @@
+{
+  "type": "original-procedural-score",
+  "generator": "scripts/build-reeds-tension.cjs",
+  "bpm": 104,
+  "bars": 16,
+  "duration": 36.92308333333333,
+  "peak": 0.64,
+  "rms": 0.11824439526133453,
+  "samples": "none",
+  "description": "Muted low ostinato, pedal, skin-like percussion and dry offbeats; encounter loop."
+}

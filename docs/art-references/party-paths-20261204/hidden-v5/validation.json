@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "size": {
+        "width": 390,
+        "height": 844
+      },
+      "alpha": {
+        "left": 186,
+        "right": 186,
+        "top": 186,
+        "bottom": 186,
+        "center": 255
+      }
+    },
+    {
+      "size": {
+        "width": 320,
+        "height": 568
+      },
+      "alpha": {
+        "left": 186,
+        "right": 186,
+        "top": 186,
+        "bottom": 186,
+        "center": 255
+      }
+    },
+    {
+      "size": {
+        "width": 1440,
+        "height": 900
+      },
+      "alpha": {
+        "left": 186,
+        "right": 186,
+        "top": 186,
+        "bottom": 186,
+        "center": 255
+      }
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "three visible diamond captions",
+    "RU/UK",
+    "caption and bonus bounds",
+    "opaque center and translucent edges",
+    "return to three captions"
+  ]
+}

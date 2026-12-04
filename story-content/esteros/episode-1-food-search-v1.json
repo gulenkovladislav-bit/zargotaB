@@ -69,60 +69,6 @@
         "firstVisitDialogueId": "dialog-1",
         "spawnX": 54.166666666666664,
         "spawnY": 50,
-        "walkable": [
-          [
-            21,
-            46
-          ],
-          [
-            30,
-            42
-          ],
-          [
-            43,
-            45
-          ],
-          [
-            56,
-            48
-          ],
-          [
-            67,
-            49
-          ],
-          [
-            76,
-            57
-          ],
-          [
-            75,
-            70
-          ],
-          [
-            62,
-            77
-          ],
-          [
-            57,
-            94
-          ],
-          [
-            43,
-            94
-          ],
-          [
-            42,
-            78
-          ],
-          [
-            28,
-            69
-          ],
-          [
-            19,
-            57
-          ]
-        ],
         "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
         "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом.",
         "cameraZoom": 1,
@@ -158,6 +104,128 @@
             "volume": 0.04,
             "sound": "assets/stories/audio/esteros/shore-water-soft-loop.wav",
             "markerVisible": false
+          },
+          {
+            "id": "scene-mvctoydb-terrain-block-1",
+            "name": "Непроходимая местность · 1",
+            "nameUk": "Непрохідна місцевість · 1",
+            "enabled": true,
+            "blocked": true,
+            "occlusion": false,
+            "markerVisible": false,
+            "x": 46.54545454545455,
+            "y": 41.63636363636363,
+            "points": [
+              [
+                19,
+                57
+              ],
+              [
+                21,
+                46
+              ],
+              [
+                30,
+                42
+              ],
+              [
+                43,
+                45
+              ],
+              [
+                56,
+                48
+              ],
+              [
+                67,
+                49
+              ],
+              [
+                76,
+                57
+              ],
+              [
+                100,
+                57
+              ],
+              [
+                100,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                57
+              ]
+            ],
+            "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
+            "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом."
+          },
+          {
+            "id": "scene-mvctoydb-terrain-block-2",
+            "name": "Непроходимая местность · 2",
+            "nameUk": "Непрохідна місцевість · 2",
+            "enabled": true,
+            "blocked": true,
+            "occlusion": false,
+            "markerVisible": false,
+            "x": 50.166666666666664,
+            "y": 75.83333333333333,
+            "points": [
+              [
+                19,
+                57
+              ],
+              [
+                28,
+                69
+              ],
+              [
+                42,
+                78
+              ],
+              [
+                43,
+                94
+              ],
+              [
+                57,
+                94
+              ],
+              [
+                62,
+                77
+              ],
+              [
+                75,
+                70
+              ],
+              [
+                76,
+                57
+              ],
+              [
+                100,
+                57
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                0,
+                100
+              ],
+              [
+                0,
+                57
+              ]
+            ],
+            "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
+            "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом."
           }
         ],
         "movementSpeed": 0.5,
@@ -1187,8 +1255,8 @@
           {
             "id": "food-roots-find-0",
             "to": "food-roots-work",
-            "label": "Разрыхлить землю обломком ветки",
-            "labelUk": "Розпушити землю уламком гілки"
+            "label": "Расшатать корень",
+            "labelUk": "Розхитати корінь"
           },
           {
             "id": "food-roots-find-1",
@@ -1201,14 +1269,25 @@
           {
             "requires": "esteros-food-roots-taken",
             "to": "food-already"
+          },
+          {
+            "requires": "esteros-root-pull-broken",
+            "to": "food-roots-broken-repeat"
           }
         ],
         "portraitOverride": false,
         "slides": [
           {
-            "text": "Мама такие резала совсем тонко. В тарелке казалось больше.",
-            "textUk": "Мама такі різала зовсім тонко. У тарілці здавалося більше.",
+            "text": "Мама сначала вываривала их целиком. А потом резала тонко-тонко, чтобы в миске казалось больше.",
+            "textUk": "Мама спершу виварювала їх цілими. А потім різала тоненько-тоненько, щоб у мисці здавалося більше.",
             "emotion": "sad",
+            "showPortrait": true,
+            "portraitOverride": false
+          },
+          {
+            "text": "Только бы не надорвать. Повреждённый так и останется ядовитым — сколько ни вари.",
+            "textUk": "Тільки б не надірвати. Пошкоджений так і лишиться отруйним — хоч скільки вари.",
+            "emotion": "worried",
             "showPortrait": true,
             "portraitOverride": false
           }
@@ -1275,8 +1354,8 @@
         "title": "Крепкие. Немного, но из них получится похлёбка.",
         "titleUk": "Міцні. Небагато, але з них вийде юшка.",
         "speaker": "esteros-child-thoughts",
-        "text": "Крепкие. Немного, но из них получится похлёбка.",
-        "textUk": "Міцні. Небагато, але з них вийде юшка.",
+        "text": "Целые. Дома выварю — будет хоть немного еды.",
+        "textUk": "Цілі. Удома виварю — буде хоч трохи їжі.",
         "showPortrait": true,
         "emotion": "hopeful",
         "textSpeed": 43,
@@ -1306,7 +1385,9 @@
             "itemId": "esteros-food-roots",
             "qty": 1,
             "actionId": "esteros-food-roots-once",
-            "showPickup": true
+            "showPickup": true,
+            "pickupSound": "assets/stories/audio/esteros/root-pull/found.wav",
+            "pickupVolume": 0.3
           }
         ],
         "repeatRoutes": [
@@ -1756,6 +1837,552 @@
         "links": [],
         "portraitOverride": false,
         "slides": []
+      },
+      {
+        "id": "food-roots-broken",
+        "title": "Оборвался",
+        "titleUk": "Обірвався",
+        "text": "Нет… В руках одна ботва.",
+        "textUk": "Ні… У руках саме бадилля.",
+        "emotion": "tense",
+        "x": 1500,
+        "y": 1710,
+        "slides": [
+          {
+            "text": "Обломок торчит в земле. Ухватиться уже не за что.",
+            "textUk": "Уламок стирчить у землі. Вхопитися вже нема за що.",
+            "emotion": "sad",
+            "showPortrait": true
+          },
+          {
+            "text": "Даже если выкопаю остаток, в котелок его уже нельзя. Зря только руки в земле.",
+            "textUk": "Навіть якщо викопаю рештку, до казанка її вже не можна. Даремно тільки руки в землі.",
+            "emotion": "sad",
+            "showPortrait": true,
+            "portraitOverride": false
+          }
+        ],
+        "kind": "dialogue",
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "links": []
+      },
+      {
+        "id": "food-roots-broken-repeat",
+        "title": "Остался в земле",
+        "titleUk": "Лишився в землі",
+        "text": "Он там, под землёй. А вытащить нечем.",
+        "textUk": "Він там, під землею. А витягти нічим.",
+        "emotion": "sad",
+        "x": 1800,
+        "y": 1710,
+        "slides": [],
+        "kind": "dialogue",
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "links": []
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "emotion": "",
+        "textSpeed": 43,
+        "portraitOverride": false,
+        "branchOverride": true,
+        "editorSceneId": "scene-mvctoydb",
+        "imageMotion": "none",
+        "links": [
+          {
+            "id": "food-map-backwater-visited-0",
+            "to": "",
+            "label": "Пойти туда",
+            "labelUk": "Піти туди",
+            "sceneId": "scene-esteros-food-backwater"
+          },
+          {
+            "id": "food-map-backwater-visited-1",
+            "to": "food-map-stay",
+            "label": "Остаться у карты",
+            "labelUk": "Залишитися біля мапи"
+          }
+        ],
+        "id": "food-map-backwater-visited",
+        "kind": "dialogue",
+        "title": "Глухой затон · уже был",
+        "titleUk": "Глухий затон · уже був",
+        "text": "Я здесь уже был.",
+        "textUk": "Я тут уже був.",
+        "slides": [],
+        "x": 0,
+        "y": 2220
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "emotion": "",
+        "textSpeed": 43,
+        "portraitOverride": false,
+        "branchOverride": true,
+        "editorSceneId": "scene-mvctoydb",
+        "imageMotion": "none",
+        "links": [
+          {
+            "id": "food-map-roots-visited-0",
+            "to": "",
+            "label": "Пойти туда",
+            "labelUk": "Піти туди",
+            "sceneId": "scene-esteros-food-roots"
+          },
+          {
+            "id": "food-map-roots-visited-1",
+            "to": "food-map-stay",
+            "label": "Остаться у карты",
+            "labelUk": "Залишитися біля мапи"
+          }
+        ],
+        "id": "food-map-roots-visited",
+        "kind": "dialogue",
+        "title": "Корневая кочка · уже был",
+        "titleUk": "Коренева купина · уже був",
+        "text": "Я здесь уже был.",
+        "textUk": "Я тут уже був.",
+        "slides": [],
+        "x": 380,
+        "y": 2220
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "emotion": "worried",
+        "textSpeed": 43,
+        "portraitOverride": false,
+        "branchOverride": true,
+        "editorSceneId": "scene-mvctoydb",
+        "imageMotion": "none",
+        "links": [
+          {
+            "id": "food-map-channel-visited-0",
+            "to": "",
+            "label": "Пойти туда",
+            "labelUk": "Піти туди",
+            "sceneId": "scene-esteros-food-channel"
+          },
+          {
+            "id": "food-map-channel-visited-1",
+            "to": "food-map-stay",
+            "label": "Остаться у карты",
+            "labelUk": "Залишитися біля мапи"
+          }
+        ],
+        "id": "food-map-channel-visited",
+        "kind": "dialogue",
+        "title": "Змеиная протока · уже был",
+        "titleUk": "Зміїна протока · уже був",
+        "text": "Я здесь уже был.",
+        "textUk": "Я тут уже був.",
+        "slides": [],
+        "x": 760,
+        "y": 2220
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "emotion": "",
+        "textSpeed": 43,
+        "portraitOverride": false,
+        "branchOverride": true,
+        "editorSceneId": "scene-mvctoydb",
+        "imageMotion": "none",
+        "links": [
+          {
+            "id": "food-map-shore-visited-0",
+            "to": "food-shore-return",
+            "label": "Вернуться на берег",
+            "labelUk": "Повернутися на берег",
+            "sceneId": "scene-mvctoydb"
+          },
+          {
+            "id": "food-map-shore-visited-1",
+            "to": "food-map-stay",
+            "label": "Остаться у карты",
+            "labelUk": "Залишитися біля мапи"
+          }
+        ],
+        "id": "food-map-shore-visited",
+        "kind": "dialogue",
+        "title": "Береговая тропа · уже был",
+        "titleUk": "Берегова стежка · уже був",
+        "text": "Я здесь уже был.",
+        "textUk": "Я тут уже був.",
+        "slides": [],
+        "x": 1140,
+        "y": 2220
+      },
+      {
+        "id": "food-shell-roots-find",
+        "kind": "dialogue",
+        "title": "Ракушка. Створки ещё сомкнуты… Может, не пустая.",
+        "titleUk": "Мушля. Стулки ще зімкнуті… Може, не порожня.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Ракушка. Створки ещё сомкнуты… Может, не пустая.",
+        "textUk": "Мушля. Стулки ще зімкнуті… Може, не порожня.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2100,
+        "y": 2100,
+        "links": [
+          {
+            "id": "food-shell-roots-crack",
+            "to": "food-shell-roots-work",
+            "label": "Забрать ракушку",
+            "labelUk": "Забрати мушлю"
+          },
+          {
+            "id": "food-shell-roots-later",
+            "to": "food-shell-roots-leave",
+            "label": "Пока оставить",
+            "labelUk": "Поки залишити"
+          }
+        ],
+        "repeatRoutes": [
+          {
+            "requires": "food-shell-roots-opened-spoiled",
+            "to": "food-shell-roots-spoiled-repeat"
+          },
+          {
+            "requires": "esteros-shell-roots-taken",
+            "to": "food-shell-roots-repeat"
+          }
+        ]
+      },
+      {
+        "id": "food-shell-roots-work",
+        "kind": "dialogue",
+        "title": "Ракушка на камне",
+        "titleUk": "Мушля на камені",
+        "speaker": "esteros-child-thoughts",
+        "text": "Ракушка на камне",
+        "textUk": "Мушля на камені",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2500,
+        "y": 2100,
+        "links": []
+      },
+      {
+        "id": "food-shell-roots-take",
+        "kind": "dialogue",
+        "title": "Есть немного мяса. Заберу домой.",
+        "titleUk": "Є трохи м’яса. Заберу додому.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Есть немного мяса. Заберу домой.",
+        "textUk": "Є трохи м’яса. Заберу додому.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "hopeful",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2900,
+        "y": 2100,
+        "links": [],
+        "afterEffect": "esteros-shell-roots-taken",
+        "resolveEvent": {
+          "id": "esteros-provisions-for-home",
+          "type": "hope"
+        },
+        "afterWorldActions": [
+          {
+            "type": "giveItem",
+            "itemId": "esteros-food-mussel",
+            "qty": 1,
+            "actionId": "food-shell-roots-reward-once",
+            "showPickup": true,
+            "pickupImage": "assets/stories/esteros/shell-crack/open-meat.png",
+            "pickupSound": "assets/stories/audio/esteros/root-pull/found.wav",
+            "pickupVolume": 0.3
+          }
+        ],
+        "repeatRoutes": [
+          {
+            "requires": "esteros-shell-roots-taken",
+            "to": "food-shell-roots-repeat"
+          }
+        ]
+      },
+      {
+        "id": "food-shell-roots-leave",
+        "kind": "dialogue",
+        "title": "Пока оставлю.",
+        "titleUk": "Поки залишу.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Пока оставлю.",
+        "textUk": "Поки залишу.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2100,
+        "y": 2320,
+        "links": []
+      },
+      {
+        "id": "food-shell-roots-repeat",
+        "kind": "dialogue",
+        "title": "Здесь только пустые створки.",
+        "titleUk": "Тут лише порожні стулки.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Здесь только пустые створки.",
+        "textUk": "Тут лише порожні стулки.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2500,
+        "y": 2320,
+        "links": []
+      },
+      {
+        "id": "food-shell-channel-find",
+        "kind": "dialogue",
+        "title": "Тяжёлая. Может, внутри ещё что-нибудь осталось.",
+        "titleUk": "Важка. Може, всередині ще щось лишилося.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Тяжёлая. Может, внутри ещё что-нибудь осталось.",
+        "textUk": "Важка. Може, всередині ще щось лишилося.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2100,
+        "y": 2600,
+        "links": [
+          {
+            "id": "food-shell-channel-crack",
+            "to": "food-shell-channel-work",
+            "label": "Забрать ракушку",
+            "labelUk": "Забрати мушлю"
+          },
+          {
+            "id": "food-shell-channel-later",
+            "to": "food-shell-channel-leave",
+            "label": "Пока оставить",
+            "labelUk": "Поки залишити"
+          }
+        ],
+        "repeatRoutes": [
+          {
+            "requires": "food-shell-channel-opened-spoiled",
+            "to": "food-shell-channel-spoiled-repeat"
+          },
+          {
+            "requires": "esteros-shell-channel-taken",
+            "to": "food-shell-channel-repeat"
+          }
+        ]
+      },
+      {
+        "id": "food-shell-channel-work",
+        "kind": "dialogue",
+        "title": "Ракушка на камне",
+        "titleUk": "Мушля на камені",
+        "speaker": "esteros-child-thoughts",
+        "text": "Ракушка на камне",
+        "textUk": "Мушля на камені",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2500,
+        "y": 2600,
+        "links": []
+      },
+      {
+        "id": "food-shell-channel-take",
+        "kind": "dialogue",
+        "title": "Есть немного мяса. Заберу домой.",
+        "titleUk": "Є трохи м’яса. Заберу додому.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Есть немного мяса. Заберу домой.",
+        "textUk": "Є трохи м’яса. Заберу додому.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "hopeful",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2900,
+        "y": 2600,
+        "links": [],
+        "afterEffect": "esteros-shell-channel-taken",
+        "resolveEvent": {
+          "id": "esteros-provisions-for-home",
+          "type": "hope"
+        },
+        "afterWorldActions": [
+          {
+            "type": "giveItem",
+            "itemId": "esteros-food-mussel",
+            "qty": 1,
+            "actionId": "food-shell-channel-reward-once",
+            "showPickup": true,
+            "pickupImage": "assets/stories/esteros/shell-crack/open-meat.png",
+            "pickupSound": "assets/stories/audio/esteros/root-pull/found.wav",
+            "pickupVolume": 0.3
+          }
+        ],
+        "repeatRoutes": [
+          {
+            "requires": "esteros-shell-channel-taken",
+            "to": "food-shell-channel-repeat"
+          }
+        ]
+      },
+      {
+        "id": "food-shell-channel-leave",
+        "kind": "dialogue",
+        "title": "Пока оставлю.",
+        "titleUk": "Поки залишу.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Пока оставлю.",
+        "textUk": "Поки залишу.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2100,
+        "y": 2820,
+        "links": []
+      },
+      {
+        "id": "food-shell-channel-repeat",
+        "kind": "dialogue",
+        "title": "Здесь только пустые створки.",
+        "titleUk": "Тут лише порожні стулки.",
+        "speaker": "esteros-child-thoughts",
+        "text": "Здесь только пустые створки.",
+        "textUk": "Тут лише порожні стулки.",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "emotion": "",
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2500,
+        "y": 2820,
+        "links": []
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2500,
+        "y": 2520,
+        "id": "food-shell-roots-spoiled",
+        "kind": "dialogue",
+        "title": "Испорченная ракушка",
+        "titleUk": "Зіпсована мушля",
+        "text": "Снаружи целая… А внутри одна гниль. Даже эту малость не донесу домой.",
+        "textUk": "Зовні ціла… А всередині сама гниль. Навіть цієї дещиці не донесу додому.",
+        "emotion": "sad",
+        "links": []
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-roots",
+        "x": 2500,
+        "y": 2740,
+        "id": "food-shell-roots-spoiled-repeat",
+        "kind": "dialogue",
+        "title": "Испорченная ракушка",
+        "titleUk": "Зіпсована мушля",
+        "text": "Нет. Здесь уже нечего брать.",
+        "textUk": "Ні. Тут уже нічого брати.",
+        "emotion": "sad",
+        "links": []
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2500,
+        "y": 3020,
+        "id": "food-shell-channel-spoiled",
+        "kind": "dialogue",
+        "title": "Испорченная ракушка",
+        "titleUk": "Зіпсована мушля",
+        "text": "Снаружи целая… А внутри одна гниль. Даже эту малость не донесу домой.",
+        "textUk": "Зовні ціла… А всередині сама гниль. Навіть цієї дещиці не донесу додому.",
+        "emotion": "sad",
+        "links": []
+      },
+      {
+        "speaker": "esteros-child-thoughts",
+        "showPortrait": true,
+        "portraitOverride": false,
+        "textSpeed": 43,
+        "imageMotion": "none",
+        "branchOverride": true,
+        "editorSceneId": "scene-esteros-food-channel",
+        "x": 2500,
+        "y": 3240,
+        "id": "food-shell-channel-spoiled-repeat",
+        "kind": "dialogue",
+        "title": "Испорченная ракушка",
+        "titleUk": "Зіпсована мушля",
+        "text": "Нет. Здесь уже нечего брать.",
+        "textUk": "Ні. Тут уже нічого брати.",
+        "emotion": "sad",
+        "links": []
       }
     ],
     "speakers": {
@@ -2205,60 +2832,6 @@
             "firstVisitDialogueId": "dialog-1",
             "spawnX": 54.166666666666664,
             "spawnY": 50,
-            "walkable": [
-              [
-                21,
-                46
-              ],
-              [
-                30,
-                42
-              ],
-              [
-                43,
-                45
-              ],
-              [
-                56,
-                48
-              ],
-              [
-                67,
-                49
-              ],
-              [
-                76,
-                57
-              ],
-              [
-                75,
-                70
-              ],
-              [
-                62,
-                77
-              ],
-              [
-                57,
-                94
-              ],
-              [
-                43,
-                94
-              ],
-              [
-                42,
-                78
-              ],
-              [
-                28,
-                69
-              ],
-              [
-                19,
-                57
-              ]
-            ],
             "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
             "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом.",
             "cameraZoom": 1,
@@ -2294,6 +2867,128 @@
                 "volume": 0.04,
                 "sound": "assets/stories/audio/esteros/shore-water-soft-loop.wav",
                 "markerVisible": false
+              },
+              {
+                "id": "scene-mvctoydb-terrain-block-1",
+                "name": "Непроходимая местность · 1",
+                "nameUk": "Непрохідна місцевість · 1",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 46.54545454545455,
+                "y": 41.63636363636363,
+                "points": [
+                  [
+                    19,
+                    57
+                  ],
+                  [
+                    21,
+                    46
+                  ],
+                  [
+                    30,
+                    42
+                  ],
+                  [
+                    43,
+                    45
+                  ],
+                  [
+                    56,
+                    48
+                  ],
+                  [
+                    67,
+                    49
+                  ],
+                  [
+                    76,
+                    57
+                  ],
+                  [
+                    100,
+                    57
+                  ],
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    57
+                  ]
+                ],
+                "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
+                "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом."
+              },
+              {
+                "id": "scene-mvctoydb-terrain-block-2",
+                "name": "Непроходимая местность · 2",
+                "nameUk": "Непрохідна місцевість · 2",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 50.166666666666664,
+                "y": 75.83333333333333,
+                "points": [
+                  [
+                    19,
+                    57
+                  ],
+                  [
+                    28,
+                    69
+                  ],
+                  [
+                    42,
+                    78
+                  ],
+                  [
+                    43,
+                    94
+                  ],
+                  [
+                    57,
+                    94
+                  ],
+                  [
+                    62,
+                    77
+                  ],
+                  [
+                    75,
+                    70
+                  ],
+                  [
+                    76,
+                    57
+                  ],
+                  [
+                    100,
+                    57
+                  ],
+                  [
+                    100,
+                    100
+                  ],
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0,
+                    57
+                  ]
+                ],
+                "blockedMessage": "Здесь вода или густые заросли. Лучше идти по открытому берегу.",
+                "blockedMessageUk": "Тут вода або густі зарості. Краще йти відкритим берегом."
               }
             ],
             "movementSpeed": 0.5,
@@ -2463,60 +3158,6 @@
           "story": {
             "spawnX": 50,
             "spawnY": 89,
-            "walkable": [
-              [
-                45,
-                97
-              ],
-              [
-                55,
-                97
-              ],
-              [
-                64,
-                78
-              ],
-              [
-                71,
-                62
-              ],
-              [
-                80,
-                42
-              ],
-              [
-                85,
-                27
-              ],
-              [
-                77,
-                25
-              ],
-              [
-                70,
-                41
-              ],
-              [
-                60,
-                56
-              ],
-              [
-                45,
-                61
-              ],
-              [
-                35,
-                58
-              ],
-              [
-                28,
-                64
-              ],
-              [
-                41,
-                81
-              ]
-            ],
             "cameraZoom": 1,
             "movementSpeed": 0.5,
             "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
@@ -2559,6 +3200,128 @@
                 "sound": "assets/stories/audio/esteros/flies-buzzing-mafon2.mp3",
                 "markerVisible": false,
                 "global": false
+              },
+              {
+                "id": "scene-esteros-food-backwater-terrain-block-1",
+                "name": "Непроходимая местность · 1",
+                "nameUk": "Непрохідна місцевість · 1",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 54.54545454545455,
+                "y": 38.45454545454545,
+                "points": [
+                  [
+                    28,
+                    64
+                  ],
+                  [
+                    35,
+                    58
+                  ],
+                  [
+                    45,
+                    61
+                  ],
+                  [
+                    60,
+                    56
+                  ],
+                  [
+                    70,
+                    41
+                  ],
+                  [
+                    77,
+                    25
+                  ],
+                  [
+                    85,
+                    27
+                  ],
+                  [
+                    100,
+                    27
+                  ],
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    64
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
+              },
+              {
+                "id": "scene-esteros-food-backwater-terrain-block-2",
+                "name": "Непроходимая местность · 2",
+                "nameUk": "Непрохідна місцевість · 2",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 55.75,
+                "y": 69.91666666666667,
+                "points": [
+                  [
+                    28,
+                    64
+                  ],
+                  [
+                    41,
+                    81
+                  ],
+                  [
+                    45,
+                    97
+                  ],
+                  [
+                    55,
+                    97
+                  ],
+                  [
+                    64,
+                    78
+                  ],
+                  [
+                    71,
+                    62
+                  ],
+                  [
+                    80,
+                    42
+                  ],
+                  [
+                    85,
+                    27
+                  ],
+                  [
+                    100,
+                    27
+                  ],
+                  [
+                    100,
+                    100
+                  ],
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0,
+                    64
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
               }
             ],
             "ambienceStart": 8,
@@ -2681,57 +3444,25 @@
               "entryId": "food-roots-find",
               "visible": true,
               "opacity": 1
+            },
+            {
+              "id": "food-shell-roots-point",
+              "type": "note",
+              "name": "Ракушка у воды",
+              "nameUk": "Мушля біля води",
+              "x": 63,
+              "y": 42,
+              "size": 32,
+              "markerSize": 22,
+              "entryId": "food-shell-roots-find",
+              "visible": true,
+              "opacity": 1,
+              "hideAfterInteraction": true
             }
           ],
           "story": {
             "spawnX": 50,
             "spawnY": 87,
-            "walkable": [
-              [
-                46,
-                97
-              ],
-              [
-                55,
-                97
-              ],
-              [
-                63,
-                79
-              ],
-              [
-                79,
-                65
-              ],
-              [
-                78,
-                54
-              ],
-              [
-                64,
-                43
-              ],
-              [
-                48,
-                35
-              ],
-              [
-                27,
-                34
-              ],
-              [
-                21,
-                49
-              ],
-              [
-                28,
-                65
-              ],
-              [
-                42,
-                78
-              ]
-            ],
             "cameraZoom": 1.28,
             "movementSpeed": 0.5,
             "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
@@ -2757,6 +3488,120 @@
                 "volume": 0.04,
                 "sound": "assets/stories/audio/esteros/shore-water-soft-loop.wav",
                 "markerVisible": false
+              },
+              {
+                "id": "scene-esteros-food-roots-terrain-block-1",
+                "name": "Непроходимая местность · 1",
+                "nameUk": "Непрохідна місцевість · 1",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 51.7,
+                "y": 39.4,
+                "points": [
+                  [
+                    21,
+                    49
+                  ],
+                  [
+                    27,
+                    34
+                  ],
+                  [
+                    48,
+                    35
+                  ],
+                  [
+                    64,
+                    43
+                  ],
+                  [
+                    78,
+                    54
+                  ],
+                  [
+                    79,
+                    65
+                  ],
+                  [
+                    100,
+                    65
+                  ],
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    49
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
+              },
+              {
+                "id": "scene-esteros-food-roots-terrain-block-2",
+                "name": "Непроходимая местность · 2",
+                "nameUk": "Непрохідна місцевість · 2",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 48.54545454545455,
+                "y": 76.72727272727273,
+                "points": [
+                  [
+                    21,
+                    49
+                  ],
+                  [
+                    28,
+                    65
+                  ],
+                  [
+                    42,
+                    78
+                  ],
+                  [
+                    46,
+                    97
+                  ],
+                  [
+                    55,
+                    97
+                  ],
+                  [
+                    63,
+                    79
+                  ],
+                  [
+                    79,
+                    65
+                  ],
+                  [
+                    100,
+                    65
+                  ],
+                  [
+                    100,
+                    100
+                  ],
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0,
+                    49
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
               }
             ],
             "ambienceStart": 8
@@ -2820,57 +3665,25 @@
               "entryId": "food-nest",
               "visible": true,
               "opacity": 1
+            },
+            {
+              "id": "food-shell-channel-point",
+              "type": "note",
+              "name": "Ракушка у воды",
+              "nameUk": "Мушля біля води",
+              "x": 52,
+              "y": 32,
+              "size": 32,
+              "markerSize": 22,
+              "entryId": "food-shell-channel-find",
+              "visible": true,
+              "opacity": 1,
+              "hideAfterInteraction": true
             }
           ],
           "story": {
             "spawnX": 50,
             "spawnY": 88,
-            "walkable": [
-              [
-                44,
-                97
-              ],
-              [
-                56,
-                97
-              ],
-              [
-                66,
-                76
-              ],
-              [
-                73,
-                63
-              ],
-              [
-                71,
-                53
-              ],
-              [
-                59,
-                46
-              ],
-              [
-                43,
-                30
-              ],
-              [
-                31,
-                26
-              ],
-              [
-                23,
-                35
-              ],
-              [
-                23,
-                53
-              ],
-              [
-                36,
-                72
-              ]
-            ],
             "cameraZoom": 1,
             "movementSpeed": 0.5,
             "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
@@ -2896,6 +3709,120 @@
                 "volume": 0.07,
                 "sound": "assets/stories/audio/esteros/shore-water-soft-loop.wav",
                 "markerVisible": false
+              },
+              {
+                "id": "scene-esteros-food-channel-terrain-block-1",
+                "name": "Непроходимая местность · 1",
+                "nameUk": "Непрохідна місцевість · 1",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 47.54545454545455,
+                "y": 38.36363636363637,
+                "points": [
+                  [
+                    23,
+                    53
+                  ],
+                  [
+                    23,
+                    35
+                  ],
+                  [
+                    31,
+                    26
+                  ],
+                  [
+                    43,
+                    30
+                  ],
+                  [
+                    59,
+                    46
+                  ],
+                  [
+                    71,
+                    53
+                  ],
+                  [
+                    73,
+                    63
+                  ],
+                  [
+                    100,
+                    63
+                  ],
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    53
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
+              },
+              {
+                "id": "scene-esteros-food-channel-terrain-block-2",
+                "name": "Непроходимая местность · 2",
+                "nameUk": "Непрохідна місцевість · 2",
+                "enabled": true,
+                "blocked": true,
+                "occlusion": false,
+                "markerVisible": false,
+                "x": 49.8,
+                "y": 77.4,
+                "points": [
+                  [
+                    23,
+                    53
+                  ],
+                  [
+                    36,
+                    72
+                  ],
+                  [
+                    44,
+                    97
+                  ],
+                  [
+                    56,
+                    97
+                  ],
+                  [
+                    66,
+                    76
+                  ],
+                  [
+                    73,
+                    63
+                  ],
+                  [
+                    100,
+                    63
+                  ],
+                  [
+                    100,
+                    100
+                  ],
+                  [
+                    0,
+                    100
+                  ],
+                  [
+                    0,
+                    53
+                  ]
+                ],
+                "blockedMessage": "Вода и вязкий ил. Лучше держаться суши.",
+                "blockedMessageUk": "Вода й в’язкий мул. Краще триматися суші."
               }
             ],
             "cameraOffsetX": 0,
@@ -3170,7 +4097,8 @@
                 "y": 32,
                 "width": 5,
                 "height": 5.5
-              }
+              },
+              "visitedNodeId": "food-map-backwater-visited"
             },
             {
               "id": "food-roots",
@@ -3189,7 +4117,8 @@
                 "y": 25,
                 "width": 5,
                 "height": 5.5
-              }
+              },
+              "visitedNodeId": "food-map-roots-visited"
             },
             {
               "id": "food-channel",
@@ -3208,7 +4137,8 @@
                 "y": 31,
                 "width": 5,
                 "height": 5.5
-              }
+              },
+              "visitedNodeId": "food-map-channel-visited"
             },
             {
               "id": "food-shore",
@@ -3227,7 +4157,8 @@
                 "y": 25,
                 "width": 5,
                 "height": 5.5
-              }
+              },
+              "visitedNodeId": "food-map-shore-visited"
             }
           ],
           "refreshOnFlags": true,
@@ -3239,11 +4170,18 @@
         "itemId": "esteros-food-roots",
         "name": "Болотные корни",
         "nameUk": "Болотні корені",
-        "description": "Три небольших корня, добытых на сухой кочке. Скудный припас для дома.",
-        "descriptionUk": "Три невеликі корені, знайдені на сухій купині. Мізерний припас для дому.",
+        "description": "Несколько целых болотных корней. Сырые ядовиты: перед едой их нужно выварить целиком. Повреждённые непригодны в пищу.",
+        "descriptionUk": "Кілька цілих болотних коренів. Сирі отруйні: перед їжею їх треба виварити цілими. Пошкоджені непридатні до їжі.",
         "image": "assets/stories/items/esteros/marsh-roots.png",
         "qty": 1,
-        "stackable": false
+        "stackable": false,
+        "inspectImage": "assets/stories/items/esteros/marsh-roots.png",
+        "inspectSound": "assets/stories/audio/heavy-cloth-rustle-jacobzeier-163164.mp3",
+        "inspectVolume": 0.09,
+        "inspectSpeaker": "Эстерос · мысли",
+        "inspectSpeakerUk": "Естерос · думки",
+        "inspectText": "Немного. Но домой я иду уже не с пустыми руками.",
+        "inspectTextUk": "Небагато. Але додому я йду вже не з порожніми руками."
       },
       {
         "itemId": "esteros-food-eggs",
@@ -3266,6 +4204,47 @@
         "stackable": false,
         "image": "assets/stories/items/esteros/repaired-water-jug-v1.png",
         "inspectImage": "assets/stories/items/esteros/repaired-water-jug-v1.png"
+      },
+      {
+        "itemId": "esteros-food-mussel",
+        "name": "Мясо моллюска",
+        "nameUk": "М’ясо молюска",
+        "description": "Немного мяса из раскрытой речной ракушки. Скудный припас для дома.",
+        "descriptionUk": "Трохи м’яса з розкритої річкової мушлі. Убогий припас для дому.",
+        "image": "assets/stories/esteros/shell-crack/open-meat.png",
+        "inspectImage": "assets/stories/esteros/shell-crack/open-meat.png",
+        "qty": 1,
+        "stackable": true,
+        "inspectSound": "assets/stories/audio/heavy-cloth-rustle-jacobzeier-163164.mp3",
+        "inspectVolume": 0.09,
+        "inspectSpeaker": "Эстерос · мысли",
+        "inspectSpeakerUk": "Естерос · думки",
+        "inspectText": "Совсем немного. Но и это заберу домой.",
+        "inspectTextUk": "Зовсім небагато. Але й це заберу додому."
+      },
+      {
+        "itemId": "food-shell-roots-work-closed-item",
+        "name": "Закрытая ракушка",
+        "nameUk": "Закрита мушля",
+        "description": "Тяжёлые створки плотно сомкнуты. Можно расколоть камнем.",
+        "descriptionUk": "Важкі стулки щільно зімкнуті. Можна розколоти каменем.",
+        "category": "story",
+        "stackable": false,
+        "image": "assets/stories/esteros/shell-crack/whole.png",
+        "inspectImage": "assets/stories/esteros/shell-crack/whole.png",
+        "inspectVolume": 0.09
+      },
+      {
+        "itemId": "food-shell-channel-work-closed-item",
+        "name": "Закрытая ракушка",
+        "nameUk": "Закрита мушля",
+        "description": "Тяжёлые створки плотно сомкнуты. Можно расколоть камнем.",
+        "descriptionUk": "Важкі стулки щільно зімкнуті. Можна розколоти каменем.",
+        "category": "story",
+        "stackable": false,
+        "image": "assets/stories/esteros/shell-crack/whole.png",
+        "inspectImage": "assets/stories/esteros/shell-crack/whole.png",
+        "inspectVolume": 0.09
       }
     ],
     "player": {
@@ -3530,7 +4509,8 @@
                   "y": 32,
                   "width": 5,
                   "height": 5.5
-                }
+                },
+                "visitedNodeId": "food-map-backwater-visited"
               },
               {
                 "id": "food-roots",
@@ -3549,7 +4529,8 @@
                   "y": 25,
                   "width": 5,
                   "height": 5.5
-                }
+                },
+                "visitedNodeId": "food-map-roots-visited"
               },
               {
                 "id": "food-channel",
@@ -3568,7 +4549,8 @@
                   "y": 31,
                   "width": 5,
                   "height": 5.5
-                }
+                },
+                "visitedNodeId": "food-map-channel-visited"
               },
               {
                 "id": "food-shore",
@@ -3587,7 +4569,8 @@
                   "y": 25,
                   "width": 5,
                   "height": 5.5
-                }
+                },
+                "visitedNodeId": "food-map-shore-visited"
               }
             ],
             "refreshOnFlags": true,
@@ -3619,7 +4602,9 @@
         "objectiveUk": "Здобути їжу. Оглянути найближчі місця на маминій мапі.",
         "dialogueIds": [
           "food-roots-take",
-          "food-eggs-take"
+          "food-eggs-take",
+          "food-shell-roots-take",
+          "food-shell-channel-take"
         ],
         "nextId": "food-return",
         "flag": "food-found"
@@ -3662,7 +4647,67 @@
         "scareImage": "assets/stories/esteros/snake/strike.png",
         "sound": "assets/stories/audio/esteros/snake-bite-01-tight.wav",
         "soundVolume": 1,
-        "soundRate": 4
+        "soundRate": 4,
+        "heartbeatVolume": 0.52,
+        "biteHoldSeconds": 8,
+        "biteFadeSeconds": 16,
+        "tremorStrength": 3
+      },
+      "rootPull": {
+        "enabled": true,
+        "startNodeId": "food-roots-work",
+        "successNodeId": "food-roots-take",
+        "failureNodeId": "food-roots-broken",
+        "abortNodeId": "food-roots-leave",
+        "repeatNodeId": "food-roots-take",
+        "failureRepeatNodeId": "food-roots-broken-repeat",
+        "successFlag": "esteros-root-pull-won",
+        "failureFlag": "esteros-root-pull-broken",
+        "image": "assets/stories/esteros/root-pull/soil-closeup-v1.png",
+        "rootImage": "assets/stories/esteros/root-pull/root-sprite-v1.png",
+        "soundEnabled": true,
+        "soundVolume": 0.3,
+        "rockSound": "assets/stories/audio/esteros/root-pull/rock.wav",
+        "strainSound": "assets/stories/audio/esteros/root-pull/strain.wav",
+        "breakSound": "assets/stories/audio/esteros/root-pull/break.wav",
+        "releaseSound": "assets/stories/audio/esteros/root-pull/release.wav"
+      },
+      "shellCrack": {
+        "enabled": true,
+        "soundEnabled": true,
+        "soundVolume": 0.3,
+        "image": "assets/stories/esteros/shell-crack/stone-background.png",
+        "wholeImage": "assets/stories/esteros/shell-crack/whole.png",
+        "crackedImage": "assets/stories/esteros/shell-crack/cracked.png",
+        "openImage": "assets/stories/esteros/shell-crack/open-meat.png",
+        "hitSound": "assets/stories/audio/esteros/shell-crack/recorded-v2/hit-01.wav",
+        "openSound": "assets/stories/audio/esteros/shell-crack/recorded-v2/open.wav",
+        "encounters": [
+          {
+            "startNodeId": "food-shell-roots-work",
+            "successNodeId": "food-shell-roots-take",
+            "abortNodeId": "food-shell-roots-leave",
+            "repeatNodeId": "food-shell-roots-repeat",
+            "successFlag": "food-shell-roots-opened",
+            "spoiledNodeId": "food-shell-roots-spoiled",
+            "spoiledRepeatNodeId": "food-shell-roots-spoiled-repeat",
+            "inventoryItemId": "food-shell-roots-work-closed-item"
+          },
+          {
+            "startNodeId": "food-shell-channel-work",
+            "successNodeId": "food-shell-channel-take",
+            "abortNodeId": "food-shell-channel-leave",
+            "repeatNodeId": "food-shell-channel-repeat",
+            "successFlag": "food-shell-channel-opened",
+            "spoiledNodeId": "food-shell-channel-spoiled",
+            "spoiledRepeatNodeId": "food-shell-channel-spoiled-repeat",
+            "inventoryItemId": "food-shell-channel-work-closed-item"
+          }
+        ],
+        "spoiledChance": 20,
+        "spoiledImage": "assets/stories/esteros/shell-crack/open-spoiled.png",
+        "hammerImage": "assets/stories/esteros/shell-crack/hammerstone-v1.png",
+        "collectBeforeCrack": true
       }
     }
   }

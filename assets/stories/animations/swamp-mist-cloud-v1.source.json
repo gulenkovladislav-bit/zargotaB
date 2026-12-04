@@ -1,0 +1,8 @@
+{
+  "asset": "swamp-mist-cloud-v1.png",
+  "date": "2026-11-15",
+  "source": "OpenAI built-in image generation, transparent background",
+  "purpose": "Shared swampMist particle texture and alpha boundary mask, replacing CSS gradient rectangles in every existing placement.",
+  "direction": "Low desaturated sage-grey swamp mist, uneven feathered edges on every side, asymmetric lobes and internal wisps. No scenery or opaque backdrop.",
+  "integration": "Original generated alpha preserved. Runtime opacity, size, rotation, count, animation speed and saved positions remain unchanged."
+}

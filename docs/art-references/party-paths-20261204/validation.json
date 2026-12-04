@@ -1,0 +1,13 @@
+{
+  "heroes": 5,
+  "visions": 15,
+  "errors": [],
+  "checks": [
+    "RU/UK",
+    "phone390/320",
+    "GM panel",
+    "icon loading",
+    "read-only viewing",
+    "Escape"
+  ]
+}

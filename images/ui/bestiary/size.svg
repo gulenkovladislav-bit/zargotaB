@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="patina" x2=".4" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#d1c19b"/>
+      <stop offset=".24" stop-color="#949c8e"/>
+      <stop offset=".62" stop-color="#879c97"/>
+      <stop offset="1" stop-color="#616e67"/>
+    </linearGradient>
+  </defs>
+  <g transform="rotate(-22 32 32)" stroke-linejoin="round">
+    <rect x="3" y="21" width="58" height="23" rx="3" fill="#494d46" stroke="#292b28" stroke-width="2"/>
+    <rect x="3" y="19" width="58" height="22" rx="3" fill="url(#patina)" stroke="#b8ae91" stroke-width="1.8"/>
+    <path d="M6 21h52" stroke="#dad1b2" stroke-linecap="round" stroke-width="1.4"/>
+    <circle cx="10" cy="33" r="3" fill="#343d36" stroke="#c7b893" stroke-width="1.4"/>
+    <path d="M19 21v12m7-12v7m7-7v12m7-12v7m7-7v12m7-12v7" fill="none" stroke="#36443f" stroke-width="3"/>
+    <path d="M17 37h39" fill="none" stroke="#b3b19c" stroke-width="1.2"/>
+  </g>
+</svg>

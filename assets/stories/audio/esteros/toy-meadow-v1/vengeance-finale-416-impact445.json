@@ -1,0 +1,14 @@
+{
+  "source": "vengeance-instrumental.mp3",
+  "file": "vengeance-finale-416-impact445.m4a",
+  "sourceStartSeconds": 256,
+  "sourceImpactSeconds": 285,
+  "impactSeconds": 29,
+  "durationSeconds": 31,
+  "fadeInSeconds": 0.15,
+  "fadeOutStartSeconds": 29.4,
+  "fadeOutSeconds": 1.6,
+  "status": "scene-sync-implemented",
+  "notes": "После выхода правых духов, паузы и выхода волшебника начинается музыка. Шесть реплик автоматически занимают 0–27 секунд. Попадание: 29-я секунда (4:45 исходника), затемнение и двухсекундный хвост.",
+  "notesUk": "Після виходу правих духів, паузи та виходу чарівника починається музика. Шість реплік автоматично займають 0–27 секунд. Влучання: 29-та секунда (4:45 оригіналу), затемнення і двосекундний хвіст."
+}

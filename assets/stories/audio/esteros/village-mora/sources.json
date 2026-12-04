@@ -1,0 +1,64 @@
+[
+  {
+    "file": "cough-behind-door.wav",
+    "author": "OwlStorm",
+    "source": "https://freesound.org/people/OwlStorm/sounds/151217/",
+    "license": "CC0 1.0",
+    "processing": "Mono, low-pass, attenuated peak, short fades; cough repeated softly three times",
+    "peak": 0.11,
+    "duration": 3.7651875
+  },
+  {
+    "file": "creak-behind-door.wav",
+    "author": "soundofsong",
+    "source": "https://freesound.org/people/soundofsong/sounds/647646/",
+    "license": "CC0 1.0",
+    "processing": "Mono, low-pass, attenuated peak, short fades",
+    "peak": 0.065,
+    "duration": 1.2137291666666667
+  },
+  {
+    "file": "breath-behind-door.wav",
+    "author": "OwlStorm",
+    "source": "https://freesound.org/people/OwlStorm/sounds/151215/",
+    "license": "CC0 1.0",
+    "processing": "Mono, low-pass, attenuated peak, short fades",
+    "peak": 0.08,
+    "duration": 4.269
+  },
+  {
+    "file": "breath-fading-behind-door.wav",
+    "author": "OwlStorm",
+    "source": "https://freesound.org/people/OwlStorm/sounds/151215/",
+    "license": "CC0 1.0",
+    "derivedFrom": "breath-behind-door.wav",
+    "processing": "Four progressively slower and quieter phrases; increasing silent pauses; faded edges; no normalization boost",
+    "duration": 24.9939375,
+    "segments": [
+      {
+        "start": 0.0,
+        "duration": 4.268979166666667,
+        "peak": 0.071990966796875,
+        "speed": 1
+      },
+      {
+        "start": 4.968979166666666,
+        "duration": 4.743291666666667,
+        "peak": 0.051971435546875,
+        "speed": 0.9
+      },
+      {
+        "start": 11.112270833333334,
+        "duration": 5.403770833333334,
+        "peak": 0.031890869140625,
+        "speed": 0.79
+      },
+      {
+        "start": 18.716041666666666,
+        "duration": 6.277895833333333,
+        "peak": 0.01275634765625,
+        "speed": 0.68
+      }
+    ]
+  }
+]

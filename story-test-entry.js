@@ -74,7 +74,7 @@
   const seen=new Set(),by=new Map((data.nodes||[]).map(n=>[n.id,n]));
   function visit(id){if(!id||seen.has(id)||!by.has(id))return;seen.add(id);ids.add(id);const n=by.get(id);
    for(const page of [n,...(n.slides||[])])for(const link of page.links||[])if(!link.sceneId||link.sceneId===target)visit(link.to);
-   const game=data.minigames?.snakeReach;if(game?.enabled&&game.startNodeId===id){visit(game.successNodeId);visit(game.failureNodeId);}
+   for(const game of [data.minigames?.snakeReach,data.minigames?.rootPull,...(data.minigames?.shellCrack?.enabled?(data.minigames.shellCrack.encounters||[]).map(e=>({...e,enabled:true})):[])])if(game?.enabled&&game.startNodeId===id){visit(game.successNodeId);visit(game.failureNodeId);visit(game.abortNodeId);visit(game.failureRepeatNodeId);visit(game.repeatNodeId);}
   }
   const record=(data.scenes||[]).find(r=>r.id===target),scene=target===data.activeSceneId?data.scene:record?.scene;
   visit(scene?.story?.firstVisitDialogueId);
@@ -83,6 +83,44 @@
   return ids;
  }
  function defaultQuest(data,target){const ids=locationIds(data,target);return (data.quests||[]).find(q=>[q.dialogueId,...(q.dialogueIds||[])].some(id=>ids.has(id)))?.id||data.initialQuestId||'';}
+ // An explicit late-scene test preset snapshots only authored prerequisites.
+ // It never plays animations/dialogues or gives their branching rewards.
+ function prepareSelectedQuest(data,state,target,selected){
+  const quest=(data.quests||[]).find(q=>q.id===selected),preset=quest?.testPreparation;
+  if(!preset||preset.sceneId!==target)return;
+  const selectedEnds=new Set([quest.dialogueId,...(quest.dialogueIds||[])].filter(Boolean));
+  function patch(a){
+   if(a.enabled===false||a.sceneId!==target||!a.id)return;
+   const kind=a.kind||'tokens',record=(data.scenes||[]).find(r=>r.id===target),scene=record?.scene;
+   const original=(kind==='tokens'?scene?.tokens:kind==='layers'?scene?.layers:scene?.story?.[kind])?.find(o=>o.id===a.id);
+   if(!original)return;
+   let values;
+   if(a.type==='reveal')values={visible:true,hidden:false,enabled:true,opacity:original.opacity??1};
+   else if(a.type==='hide')values={visible:false,markerVisible:false,opacity:0};
+   else if(a.type==='enable'||a.type==='disable')values={enabled:a.type==='enable'};
+   else if(a.type==='move'&&!a.toHero&&a.points?.length){const p=a.points.at(-1);if(p.length===2&&p.every(Number.isFinite))values={x:p[0],y:p[1],visible:!a.hide,enabled:true};}
+   if(!values)return;
+   const key=JSON.stringify([target,kind,a.id]),objects=state.quests.actionObjects||(state.quests.actionObjects={});
+   objects[key]={sceneId:target,kind,id:a.id,values:Object.assign({},objects[key]?.values,values)};
+  }
+  for(const id of preset.nodeIds||[]){
+   const node=(data.nodes||[]).find(n=>n.id===id);
+   if(!node||selectedEnds.has(id)||node.editorSceneId!==target)continue;
+   const completed=(data.quests||[]).filter(q=>q.id!==selected&&[q.dialogueId,...(q.dialogueIds||[])].includes(id));
+   for(const q of completed){if(!state.quests.done.includes(q.id))state.quests.done.push(q.id);if(q.flag)state.flags[q.flag]=true;(w.ZargotaStoryQuestActions.list(q)||[]).forEach(patch);}
+   for(const page of [node,...(node.slides||[])]){
+    (page.beforeWorldActions||[]).forEach(patch);if(page.effect)state.flags[page.effect]=true;
+    (page.afterPageActions||[]).forEach(patch);if(page.afterEffect)state.flags[page.afterEffect]=true;
+    (page.afterWorldActions||[]).forEach(patch);
+   }
+   state.completedDialogues[id]=true;if(!state.visited.includes(id))state.visited.push(id);
+  }
+  for(const id of new Set(preset.ingredientIds||[])){
+   const item=w.ZargotaStoryItems.list(data).find(i=>i.itemId===id);
+   if(item&&!(state.character?.inventoryItems||[]).some(i=>i.itemId===id&&Number(i.qty??1)>0))w.ZargotaStoryItems.give(state.character,item,1);
+  }
+  state.quests.active=selected;
+ }
  // Test-only union of rewards and completion from every earlier editor location.
  function prepareAll(data,target,selectedQuestId){
   const records=data.scenes||[],index=records.findIndex(r=>r.id===target);
@@ -112,7 +150,11 @@
   }
   helpers.complete(data,state,Array.from(quests.values()));
   state.sceneId=target;state.nodeId='';
-  return {ok:true,state};
+  prepareSelectedQuest(source,state,target,selectedQuestId===undefined?defaultQuest(source,target):selectedQuestId);
+  const preset=(source.quests||[]).find(q=>q.id===state.quests.active)?.testPreparation;
+  const entry=preset?.sceneId===target&&(source.nodes||[]).find(n=>n.id===preset.entryNodeId&&n.editorSceneId===target);
+  const position=entry&&preset.startPosition;
+  return {ok:true,state,entryNodeId:entry?.id||'',startPosition:Array.isArray(position)&&position.length===2&&position.every(Number.isFinite)?position.slice():null};
  }
  function choose(data,done){
   const dialog=document.createElement('dialog');dialog.className='zg-custom-menu';
@@ -122,8 +164,8 @@
   const list=document.createElement('div');list.className='zg-custom-options';
   let selected=defaultQuest(data,data.activeSceneId);
   const buttons=[];
-  [{id:'',title:t('Без задания','Без завдання')},...(data.quests||[])].forEach(q=>{
-   const b=document.createElement('button');b.type='button';b.textContent=t(q.title||q.id,q.titleUk||q.title||q.id);const objective=t(q.objective||'',q.objectiveUk||q.objective||'');if(objective){const detail=document.createElement('small');detail.textContent=objective;detail.style.display='block';b.append(detail);}
+  [{id:'',title:t('Без задания','Без завдання')},...(data.quests||[]),...(data.activeSceneId==='scene-esteros-family-hut'&&data.minigames?.strawStory?.enabled?[{id:'test-toy-final-scene',title:'Тест · Финальная сцена',titleUk:'Тест · Фінальна сцена'},{id:'test-toy-final-charge',title:'Тест · Перед рывком рыцаря',titleUk:'Тест · Перед ривком лицаря'},{id:'test-toy-final-epilogue',title:'Тест · Эпилог у постели',titleUk:'Тест · Епілог біля ліжка'}]:[])].forEach(q=>{
+   const b=document.createElement('button');b.type='button';b.textContent=t(q.title||q.id,q.titleUk||q.title||q.id);const preset=q.testPreparation?.sceneId===data.activeSceneId?q.testPreparation:null;const objective=t(preset?.description||q.objective||'',preset?.descriptionUk||q.objectiveUk||q.objective||'');if(objective){const detail=document.createElement('small');detail.textContent=objective;detail.style.display='block';b.append(detail);}
    const update=()=>b.setAttribute('aria-pressed',String(selected===q.id));buttons.push(update);update();
    b.onclick=()=>{selected=q.id;buttons.forEach(fn=>fn());};list.appendChild(b);
   });

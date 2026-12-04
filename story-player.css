@@ -13,6 +13,8 @@
 .zg-story-quest h1{width:max-content;max-width:100%;margin:0 0 8px;padding:4px 20px 7px 0;font-size:clamp(21px,1.9vw,28px);background:linear-gradient(90deg,#050709a0,transparent);border-bottom:1px solid #b58f4b60}
 .zg-story-quest h1::after{display:none}
 .zg-story-quest p{padding:0 0 0 5px;font-size:clamp(13px,1.15vw,16px)}
+.zg-story-quest :is([data-play-title],[data-play-objective]):empty{display:none}
+.zg-story-quest:not(:has([data-play-title]:not(:empty),[data-play-objective]:not(:empty),[data-side-quests]:not([hidden]):not(:empty))){display:none}
 @media(max-width:760px){.zg-story-speaker-frame{width:108px;height:108px}.zg-story-quest{max-width:62vw;padding:0}.zg-story-quest h1{font-size:18px}.zg-story-quest p{font-size:12px}}
 .zg-story-play-token img{filter:brightness(1.35)}
 /* Opt-in full-body art; existing portrait tokens retain their presentation. */
@@ -118,6 +120,9 @@
 :is(#zg-story-player,.zg-story-dialogue-preview,.zg-card-dialogue-layer)[data-dialogue-skin][data-portrait-border=true] .zg-story-speaker-frame::after{content:'';position:absolute;inset:0;border:2px solid #b8a071;border-radius:inherit;box-shadow:inset 0 0 0 2px #fff2,0 2px 12px #0009;pointer-events:none}
 .zg-story-player[data-dialogue-skin][data-portrait-border=true] .zg-story-portrait-clip{background:#131a18}
 .zg-story-player[data-dialogue-skin] .zg-story-portrait-clip{mask-image:radial-gradient(ellipse closest-side,#000 var(--portrait-core,57%),transparent 100%);-webkit-mask-image:radial-gradient(ellipse closest-side,#000 var(--portrait-core,57%),transparent 100%)}
+.zg-story-dialogue[data-speaker="lin-in-lecturer"] .zg-story-portrait-clip > img {
+  translate:0 4%;
+}
 .zg-story-player[data-dialogue-skin] .zg-story-portrait-clip img{mask:none!important;-webkit-mask:none!important}
 :is(#zg-story-player,.zg-story-dialogue-preview,.zg-card-dialogue-layer)[data-dialogue-skin][data-portrait-shape=rounded] .zg-story-speaker-frame{border-radius:46% 46% 22% 22% / 40% 40% 24% 24%}
 .zg-story-player[data-dialogue-skin][data-portrait-shape=rounded] .zg-story-portrait-clip{mask-image:linear-gradient(transparent,#000 calc((100% - var(--portrait-core,57%))/2) calc(100% - (100% - var(--portrait-core,57%))/2),transparent);-webkit-mask-image:linear-gradient(transparent,#000 calc((100% - var(--portrait-core,57%))/2) calc(100% - (100% - var(--portrait-core,57%))/2),transparent)}
@@ -174,6 +179,7 @@
 #zg-story-actors .zg-story-bag-slot{position:relative;aspect-ratio:1;min-width:0;padding:8px;border:1px solid #70603b80;border-radius:6px;background:linear-gradient(#161710,#0b0d09);box-shadow:inset 0 1px 5px #0008}
 #zg-story-actors .zg-story-bag-slot:disabled{opacity:1;cursor:default}
 .zg-story-bag-slot img{width:100%;height:100%;object-fit:contain}
+#zg-story-actors.zg-story-play-bag img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .zg-story-bag-slot small{position:absolute;bottom:3px;right:6px;font-size:16px;color:#f3e7c7;text-shadow:0 2px 3px #000}
 .zg-story-bag-slot b{position:absolute;top:3px;left:5px;color:#d7b55f;font-size:11px}
 .zg-story-bag-slot span{font-size:11px;overflow-wrap:anywhere}
@@ -262,7 +268,7 @@
 .zg-fx-settings label{display:block;margin:12px 0;font-size:13px}.zg-fx-settings input,.zg-fx-settings select{display:block;width:100%;box-sizing:border-box}
 .zg-fx-settings output,.zg-fx-settings p{font-size:12px;color:#c0c7b7;line-height:1.5}.zg-fx-settings button{padding:8px 12px;margin-top:8px}
 .zg-screen-fx{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:0}
-.zg-screen-fx[data-effect=damage]{background:radial-gradient(ellipse at center,transparent 38%,#78040770 68%,#d11a20ed 100%)}
+.zg-screen-fx[data-effect=damage],.zg-coach-burn-vision::after{background:radial-gradient(ellipse at center,transparent 38%,#78040770 68%,#d11a20ed 100%)}
 .zg-screen-fx[data-effect=sleep]{background:radial-gradient(ellipse at center,transparent 15%,#080616b5 52%,#000 85%)}
 .zg-screen-fx[data-effect=fire]{background:radial-gradient(ellipse at 8% 100%,#ffb02bdc,transparent 32%),radial-gradient(ellipse at 95% 100%,#ff830fea,transparent 30%),radial-gradient(ellipse at center,transparent 48%,#c43204d9 88%,#ffc83be0 100%)}
 .zg-screen-fx[data-effect=fire]::after{content:'';position:absolute;inset:65% 0 0;background:repeating-conic-gradient(from 150deg at 50% 100%,#ffdc5270 0deg,transparent 15deg 40deg);filter:blur(12px);transform-origin:bottom;animation:zgFlameRise 3s ease-out both}
@@ -331,7 +337,8 @@
 .zg-story-side-quests strong{display:block;color:#dfc487;font-size:1.05em}
 .zg-story-side-quests[hidden]{display:none}
 .zg-story-dialogue .zg-dialogue-page-nav{left:auto;right:4vw;bottom:14px;margin:0;z-index:3}
-.zg-story-bag-button.has-new-items::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#f0cd75;border:2px solid #302719;box-shadow:0 0 5px #e9bf6470;pointer-events:none}
+.zg-story-bag-button.has-new-items::after,
+.zg-story-bag-button.has-new-sketch::after{content:'';position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:#f0cd75;border:2px solid #302719;box-shadow:0 0 5px #e9bf6470;pointer-events:none}
 .zg-story-bag-button.has-new-items::before{content:attr(data-new-item-label);position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:calc(100vw - 48px);padding:8px 12px;border:1px solid #b99b59;border-radius:9px;background:linear-gradient(145deg,#302a1af5,#111710f5);color:#f4dfaa;font:600 14px/1.3 Georgia,serif;white-space:normal;box-shadow:0 4px 15px #0009,inset 0 0 0 2px #d6b76a12;pointer-events:none;animation:zg-story-new-item-glow 1.8s ease-in-out infinite}
 @keyframes zg-story-new-item-glow{0%,100%{opacity:1;box-shadow:0 4px 15px #0009,0 0 9px #d6b76a35}50%{opacity:.6;box-shadow:0 4px 15px #0009,0 0 3px #d6b76a15}}
 #zg-story-actors .zg-story-bag-slot.is-new-item{border-color:#d6b76a;box-shadow:inset 0 0 12px #d6b76a25,0 0 5px #d6b76a35}
@@ -374,7 +381,7 @@
 .zg-music-editor summary{cursor:pointer}
 .zg-quests-editor button,.zg-quest-map-preview button{padding:10px 16px;background:#273d30;color:#eed6a0;border:1px solid #8e8156;border-radius:8px}
 .zg-quest-map-preview{background:#14231e;color:#e6ddc5;border:1px solid #8e8156;border-radius:10px}
-.zg-story-player .zg-story-dialogue,.zg-story-player .zg-story-dialogue[data-narrator="true"]{height:var(--dialogue-block-height,180px);padding:12px 4vw 24px;grid-template-columns:clamp(160px,19vw,260px) minmax(0,1fr)!important;overflow:visible}
+.zg-story-player .zg-story-dialogue,.zg-story-player .zg-story-dialogue[data-narrator="true"]{height:var(--dialogue-block-height,240px);padding:12px 4vw 24px;grid-template-columns:clamp(160px,19vw,260px) minmax(0,1fr)!important;overflow:visible}
 .zg-story-player .zg-story-dialogue[data-narrator="true"]{grid-template-columns:minmax(0,1fr)!important}
 .zg-story-player .zg-story-dialogue .zg-story-speaker-frame{position:absolute;left:2vw;bottom:18px;width:clamp(128px,15vw,210px);height:auto;max-height:none;align-self:auto;aspect-ratio:1}
 .zg-story-player .zg-story-dialogue .zg-story-dialogue-body,.zg-story-player .zg-story-dialogue[data-narrator="true"] .zg-story-dialogue-body{padding:0 8px 2px 0;justify-content:flex-start;gap:0}
@@ -400,7 +407,7 @@
 @media(min-width:1000px){
  .zg-story-player .zg-story-dialogue[data-narrator="true"] .zg-story-answers:has(>button.is-choice:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:10px}
 }
-@media(max-width:760px){.zg-story-player .zg-story-dialogue,.zg-story-player .zg-story-dialogue[data-narrator="true"]{grid-template-columns:58px minmax(0,1fr)!important;padding:8px 10px 24px;height:var(--dialogue-block-height,180px)}.zg-story-player .zg-story-dialogue[data-narrator="true"]{grid-template-columns:minmax(0,1fr)!important}.zg-story-player .zg-story-dialogue .zg-story-speaker-frame{left:10px;width:58px}.zg-story-player .zg-story-dialogue .zg-story-dialogue-body,.zg-story-player .zg-story-dialogue[data-narrator="true"] .zg-story-dialogue-body{padding:8px 4px}}
+@media(max-width:760px){.zg-story-player .zg-story-dialogue,.zg-story-player .zg-story-dialogue[data-narrator="true"]{grid-template-columns:58px minmax(0,1fr)!important;padding:8px 10px 24px;height:var(--dialogue-block-height,240px)}.zg-story-player .zg-story-dialogue[data-narrator="true"]{grid-template-columns:minmax(0,1fr)!important}.zg-story-player .zg-story-dialogue .zg-story-speaker-frame{left:10px;width:58px}.zg-story-player .zg-story-dialogue .zg-story-dialogue-body,.zg-story-player .zg-story-dialogue[data-narrator="true"] .zg-story-dialogue-body{padding:8px 4px}}
 .zg-story-zone-marker.is-attention{color:#ffc078;border-color:#ed9a43;background:#21180f;box-shadow:0 0 13px #ed91384d}
 
 .zg-live-text-setting{display:flex;align-items:center;gap:8px}
@@ -420,3 +427,273 @@
 
 /* Space advances narration. Only explicit Tab navigation paints gameplay focus rings. */
 #zg-story-player:not(.is-keyboard-navigation) :is(.zg-story-play-token,.zg-story-zone-marker,.zg-story-answers button):focus-visible{outline:none}
+
+/* Scene props retain the original PNG alpha and proportions. */
+.zg-story-play-token.is-scene-object{border:0!important;border-radius:0;background:transparent!important;box-shadow:none;padding:0;overflow:visible}
+.zg-story-play-token.is-scene-object img{object-fit:contain!important;object-position:center!important;border-radius:0!important;filter:none;transform:rotate(var(--object-rotation,0deg));width:100%;height:100%}
+.zg-story-play-token.is-scene-object .zg-story-token-name{display:none}
+
+/* A blank authored reply remains a real input target, including choice/map views. */
+.zg-story-player.can-edit-dialogue .zg-story-dialogue .zg-story-line{display:block;min-height:1.5em}
+.zg-story-player.can-edit-dialogue .zg-story-dialogue .zg-story-line[contenteditable="plaintext-only"]{user-select:text;-webkit-user-select:text;cursor:text}
+.zg-story-player.can-edit-dialogue .zg-story-dialogue .zg-story-line[contenteditable="plaintext-only"]:empty::before{content:none}
+.zg-story-player.in-dialogue .zg-story-bag-button.has-new-items::before{display:none}
+
+/* Keep authored exit symbols and images; names remain available to assistive tools. */
+.zg-story-zone-marker.is-travel{z-index:110;overflow:visible}
+.zg-story-zone-marker.has-marker-image{border:0;background:transparent;box-shadow:none;filter:drop-shadow(0 2px 3px #000c)}
+.zg-story-zone-marker.is-travel::after{content:"";position:absolute;inset:-7px}
+.zg-story-zone-marker.is-doorway{
+  z-index:110;padding:0;border:0;border-radius:0;background:transparent;
+  box-shadow:none;text-shadow:none;appearance:none;outline:none;
+}
+.zg-story-zone-marker.is-doorway svg{display:block;width:100%;height:100%;pointer-events:none;opacity:0;fill:none;stroke:#f4d696;stroke-width:4;stroke-linejoin:round}
+#zg-story-player.is-keyboard-navigation .zg-story-zone-marker.is-doorway:focus-visible svg{opacity:1}
+
+.zg-album-shortcut{position:absolute;z-index:3;top:20px;left:20px;display:flex;align-items:center;gap:10px;padding:4px 8px;background:#17130eef;border:1px solid #967c53;border-radius:6px;color:#f3dfba;font:16px Georgia,serif}
+.zg-album-shortcut img{width:34px;height:38px;object-fit:contain}
+.zg-album-shortcut span{display:none}
+.zg-album-shortcut.is-new span{display:inline}
+.zg-album-shortcut.is-new{animation:zgAlbumNew 1.3s ease-in-out 2}
+@keyframes zgAlbumNew{50%{box-shadow:0 0 14px #e0b86d88}}
+.zg-story-player.in-dialogue .zg-album-shortcut{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.zg-album-shortcut.is-new{animation:none}}
+/* Scene-object inspection retains the desk beneath the lifted PNG. */
+.zg-object-lift{position:absolute;inset:0;z-index:2;pointer-events:none}
+.zg-object-lift-shade{position:absolute;inset:0;background:#0806049c;backdrop-filter:blur(2px);opacity:0}
+.zg-object-lift-art{position:fixed;left:0;top:0;max-width:none;object-fit:contain;transform-origin:center;filter:drop-shadow(0 18px 22px #0007);will-change:transform,width,height}
+.zg-story-player:has(.zg-object-lift) .zg-story-dialogue{z-index:3}
+.zg-story-player:has(.zg-object-lift) .zg-story-interaction{visibility:hidden}
+.zg-sketch-reader{position:absolute;inset:2% 4% min(46%,var(--dialogue-block-height,240px));display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;pointer-events:none}
+.zg-sketch-reader[hidden],.zg-sketch-nav[hidden]{display:none}
+.zg-sketch-stage{position:relative;height:100%;width:100%;perspective:1200px;filter:drop-shadow(1px 12px 12px #0008)}
+.zg-sketch-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:center}
+.zg-sketch-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.zg-sketch-nav{display:flex;align-items:center;gap:14px;color:#f4ddae;font:18px Georgia,serif;text-shadow:0 1px 4px #000;pointer-events:auto}
+.zg-sketch-nav button{color:#f4ddae;background:#231a13e8;border:1px solid #a8824e;border-radius:50%;width:38px;height:38px;font-size:24px;cursor:pointer}
+.zg-sketch-nav button:disabled{opacity:.35;cursor:default}
+[data-token-id^="linin-desk-"][data-token-id$="-object"] img{filter:drop-shadow(1px 3px 2px #28150799)}
+/* The hit area follows the painted prop within its transparent square. */
+[data-token-id="linin-desk-quill-object"]{--desk-hit:polygon(16% 0,26% 0,52% 23%,66% 46%,70% 66%,83% 100%,76% 100%,56% 67%,36% 41%)}
+[data-token-id="linin-desk-sketchbook-object"]{--desk-hit:polygon(8% 13%,70% 0,91% 79%,88% 88%,25% 100%)}
+[data-token-id="linin-desk-textbook-object"]{--desk-hit:polygon(9% 29%,33% 23%,80% 24%,85% 29%,93% 76%,10% 78%)}
+.can-inspect-desk-object::before{content:"";position:absolute;inset:0;pointer-events:auto;clip-path:var(--desk-hit)}
+[data-play-world]:has([data-token-id="linin-desk-sketchbook-look"]:is(:hover,:focus-visible)) [data-token-id="linin-desk-sketchbook-object"] img,[data-token-id="linin-desk-sketchbook-object"]:is(:hover,:focus-visible) img{filter:drop-shadow(0 0 2px #ffd38a) drop-shadow(1px 5px 3px #291605a6)}
+[data-play-world]:has([data-token-id="linin-desk-textbook-look"]:is(:hover,:focus-visible)) [data-token-id="linin-desk-textbook-object"] img,[data-token-id="linin-desk-textbook-object"]:is(:hover,:focus-visible) img{filter:drop-shadow(0 0 2px #ffd38a) drop-shadow(1px 5px 3px #291605a6)}
+[data-play-world]:has([data-token-id="linin-desk-quill-look"]:is(:hover,:focus-visible)) [data-token-id="linin-desk-quill-object"] img,[data-token-id="linin-desk-quill-object"]:is(:hover,:focus-visible) img{filter:drop-shadow(0 0 2px #ffd38a) drop-shadow(1px 5px 3px #291605a6)}
+
+.zg-unfolded-note{
+  position:absolute;inset:24px 8% min(46%,240px);margin:auto;
+  width:min(640px,78vw,calc((100vh - min(46vh,240px) - 32px)*1.5));height:auto;aspect-ratio:3/2;
+  display:grid;place-items:center;isolation:isolate;transform:rotate(-2deg);
+  animation:zg-note-unfold .36s cubic-bezier(.16,.75,.32,1) both;
+}
+.zg-unfolded-note[hidden]{display:none}
+.zg-unfolded-note img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:-1;filter:drop-shadow(1px 8px 9px #20120688)}
+.zg-unfolded-note p{margin:0;width:70%;white-space:pre-line;font:italic clamp(17px,min(2.2vw,4.1vh),30px)/1.4 Georgia,serif;color:#35251c;text-shadow:none;transform:rotate(.6deg)}
+.zg-unfolded-note u{white-space:nowrap;text-decoration-style:double;text-underline-offset:.12em}
+@keyframes zg-note-unfold{from{opacity:.3;transform:perspective(720px) rotateX(40deg) rotate(-5deg) scale(.38,.49)}to{opacity:1;transform:rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.zg-unfolded-note{animation:none}}
+
+.has-writing-quill .zg-object-lift-shade{background:#160e081a;backdrop-filter:none}
+.has-writing-quill .zg-object-lift-art{z-index:2}
+.zg-quill-questions,.zg-quill-status{position:absolute;left:5%;top:13%;max-width:48%;font:clamp(15px,1.6vw,24px)/1.35 Georgia,serif;color:#ffebc6}
+.zg-quill-questions{display:grid;gap:.6em;pointer-events:auto}
+.zg-quill-questions button{padding:.55em .9em;background:#251910ed;border:1px solid #ad8956;color:inherit;font:inherit;text-align:start;cursor:pointer;border-radius:5px}
+.zg-quill-questions button:is(:hover,:focus-visible){outline:2px solid #ebc782}
+.zg-quill-status:not(:empty){background:#251910e8;padding:.45em .8em;border-radius:5px}
+.zg-quill-ink{position:absolute;left:81%;top:42%;width:15%;height:9%;overflow:visible;fill:none;stroke:#1b100d;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 .7px .3px #deb980a8)}
+
+.zg-quill-status.is-ink-caption{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+/* The page and nib share one full spread, including during the decision and drawing. */
+.zg-sketch-reader.is-lecture-book:not([hidden]){inset:0 0 clamp(140px,21vh,215px);display:block}
+.is-lecture-book .zg-sketch-stage{position:absolute;inset:0 3% 0 0;width:auto;height:auto}
+.zg-story-player:has(.is-lecture-book:not([hidden])) .zg-story-dialogue{pointer-events:none}
+.zg-story-player:has(.is-lecture-book:not([hidden])) :is(.zg-story-dialogue-body,.zg-story-speaker-frame){pointer-events:auto}
+.zg-story-player .zg-story-dialogue .zg-story-answers.zg-lecture-turn:has(>button){display:flex;justify-content:center;width:100%}
+.zg-story-player .zg-story-dialogue .zg-lecture-turn button.is-choice{flex:0 1 auto}
+.zg-object-lift:has(.is-lecture-book) .zg-object-lift-shade{
+  background:#23180d linear-gradient(#180e089c,#130c09b8);
+}
+.zg-object-lift:has(.is-lecture-book) .zg-object-lift-shade::before{
+  content:'';position:absolute;inset:0;opacity:.42;
+  background:url('assets/stories/backgrounds/lin-in/desk-v1/03-desk-clean-base.png') center bottom / 170% 220% no-repeat;
+}
+
+/* Two copies of the landscape meet exactly as the first leaves the window. */
+.zg-story-window-panorama{position:absolute;inset:0 auto 0 0;width:200%;display:flex;pointer-events:none;animation:zg-story-window-pan var(--pan-duration) linear infinite}
+.zg-story-window-panorama>.zg-story-map-layer{position:relative;inset:auto;flex:0 0 50%;width:50%;height:100%}
+@media (prefers-reduced-motion:no-preference){.zg-story-window-panorama:not(.is-parked){filter:blur(var(--road-motion-blur,0px))}}
+.zg-story-window-panorama.is-parked{animation-play-state:paused}
+@keyframes zg-story-window-pan{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.zg-story-window-panorama{animation:none}}
+
+/* A seated passenger shares the cabin transform; local light falls from the left. */
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"] {
+  --seat-daylight:1;
+  filter:blur(var(--seat-blur,0px));
+  pointer-events:none;
+}
+.zg-story-play-world:has(.zg-coach-shade[aria-pressed="true"]) [data-token-id="linin-coach-boblin-passenger"] {--seat-daylight:.88}
+.zg-story-play-world:has(.is-leather[aria-pressed="true"]):has(.is-linen[aria-pressed="true"]) [data-token-id="linin-coach-boblin-passenger"] {--seat-daylight:.66}
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"] img {
+  position:relative;
+  filter:brightness(var(--seat-daylight));
+  transition:filter .65s ease-out;
+}
+.zg-passenger-assembly, .zg-passenger-skin, .zg-passenger-head {
+  position:absolute; inset:0;
+  pointer-events:none;
+}
+.zg-passenger-head::before {
+  content:"";
+  position:absolute; inset:0;
+  background:var(--seat-texture) center / contain no-repeat;
+  filter:brightness(var(--seat-daylight));
+  transition:filter .65s ease-out;
+}
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"] > img,
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"]:not(.has-passenger-rig) > .zg-passenger-assembly,
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"]:not(:has(> .zg-passenger-assembly))::after {
+  transform-origin:50% 63%;
+  rotate:var(--seat-lean,0deg);
+}
+.zg-story-play-world [data-token-id="linin-coach-boblin-passenger"]::before {
+  content:"";
+  position:absolute;
+  left:29%; top:60%; width:42%; height:6%;
+  border-radius:50%;
+  background:radial-gradient(ellipse,#291306bf 0%,#2b140867 45%,transparent 73%);
+}
+.zg-story-play-world :is([data-token-id="linin-coach-boblin-passenger"]:not(:has(> .zg-passenger-assembly)),.zg-passenger-skin,.zg-passenger-head)::after {
+  content:"";
+  position:absolute; inset:0;
+  background:var(--seat-texture,url("assets/stories/objects/lin-in/boblin-coach-listening.webp")) center / contain no-repeat;
+  mask-image:radial-gradient(ellipse 53% 70% at 29% 25%,black 0%,#000d 34%,transparent 98%);
+  filter:sepia(.28) saturate(1.24) brightness(1.35);
+  opacity:0;
+  transition:opacity .24s ease-out;
+}
+.zg-story-play-world:has(.zg-coach-lantern[aria-pressed="true"]) :is([data-token-id="linin-coach-boblin-passenger"]:not(:has(> .zg-passenger-assembly)),.zg-passenger-skin,.zg-passenger-head)::after {opacity:.78}
+.zg-story-play-world:has([data-token-id="linin-coach-boblin-passenger"]:not([hidden])) .zg-coach-lantern {z-index:11}
+/* Lamp sprite bounds and ring pivot in the 1672 × 941 coach painting. */
+.zg-story-play-world .zg-coach-lantern {
+  position:absolute; left:49.9402%; top:24.017%; width:7.177%; height:22.742%;
+  padding:0; margin:0; border:0; background:transparent; box-shadow:none;
+  transform-origin:50% 4.673%; cursor:pointer;
+}
+.zg-coach-lantern img { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.zg-story-play-world button:is(.zg-coach-lantern,.zg-coach-shade),
+.zg-story-play-world button:is(.zg-coach-lantern,.zg-coach-shade):is(:hover,:active,:focus) {
+  appearance:none; padding:0; border:0; border-radius:0; box-shadow:none;
+  background:transparent; backdrop-filter:none; filter:none;
+}
+.zg-coach-candlelight,.zg-coach-flame {
+  position:absolute;pointer-events:none;transition:opacity .14s ease-out;
+}
+.zg-coach-candlelight {
+  inset:0;
+  clip-path:polygon(15% 53%,44% 50%,45% 49%,88% 52%,75% 88%,27% 88%);
+  background:radial-gradient(ellipse 34% 21% at 54% 71%,#ffb55580,#ea9c454c 43%,#c77c341c 76%,transparent);
+}
+.zg-coach-lantern[aria-pressed="false"] :is(.zg-coach-flame,.zg-coach-candlelight) {opacity:0}
+/* Only emitted light occupies this layer. Its base is pinned to the painted wick. */
+.zg-coach-flame {
+  left:49.25%;top:59.2%;width:9.6%;height:11.3%;transform-origin:51% 99%;
+  background:radial-gradient(ellipse 36% 46% at 50% 76%,#fff7c6 5%,#ffdc80 55%,transparent 100%),
+    linear-gradient(0deg,#f1963fb3,#ffb83b 34%,#f6aa3cde 68%,#ed923882);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 32' preserveAspectRatio='none'%3E%3Cpath d='M8.2 31.8C4.3 31.5 1.4 28.6 1.8 23.9C2.1 17.1 8.3 9.6 8.6.5C10.1 8.8 10.3 12.4 12.5 17.4C16.1 25.5 13.7 31.3 8.2 31.8Z'/%3E%3C/svg%3E") center / 100% 100%;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .zg-coach-lantern[aria-pressed="true"] .zg-coach-flame {
+    animation:zg-coach-wick-lean 2.13s ease-in-out infinite alternate, zg-coach-wick-height 1.31s ease-in-out infinite alternate;
+  }
+}
+@keyframes zg-coach-wick-lean {
+  0% {transform:skewX(-3deg)} 34% {transform:skewX(4deg)}
+  76% {transform:skewX(-1deg)} 100% {transform:skewX(2deg)}
+}
+@keyframes zg-coach-wick-height {
+  0%,100% {scale:1 .98} 40% {scale:.97 1.04} 78% {scale:1.03 .95}
+}
+.zg-story-play-world .zg-coach-shade {
+  position:absolute; cursor:pointer; background:transparent; margin:0;
+}
+.zg-coach-door {position:absolute;left:26.31579%;top:8.07651%;width:20.93301%;height:91.92349%;pointer-events:none;transform-origin:97.8% 46.7%}
+.zg-coach-door .zg-door-plate {inset:0;width:100%;height:100%;pointer-events:none}
+.zg-coach-door .zg-coach-shade.is-linen {left:7.71429%;top:4.73988%;width:87.14286%;height:38.38150%;pointer-events:auto}
+.zg-coach-road-viewport {position:absolute;left:3.6%;top:12%;width:42%;height:41%;overflow:hidden;contain:strict;pointer-events:none}
+.zg-coach-road-view {position:absolute;pointer-events:none}
+.zg-story-world-wrap.is-passenger-viewport {isolation:isolate;will-change:transform}
+.zg-coach-road-viewport .zg-story-window-panorama {left:-8.57143%;top:-7.21212%;bottom:auto;height:114.49%;filter:none}
+@media(prefers-reduced-motion:no-preference){.zg-coach-road-viewport:not(.is-parked){filter:blur(var(--road-motion-blur,0px))}}
+/* The cloth moves on its reel or rail; its hit area stays bolted to the cabin. */
+.zg-story-play-world button.zg-coach-shade,
+.zg-story-play-world button.zg-coach-shade:is(:hover,:active,:focus) {
+  transform:none;transition:none;
+}
+.zg-coach-shade.is-leather {left:4.7847%;top:12.5399%;width:20.5742%;height:38.895%}
+.zg-coach-shade.is-linen {left:27.9306%;top:12.4336%;width:18.2416%;height:35.2816%}
+.zg-coach-shade[data-open-window]::after {
+  content:'!';position:absolute;left:50%;top:51%;translate:-50% -50%;
+  display:grid;place-items:center;width:32px;height:32px;box-sizing:border-box;
+  border:1.5px solid #edca80;border-radius:50%;
+  background:radial-gradient(ellipse at 35% 25%,#514329,#171911 78%);
+  color:#ffe7ae;font:600 23px/1 Georgia,serif;
+  box-shadow:0 2px 5px #100b06b3,0 0 9px #e5b76460;pointer-events:none;
+}
+.zg-coach-shade[data-open-window]:focus-visible::after {outline:2px solid #ffe8b4;outline-offset:3px}
+.zg-coach-shade::before {
+  content:"";position:absolute;inset:0;pointer-events:none;background-size:700% 600%;transform-origin:50% 9%;
+  background-repeat:no-repeat;background-position:0 0;
+}
+.zg-coach-shade.is-leather::before {background-image:url('assets/stories/objects/lin-in/stagecoach-shades-v3/leather-grid.webp')}
+.zg-coach-shade.is-linen::before {background-image:url('assets/stories/objects/lin-in/stagecoach-shades-v3/linen-grid.webp')}
+.zg-coach-shade[aria-pressed="true"]::before {background-position:83.333333% 100%}
+.zg-coach-shade:focus-visible {outline:1px solid #dcc28b;outline-offset:-2px}
+.zg-coach-lantern:focus-visible { outline:2px solid #e8c881; outline-offset:3px; }
+
+.zg-story-play-world button.zg-coach-prop,
+.zg-story-play-world button.zg-coach-prop:is(:hover,:active,:focus) {
+  position:absolute;z-index:4;pointer-events:auto;appearance:none;padding:0;margin:0;border:0;
+  background:transparent;box-shadow:none;transform:none;
+}
+.zg-coach-prop.is-map {left:65.5128%;top:55.8087%;width:23.0769%;height:15.9453%}
+.zg-coach-prop.is-case {left:56.0256%;top:79.7267%;width:20.2564%;height:20.5011%}
+.zg-coach-prop svg {display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.zg-coach-prop path {
+  fill:none;stroke:#ffe1a0;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  opacity:0;transition:opacity .15s ease;
+}
+.zg-coach-prop:is(:hover,:focus-visible) path {opacity:1}
+
+.zg-coach-burn-vision {
+  position:absolute;inset:0;z-index:1000;overflow:hidden;pointer-events:auto;
+}
+.zg-burn-figures {
+  display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  object-fit:cover;object-position:center;pointer-events:none;
+  animation:zg-coach-burn-glimpse 620ms ease-out both;
+}
+.zg-coach-burn-vision::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  animation:zg-coach-burn-edge 1180ms ease-out both;
+}
+@keyframes zg-coach-burn-glimpse {0%{opacity:0} 8%,48%{opacity:1} 82%{opacity:.18} 100%{opacity:0}}
+@keyframes zg-coach-burn-edge {0%{opacity:.2} 8%,25%{opacity:.84} 46%{opacity:.26} 56%{opacity:.48} 100%{opacity:0}}
+@media (prefers-reduced-motion:no-preference) {
+  .zg-story-player.is-coach-burn-stunned {animation:zg-coach-burn-recoil 480ms ease-out;}
+}
+@keyframes zg-coach-burn-recoil {
+  0%,100%{transform:none}
+  12%{transform:scale(1.04) translate(-.8%,.55%) rotate(-.38deg)}
+  29%{transform:scale(1.035) translate(.55%,-.4%) rotate(.25deg)}
+  48%{transform:scale(1.022) translate(-.3%,.15%) rotate(-.13deg)}
+  70%{transform:scale(1.01) translate(.14%,-.08%)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .zg-burn-figures {animation:zg-coach-burn-still 850ms ease-in-out both}
+  .zg-coach-burn-vision::after {animation:none;opacity:.24}
+}
+@keyframes zg-coach-burn-still {0%{opacity:0} 32%,56%{opacity:.85} 100%{opacity:0}}

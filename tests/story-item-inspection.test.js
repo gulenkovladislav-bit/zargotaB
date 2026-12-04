@@ -14,8 +14,8 @@ const item = { name: 'Drafts', inspectImage: 'draft.png', qty: 1, equipped: fals
 const before = JSON.stringify(item);
 const trigger = { isConnected: true, focus() { this.focused = true; } };
 const context = { el, btn(text, onclick) { return Object.assign(el('button'), { text, onclick }); },
-  t: (ru) => ru, local: (obj, key) => obj[key], item, trigger,
-  document: { body: { appendChild(n) { roots.push(n); } } } };
+  t: (ru) => ru, local: (obj, key) => obj[key], item, trigger, w: {}, bagSoundAllowed:()=>false,
+  document: { querySelector:()=>null, body: { appendChild(n) { roots.push(n); } } } };
 vm.createContext(context);
 vm.runInContext(fn + ';inspectItem(item,trigger);', context);
 const dialog = roots[0];
@@ -29,6 +29,6 @@ dialog.children[1].onclick();
 assert.equal(dialog.removed, true);
 assert.equal(trigger.focused, true);
 assert.equal(JSON.stringify(item), before, 'Inspecting never equips or consumes item');
-assert.ok(source.includes("if(item.inspectImage)detail.appendChild"));
+assert.ok(source.includes("if(item.inspectImage||(!item.travelMap&&item.image)||w.ZargotaStoryCoins?.metal(item))detail.appendChild"));
 assert.ok(fs.readFileSync('story-items.js', 'utf8').includes('stored.inspectImage=inspection.value'));
 console.log('PASS: inspection opens modal, preserves item, restores focus and has editor field (mock DOM).');

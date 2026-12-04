@@ -1,0 +1,26 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-12-04",
+  "variants": [
+    {
+      "number": 1,
+      "prompt": "Create ONE standalone square concept card showing ONE large grayscale short-action UI icon on matte charcoal. Style reference only: the supplied sheet's rough thick silver and ash oil-painted strokes, bold readable silhouette, no shiny 3D metal, no border, no color. Large centered icon, ample empty margin. Heading top 'Короткое действие / Коротка дія'. Below icon the exact bilingual variant caption specified. This is one alternative for discussion, not a sheet or implementation. No other icons. VARIANT 1. One elegant swept BIRD WING, four broad attached feathers, two short trailing motion strokes. Compact dynamic curved shape, recognizable wing, no bird body, no hand, no arrowhead. Caption '1 · Взмах крыла / Помах крила'."
+    },
+    {
+      "number": 2,
+      "prompt": "Create ONE standalone square concept card showing ONE large grayscale short-action UI icon on matte charcoal. Style reference only: the supplied sheet's rough thick silver and ash oil-painted strokes, bold readable silhouette, no shiny 3D metal, no border, no color. Large centered icon, ample empty margin. Heading top 'Короткое действие / Коротка дія'. Below icon the exact bilingual variant caption specified. This is one alternative for discussion, not a sheet or implementation. No other icons. VARIANT 2. A very simple squat HOURGLASS tilted diagonally 25 degrees as if flipped quickly, two wide triangular glass chambers, little sand, two short motion dashes near its side. No clock face, no arrow loop, no ornamental metal, thick broad silhouette with visible dark gaps. Caption '2 · Миг / Мить'."
+    },
+    {
+      "number": 3,
+      "prompt": "Create ONE standalone square concept card showing ONE large grayscale short-action UI icon on matte charcoal. Style reference only: the supplied sheet's rough thick silver and ash oil-painted strokes, bold readable silhouette, no shiny 3D metal, no border, no color. Large centered icon, ample empty margin. Heading top 'Короткое действие / Коротка дія'. Below icon the exact bilingual variant caption specified. This is one alternative for discussion, not a sheet or implementation. No other icons. VARIANT 3. A compact asymmetrical FOUR-RAY FLASH at the end of one short thick horizontal quick brush sweep. An instantaneous brisk action. Main symbol is a bold angular burst, short rays thick and irregular, NOT a lightning bolt, not a long shooting comet, not a religious cross, no circle or arrow. Dry-brush trail on the left, flash on right. Caption '3 · Вспышка / Спалах'."
+    },
+    {
+      "number": 4,
+      "prompt": "Create ONE standalone square concept card showing ONE large grayscale short-action UI icon on matte charcoal. Style reference only: the supplied sheet's rough thick silver and ash oil-painted strokes, bold readable silhouette, no shiny 3D metal, no border, no color. Large centered icon, ample empty margin. Heading top 'Короткое действие / Коротка дія'. Below icon the exact bilingual variant caption specified. This is one alternative for discussion, not a sheet or implementation. No other icons. VARIANT 4. One compact LEATHER GLOVED HAND CLOSING IN A GRASP, seen from three-quarter BACK of hand, wrist lower left, curled fingers facing upper right. Four short curled finger backs form a compact naturally stepped row of four knuckles, the thumb crosses and braces the near side. Anatomically correct FIVE digits: four curled fingers and one thumb, no extended fingers, no long fingers, no object, no weapon, no armor spikes. The back-of-hand view emphasizes a bold compact grabbing silhouette rather than a punching fist; two short motion strokes behind wrist. Thick painted planes, absolutely no fine stitch detail. Caption '4 · Захват / Захоплення'."
+    },
+    {
+      "number": 5,
+      "prompt": "Create ONE standalone square concept card showing ONE large grayscale short-action UI icon on matte charcoal. Style reference only: the supplied sheet's rough thick silver and ash oil-painted strokes, bold readable silhouette, no shiny 3D metal, no border, no color. Large centered icon, ample empty margin. Heading top 'Короткое действие / Коротка дія'. Below icon the exact bilingual variant caption specified. This is one alternative for discussion, not a sheet or implementation. No other icons. VARIANT 5. A bold compact DOUBLE FORWARD CHEVRON, exactly two separate unequal > shaped silver brush marks leaning slightly upward to the right, formed from thick tapered sweeping strokes with rough dry-brush tails. An abstract quick swift impulse sign. Two clear angular silhouettes with a generous dark gap, no enclosing circle, no return loop, no sparkle, no weapon, no hand, no wings, no lightning. Painterly fantasy glyph rather than a clean digital media button. Caption '5 · Быстрый импульс / Швидкий імпульс'."
+    }
+  ]
+}

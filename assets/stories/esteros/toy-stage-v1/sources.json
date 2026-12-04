@@ -1,0 +1,16 @@
+{
+  "noteRu": "Одобренные изображения скопированы без изменений; фигурки показываются вырезками CSS.",
+  "noteUk": "Схвалені зображення скопійовано без змін; фігурки показуються вирізками CSS.",
+  "assets": [
+    {
+      "source": "output/esteros-minigame-base-backgrounds-v2/02-mended-cloth-household.png",
+      "file": "base.png",
+      "sha256": "c546df8320991209890f4902ba98d0ca84afcd521faafa38c86fea0dbc5031c2"
+    },
+    {
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-391f6d79-e6e0-4679-8259-3a07c8999219.png",
+      "file": "approved-figures.png",
+      "sha256": "cb60d1d957ab8519a5d88a5630f9df760d1cfa4175ea2bad2e90c335ea4ea941"
+    }
+  ]
+}

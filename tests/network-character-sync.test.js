@@ -11,7 +11,7 @@ var html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 var outbox = require(path.join(root, 'character-sync-outbox.js'));
 var equipmentRules = require(path.join(root, 'equipment-rules.js'));
 
-assert.match(html, /zargota-network\.js\?v=2026-08-31\.2/, 'network cache key must load the current scoped Firebase spell, character and cue transport');
+assert.match(html, /zargota-network\.js\?v=2026-10-26\.15/, 'network cache key must load the current scoped Firebase spell, character and cue transport');
 assert.strictEqual(
   network.indexOf("'campaigns/") >= 0 || network.indexOf('"campaigns/') >= 0,
   false,

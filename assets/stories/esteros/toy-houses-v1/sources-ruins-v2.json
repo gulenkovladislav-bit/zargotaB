@@ -1,0 +1,18 @@
+{
+  "created": "2026-11-15",
+  "tool": "image_gen.imagegen (built-in)",
+  "files": [
+    {
+      "file": "house-ruined.png",
+      "sourceFile": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-9f98c304-c5c4-45a1-b837-71bb2974ea92.png",
+      "reference": "house.png",
+      "prompt": "Use case: precise-object-edit. Input image is the intact straw toy cottage to edit. Make its DESTROYED BURNT-OUT counterpart for the exact same tabletop game. Preserve three-quarter overhead camera, viewpoint, width and position of base and front doorway, rustic painterly realism and warm subdued highlights. Collapse the straw roof into a low irregular pile inside the original footprint, leave short jagged charred wooden wall posts and broken doorway fragments, scattered burnt straw, ash-grey blackened fibers with a few dull ochre remnants. Recognizably this SAME little handmade toy cottage, now wrecked and burned. A low ruin with empty transparent space where the roof was, not another standing house. No active flames, no smoke, no glowing magic, no people, no ground plane, no surrounding scene, no text, no circular frame. Same square canvas with ground/base baseline near bottom as reference; keep generous transparent padding. Genuine transparent RGBA background."
+    },
+    {
+      "file": "enter.png",
+      "sourceFile": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-c7c2575f-92ee-4556-95a9-0fe220035448.png",
+      "prompt": "Use case: stylized-concept. One compact square game UI icon, genuinely transparent background. Enter shelter / enter cottage: a tiny crude straw-and-dark-wood doorway, front view, with a simple muted ivory-gold arrow pointing into the dark doorway from the left. Only the doorway and recognizable arrow, a handful of straw tufts over the lintel, twine bound posts. Hand painted mature dark-fantasy oil paint texture, warm firelit ochre, aged pale gold, deep umber shadows. Matches rustic handmade straw toys on burlap, not modern glossy UI, not cartoon. Readable at 40 pixels; chunky simple silhouette and restrained detail, no decorative scenery. Isolated, centered, fills 80 percent of square. No circular or square outer border, no text, no numbers, no character, no background."
+    }
+  ],
+  "usage": "Transparent tabletop game assets. Ruin replaces intact cottage at zero HP; entry icon only appears near an eligible resident."
+}

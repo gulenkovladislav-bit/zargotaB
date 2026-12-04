@@ -104,6 +104,18 @@ test('GM path and letters retain their author and content while the player edits
   assert.equal(D.commit(sheet,'player',input({...base,hpCur:8,journalEntries:[note,gmLetter]}),200).state.revision,2);
   assert.equal(D.commit(sheet,'master',input({...base,narrativePath:{title:'Новый путь'},journalEntries:[]}),200).state.revision,2);
 });
+test('player can select exactly one offered narrative path',()=>{
+  const offers=[{title:'A',description:'First'},{title:'B',description:'Second'}];
+  const original={title:'Previous',development:'Earlier',offers};
+  const base={...hero,narrativePath:original};
+  const sheet=D.initial(base,'master','player',D.code(),100);
+  const select={title:'B',description:'Second',development:''};
+  for(const path of [{...select,title:'Unknown'},{...select,description:'Edited'},{...select,offers},{}]){
+    assert.throws(()=>D.commit(sheet,'player',input({...base,narrativePath:path}),200),/access-denied/);
+  }
+  const saved=D.commit(sheet,'player',input({...base,narrativePath:select}),200);
+  assert.deepEqual(JSON.parse(saved.state.characterJson).narrativePath,select);
+});
 function entry(){return {remoteId:7,remoteKey:'hero-seven',base:initial().state};}
 test('typing while save is in flight queues the latest draft without changing retry payload',()=>{
  const e=entry();C.draft(e,{...hero,hpCur:8},()=> 'first_save_1');C.draft(e,{...hero,hpCur:6},()=> 'ignored');assert.equal(e.pending.character.hpCur,8);

@@ -1,0 +1,22 @@
+/* One transparent source image per view. Only transform and opacity change. */
+.zg-grove-watch-world,.zg-grove-watch-figure{position:absolute;left:0;top:0;width:auto;max-width:none;object-fit:contain;pointer-events:none;transform-origin:50% 100%;opacity:0;filter:none;will-change:transform,opacity}
+.zg-grove-watch-world{z-index:19}
+.zg-dread-look.is-grove-watch .zg-dread-look-bg{transform:none;will-change:auto}
+.zg-dread-look.is-grove-watch .zg-dread-look-shade{opacity:.1;background:radial-gradient(ellipse at 50% 48%,transparent 37%,#020403 100%)}
+.zg-dread-look.is-grove-watch::after{content:none}
+.zg-dread-look.is-grove-watch button{z-index:3}
+@media(prefers-reduced-motion:reduce){.zg-grove-watch-world,.zg-grove-watch-figure{will-change:auto}}
+
+.zg-story-player.is-grove-dead>*:not(.zg-grove-watch-death){visibility:hidden!important;pointer-events:none!important}
+.zg-grove-watch-death{animation:none;background:#000}
+.zg-grove-watch-death::backdrop{background:#000}
+
+/* Fade colour and a little luminance; never lay a black veil over the scene. */
+/* A filter on the toolbar would re-anchor its fixed backpack to the toolbar.
+   Fade individual controls while preserving viewport positioning. */
+.zg-story-player.has-grove-fading>:not(.zg-grove-watch-death):not(.zg-story-play-tools),
+.zg-story-player.has-grove-fading>.zg-story-play-tools>*,
+body.has-grove-fading>.zg-worm-dig,
+body.has-grove-fading>.zg-shell-crack{
+ filter:saturate(var(--grove-saturation,1)) brightness(var(--grove-brightness,1));
+}

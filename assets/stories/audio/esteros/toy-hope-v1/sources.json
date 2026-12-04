@@ -1,0 +1,10 @@
+{
+  "origin": "Original procedural sound design for hope flight, absorption and shield",
+  "created": "2026-11-17",
+  "sampleRate": 44100,
+  "files": [
+    "flight.wav",
+    "absorb.wav",
+    "shield.wav"
+  ]
+}

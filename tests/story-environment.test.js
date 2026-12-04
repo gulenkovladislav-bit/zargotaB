@@ -84,3 +84,20 @@ runtime.check({x:90,y:50},{});assert.equal(source.paused,true);assert.equal(sour
 runtime.check({x:50,y:50},{});assert.equal(calls.at(-1),source,'reuses the same audio object');assert.equal(source.currentTime,12);
   runtime.dispose();
 const oneShot=api.create(),oneShotScene={boardWidth:20,boardHeight:20,zones:[{id:'bell',spatial:true,sound:'bell.mp3',radiusCells:4,x:50,y:50,loop:false}]};oneShot.scene(oneShotScene,element(),'one-shot');oneShot.position({x:90,y:50},{});oneShot.setSound(true);const beforeBell=calls.length;oneShot.check({x:50,y:50},{});assert.equal(calls.length,beforeBell+1,'non-looping spatial sound starts on entry');assert.equal(calls.at(-1).loop,false);oneShot.check({x:51,y:50},{});oneShot.check({x:52,y:50},{});oneShot.scene(JSON.parse(JSON.stringify(oneShotScene)),element(),'one-shot');oneShot.position({x:52,y:50},{});assert.equal(calls.length,beforeBell+1,'standing inside and same-scene redraw do not restart non-looping spatial sound');oneShot.check({x:90,y:50},{});oneShot.check({x:50,y:50},{});assert.equal(calls.length,beforeBell+2,'non-looping spatial sound starts once again after exit and reentry');oneShot.dispose();
+
+const score=api.create();
+const opening={ambience:'opening.mp3',ambienceGroup:'opening',ambienceLoop:false,volume:.5,
+  ambienceThen:{sound:'reading.mp3',volume:.36,fadeOutMs:3500,fadeInMs:1000}};
+score.setSound(true);
+score.scene(opening,element(),'titles');
+const first=calls.at(-1);
+score.scene(opening,element(),'desk');
+assert.equal(calls.at(-1),first,'the title and desk share one continuous recording');
+first.duration=100;first.currentTime=98.25;first.ontimeupdate();
+assert.equal(first.volume,.15,'intro at half volume halfway through its tail');
+score.setSound(false);score.setSound(true);
+const resumed=calls.at(-1);assert.equal(resumed.currentTime,98.25,'the intro resumes from the playhead');
+resumed.onended();const follow=calls.at(-1);assert.equal(follow.src,'reading.mp3');assert.equal(follow.loop,true);
+score.scene(opening,element(),'desk');assert.equal(calls.at(-1),follow);assert.equal(follow.loop,true,'redraw keeps the successor looping');
+score.setSound(false);score.setSound(true);assert.equal(calls.at(-1).src,'reading.mp3','unmute stays on the second track');
+score.scene({ambience:'yard.mp3'},element(),'yard');const last=calls.at(-1);resumed.onended();assert.equal(calls.at(-1),last,'late ended callback cannot start the lecture loop outdoors');score.dispose();

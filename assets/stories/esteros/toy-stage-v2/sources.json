@@ -1,0 +1,21 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-07",
+  "assets": [
+    {
+      "file": "meadow.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-19eb15d8-f5c4-47ec-9073-86c9569e7062.png",
+      "sha256": "12bf47ca89de6b7bcae106ea2c02b611d846021a0e5d8b806c41fde8b1fddcbe"
+    },
+    {
+      "file": "knight.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-16ce77a1-9ebb-48bc-94f5-785748e6b354.png",
+      "sha256": "adb7eca650f034086d648e19c5c479dab96d0e41abc31d8ec09f6ebb4636ed50"
+    },
+    {
+      "file": "wizard.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-a37884f6-4d99-4239-a8ea-daecd6b9d96e.png",
+      "sha256": "758bccdc8427c7a91aaa7a6d6326305ed40032d1717d033ea5c201c5658b16a9"
+    }
+  ]
+}

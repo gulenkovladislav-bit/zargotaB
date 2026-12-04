@@ -112,3 +112,18 @@ byClass('zg-card-edit-nav').children[0].click();answers().children[2].click();as
 ctx.clearTimeout=clearTimeout;ctx.setTimeout=setTimeout;
 const restoreMemory={flags:{existing:true}},restoreDirector=api.director({nodes:[]},restoreMemory);const rollback=restoreDirector.checkpoint();restoreDirector.remember('abandoned');restoreDirector.complete('abandoned-node');rollback();assert(!restoreDirector.flags.abandoned);assert(!restoreMemory.flags.abandoned);assert(restoreDirector.flags.existing);restoreDirector.dispose();
 console.log('PASS re-selection: gift 3 -> gift 1 -> watch restores money, pending guest and branch flags; remembered effects roll back.');
+// Automatic cinematic replies must not focus the overlay and scroll the field.
+const previousFocus={id:'cinematic-field'};ctx.document.activeElement=previousFocus;
+const stopAutomatic=api.dialogue({nodes:[]},{id:'auto',text:'A timed reply',textAnimation:'none'},keyboardHost,{automatic:true},()=>{});
+assert.equal(ctx.document.activeElement,previousFocus);stopAutomatic();
+ctx.window.matchMedia=()=>({matches:false});
+const stopTyping=api.dialogue({nodes:[]},{id:'auto-type',text:'Hello',textAnimation:'typewriter',textSpeed:36},keyboardHost,{automatic:true},()=>{});
+assert.equal(keyboardLine().textContent,'');tick();assert.equal(keyboardLine().textContent,'H');
+assert.equal(ctx.document.activeElement,previousFocus);stopTyping();assert.equal(tick,null);
+{
+ const terminalHost=new Element('div');let completedId='',ends=0;
+ const terminal={nodes:[{id:'prompt',textAnimation:'none',text:'…',links:[{to:'chosen',label:'Может быть, ты прав.'}]},{id:'chosen',text:'Must not be displayed'}]};
+ api.dialogue(terminal,terminal.nodes[0],terminalHost,{lang:'ru',flags:{},choose:()=>true,complete:id=>completedId=id},()=>ends++);
+ terminalHost.all().find(n=>n.tag==='button'&&n.textContent==='Может быть, ты прав.').onclick();
+ assert.equal(completedId,'chosen');assert.equal(ends,1);assert.equal(terminalHost.children.length,0);
+}

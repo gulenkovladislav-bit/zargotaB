@@ -1,0 +1,30 @@
+.app-shell.in-show{grid-template-rows:70px minmax(0,1fr)}
+.in-show>.workspace,.in-show>.footer,.in-show>#ai-banner{display:none}
+#live-show[hidden]{display:none}
+#live-show{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,29%);gap:14px;padding:14px;min-height:0;overflow:hidden}
+.show-map,.show-interactions{min-width:0;min-height:0;border:1px solid var(--border);border-radius:10px;background:#100d09}
+.show-map{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.show-heading,#show-output-controls{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 17px}
+.show-heading{justify-content:space-between;border-bottom:1px solid var(--border)}
+.show-heading h1{font:24px var(--serif);line-height:1.12;margin:0;overflow-wrap:anywhere}
+#live-show-status,.show-display{color:var(--muted);font-size:12px}
+#live-show-status{white-space:nowrap}
+[data-state="live"] #live-show-status{color:#d8c58e}
+#show-stage-area{position:relative;display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden;background:#080706}
+#live-monitor{display:grid;place-items:center}
+#live-monitor canvas{display:block;width:100%;height:100%;pointer-events:none}
+#live-show[data-state="blackout"] #live-monitor{visibility:hidden}
+#show-screen-message{position:absolute;max-width:26em;text-align:center;color:var(--muted)}
+#show-output-controls{border-top:1px solid var(--border);flex-wrap:wrap}
+.show-display{display:flex;align-items:center;gap:8px;margin-right:auto}
+.show-display select{max-width:260px}
+.show-interactions{padding:18px;overflow:auto}
+.show-interactions h2{margin:0 0 19px;font:23px var(--serif);color:#efdab1}
+.show-interactions .fog-controls{margin:0;border:0;padding:0}
+.show-interactions .fog-zone-list,.show-switches{display:grid;gap:7px}
+.show-interactions .fog-zone,.show-switch{justify-content:flex-start;text-align:left;min-height:38px}
+#show-fog:not(:empty)+#show-effects:not(:empty){margin-top:18px;padding-top:15px;border-top:1px solid var(--border)}
+.show-switch span,.show-interactions .fog-zone span{white-space:normal;overflow-wrap:anywhere}
+.show-switch small{margin-left:auto;color:var(--muted)}
+#show-hint{color:var(--muted);line-height:1.55;max-width:32em}
+@media(max-height:780px){.app-shell.in-show{grid-template-rows:60px minmax(0,1fr)}}

@@ -1,0 +1,369 @@
+{
+  "version": "2026-12-04",
+  "icons": [
+    {
+      "key": "actions/long",
+      "ru": "Длинное действие",
+      "uk": "Довга дія",
+      "path": "images/ui/brush-v2/actions/long.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/actions.png",
+      "rect": [
+        0,
+        0,
+        0.4,
+        1
+      ]
+    },
+    {
+      "key": "actions/short",
+      "ru": "Короткое действие",
+      "uk": "Коротка дія",
+      "path": "images/ui/brush-v2/actions/short.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/grasp.png",
+      "rect": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "actions/reaction",
+      "ru": "Реакция",
+      "uk": "Реакція",
+      "path": "images/ui/brush-v2/actions/reaction.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/actions.png",
+      "rect": [
+        0.65,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "categories/damage",
+      "ru": "Урон",
+      "uk": "Шкода",
+      "path": "images/ui/brush-v2/categories/damage.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0,
+        0,
+        0.25,
+        0.27
+      ]
+    },
+    {
+      "key": "categories/aoe",
+      "ru": "Область",
+      "uk": "Область",
+      "path": "images/ui/brush-v2/categories/aoe.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.25,
+        0,
+        0.5,
+        0.27
+      ]
+    },
+    {
+      "key": "categories/control",
+      "ru": "Контроль",
+      "uk": "Контроль",
+      "path": "images/ui/brush-v2/categories/control.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.5,
+        0,
+        0.75,
+        0.27
+      ]
+    },
+    {
+      "key": "categories/defense",
+      "ru": "Защита",
+      "uk": "Захист",
+      "path": "images/ui/brush-v2/categories/defense.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.75,
+        0,
+        1,
+        0.27
+      ]
+    },
+    {
+      "key": "categories/heal",
+      "ru": "Исцеление",
+      "uk": "Зцілення",
+      "path": "images/ui/brush-v2/categories/heal.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0,
+        0.27,
+        0.25,
+        0.49
+      ]
+    },
+    {
+      "key": "categories/buff",
+      "ru": "Усиление",
+      "uk": "Посилення",
+      "path": "images/ui/brush-v2/categories/buff.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.25,
+        0.27,
+        0.5,
+        0.49
+      ]
+    },
+    {
+      "key": "categories/debuff",
+      "ru": "Ослабление",
+      "uk": "Послаблення",
+      "path": "images/ui/brush-v2/categories/debuff.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.5,
+        0.27,
+        0.75,
+        0.49
+      ]
+    },
+    {
+      "key": "categories/move",
+      "ru": "Движение",
+      "uk": "Рух",
+      "path": "images/ui/brush-v2/categories/move.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.75,
+        0.27,
+        1,
+        0.49
+      ]
+    },
+    {
+      "key": "categories/info",
+      "ru": "Информация",
+      "uk": "Інформація",
+      "path": "images/ui/brush-v2/categories/info.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0,
+        0.49,
+        0.25,
+        0.7
+      ]
+    },
+    {
+      "key": "categories/illusion",
+      "ru": "Иллюзии",
+      "uk": "Ілюзії",
+      "path": "images/ui/brush-v2/categories/illusion.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.25,
+        0.49,
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "key": "categories/support",
+      "ru": "Вспомогательные",
+      "uk": "Допоміжні",
+      "path": "images/ui/brush-v2/categories/support.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.5,
+        0.49,
+        0.75,
+        0.7
+      ]
+    },
+    {
+      "key": "categories/summon",
+      "ru": "Призыв",
+      "uk": "Заклик",
+      "path": "images/ui/brush-v2/categories/summon.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.75,
+        0.49,
+        1,
+        0.7
+      ]
+    },
+    {
+      "key": "categories/transform",
+      "ru": "Трансформация",
+      "uk": "Перетворення",
+      "path": "images/ui/brush-v2/categories/transform.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0,
+        0.7,
+        0.25,
+        1
+      ]
+    },
+    {
+      "key": "categories/necro",
+      "ru": "Некромантия",
+      "uk": "Некромантія",
+      "path": "images/ui/brush-v2/categories/necro.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.25,
+        0.7,
+        0.5,
+        1
+      ]
+    },
+    {
+      "key": "categories/curse",
+      "ru": "Проклятия",
+      "uk": "Прокляття",
+      "path": "images/ui/brush-v2/categories/curse.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.5,
+        0.7,
+        0.75,
+        1
+      ]
+    },
+    {
+      "key": "categories/risk",
+      "ru": "Риск",
+      "uk": "Ризик",
+      "path": "images/ui/brush-v2/categories/risk.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/impact.png",
+      "rect": [
+        0.75,
+        0.7,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "bonuses/folio-slot",
+      "ru": "Место для фолианта",
+      "uk": "Місце для фоліанта",
+      "path": "images/ui/brush-v2/bonuses/folio-slot.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0,
+        0.27,
+        0.3333333333333333,
+        0.51
+      ]
+    },
+    {
+      "key": "bonuses/codex-slot",
+      "ru": "Место для кодекса",
+      "uk": "Місце для кодексу",
+      "path": "images/ui/brush-v2/bonuses/codex-slot.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.3333333333333333,
+        0.27,
+        0.6666666666666666,
+        0.51
+      ]
+    },
+    {
+      "key": "bonuses/ritual-slot",
+      "ru": "Место для обряда",
+      "uk": "Місце для обряду",
+      "path": "images/ui/brush-v2/bonuses/ritual-slot.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.6666666666666666,
+        0.27,
+        1,
+        0.51
+      ]
+    },
+    {
+      "key": "bonuses/charge",
+      "ru": "Заряд",
+      "uk": "Заряд",
+      "path": "images/ui/brush-v2/bonuses/charge.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0,
+        0.51,
+        0.3333333333333333,
+        0.75
+      ]
+    },
+    {
+      "key": "bonuses/recovery",
+      "ru": "Восстановление",
+      "uk": "Відновлення",
+      "path": "images/ui/brush-v2/bonuses/recovery.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.3333333333333333,
+        0.51,
+        0.6666666666666666,
+        0.75
+      ]
+    },
+    {
+      "key": "bonuses/concentration",
+      "ru": "Концентрация",
+      "uk": "Концентрація",
+      "path": "images/ui/brush-v2/bonuses/concentration.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.6666666666666666,
+        0.51,
+        1,
+        0.75
+      ]
+    },
+    {
+      "key": "bonuses/range",
+      "ru": "Дальность",
+      "uk": "Дальність",
+      "path": "images/ui/brush-v2/bonuses/range.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0,
+        0.75,
+        0.3333333333333333,
+        1
+      ]
+    },
+    {
+      "key": "bonuses/targets",
+      "ru": "Число целей",
+      "uk": "Кількість цілей",
+      "path": "images/ui/brush-v2/bonuses/targets.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.3333333333333333,
+        0.75,
+        0.6666666666666666,
+        1
+      ]
+    },
+    {
+      "key": "bonuses/duration",
+      "ru": "Длительность",
+      "uk": "Тривалість",
+      "path": "images/ui/brush-v2/bonuses/duration.png",
+      "source": "docs/art-references/action-icons-20261204/alpha-sources/additional.png",
+      "rect": [
+        0.6666666666666666,
+        0.75,
+        1,
+        1
+      ]
+    }
+  ]
+}

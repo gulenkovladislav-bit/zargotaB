@@ -76,7 +76,7 @@
     item=item||{};var cat=category(item),mode=item.consumption&&item.consumption.mode,tag=tags(item);
     if(['consumable','potion','food','material','currency','service'].indexOf(cat)>=0||mode==='consume-on-use'||mode==='consume-on-cast'||/(?:^|\s)single-use(?:\s|$)/.test(tag))return false;
     if(['weapon','armor','shield','clothing','equipment','accessory','jewelry','prosthesis'].indexOf(cat)>=0)return true;
-    return /^(?:mainhand|offhand|head|armor|body|chest|outfit|hands|legs|feet|cloak|ring|amulet|wrists|belt|face|accessory1|accessory2)$/.test(String(item.slot||item.preferredSlot||'').toLowerCase());
+    return /^(?:mainhand|offhand|head|armor|body|chest|outfit|hands|legs|feet|cloak|ring|amulet|artifact|wrists|belt|face|accessory1|accessory2)$/.test(String(item.slot||item.preferredSlot||'').toLowerCase());
   }
   function useMode(item){
     item=item||{};var mode=item.consumption&&item.consumption.mode,cat=category(item),tag=tags(item);

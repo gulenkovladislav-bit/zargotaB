@@ -1,0 +1,25 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-07",
+  "transparent_background": true,
+  "assets": [
+    {
+      "key": "health",
+      "reference": "assets/stories/esteros/toy-stage-v4/skill-hide.png",
+      "target": "assets/stories/esteros/toy-stage-v5/stat-health.png",
+      "prompt": "Use case: stylized-concept. Asset type: one tiny 24-32 pixel HUD stat icon for the Zargota bedside straw-toy game, delivered as a large clean transparent PNG. Input image is only a reference for tactile hand-painted rustic materials and muted warm hearth light. Create exactly ONE isolated object, entire silhouette in frame, tightly centered and occupying about 85 percent of the square, clean true transparent background and no surface, shadow backdrop, frame, tile or border. Simple robust silhouette and broad readable forms at 24px; very restrained texture only inside the form. Dark fantasy painted handmade aesthetic, soft warm edge highlights. No text, digits, labels, neon, shiny metal, glossy plastic, real human anatomy, extra objects or UI. Subject: a small simple symmetrical heart sewn from deep muted oxblood-red cloth, lightly stuffed with straw, a few broad ochre stitches along the seam. Rounded lobes and clear pointed bottom, matte faded fabric, no blood, not an anatomical heart, no bow or ribbon. Shape immediately recognizable as health. Keep the red deep but readable, with warm ochre seam and restrained ember-lit edge."
+    },
+    {
+      "key": "damage",
+      "reference": "assets/stories/esteros/toy-stage-v3/skill-strike.png",
+      "target": "assets/stories/esteros/toy-stage-v5/stat-damage.png",
+      "prompt": "Use case: stylized-concept. Asset type: one tiny 24-32 pixel HUD stat icon for the Zargota bedside straw-toy game, delivered as a large clean transparent PNG. Input image is only a reference for tactile hand-painted rustic materials and muted warm hearth light. Create exactly ONE isolated object, entire silhouette in frame, tightly centered and occupying about 85 percent of the square, clean true transparent background and no surface, shadow backdrop, frame, tile or border. Simple robust silhouette and broad readable forms at 24px; very restrained texture only inside the form. Dark fantasy painted handmade aesthetic, soft warm edge highlights. No text, digits, labels, neon, shiny metal, glossy plastic, real human anatomy, extra objects or UI. Subject: one short worn wooden toy sword, tip pointing upper right and hilt lower left at 45 degrees. Broad simple straight wooden blade with a blunt carved pointed tip, small plain crossguard and short twine-wrapped grip. Clear sword silhouette without any hand, character or motion trail. Warm muted pale oak and dark brown grip, a few painted wood-grain strokes, no metal. Shape immediately recognizable as attack damage."
+    },
+    {
+      "key": "hope",
+      "reference": "assets/stories/esteros/toy-stage-v4/skill-hide.png",
+      "target": "assets/stories/esteros/toy-stage-v5/stat-hope.png",
+      "prompt": "Use case: stylized-concept. Asset type: one tiny 24-32 pixel HUD stat icon for the Zargota bedside straw-toy game, delivered as a large clean transparent PNG. Input image is only a reference for tactile hand-painted rustic materials and muted warm hearth light. Create exactly ONE isolated object, entire silhouette in frame, tightly centered and occupying about 85 percent of the square, clean true transparent background and no surface, shadow backdrop, frame, tile or border. Simple robust silhouette and broad readable forms at 24px; very restrained texture only inside the form. Dark fantasy painted handmade aesthetic, soft warm edge highlights. No text, digits, labels, neon, shiny metal, glossy plastic, real human anatomy, extra objects or UI. Subject: one simple golden ember-flame symbol, like a small softly glowing pointed grain of fire, one broad outer ochre-gold flame with a single smaller pale golden inner seed. Slightly asymmetrical flame silhouette with one curved tip, two clear readable lobes at most. Solid warm painted-gold form and a very restrained soft ember edge, not a neon glow, no particles, no candle, no wick, no container. Shape immediately recognizable as hope."
+    }
+  ]
+}

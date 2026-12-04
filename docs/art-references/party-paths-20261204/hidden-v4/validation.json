@@ -1,0 +1,15 @@
+{
+  "visions": 6,
+  "checks": [
+    "no scroll at 320x568,390x700,390x844 and GM1440x900",
+    "blurred RU/UK text and hidden accessibility labels",
+    "click image to zoom out",
+    "rapid reversal",
+    "close during opening and zoom",
+    "reopen",
+    "reduced motion",
+    "all image sources",
+    "no narrative writes"
+  ],
+  "errors": []
+}

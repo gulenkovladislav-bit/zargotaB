@@ -13,6 +13,11 @@ for locale,name in [('ru','MORELESYE_SESSION_RU.md'),('uk','MORELESYE_SESSION_UK
  out+=['## '+labels[2]]
  for n in pack['npc']:
   out+=['### '+n['name'][locale]+' · '+n['status']]
+  if n.get('where'):
+   where_label = {'ru':'Где встретить','uk':'Де зустріти'}
+   if n.get('place') == 'offstage':
+    where_label = {'ru':'Участие в сюжете','uk':'Участь у сюжеті'}
+   out += [f"**{where_label[locale]}.** " + n['where'][locale]]
   for field,label in [('goal',3),('play',4),('knows',5),('secret',6),('combat',7)]:
    if n.get(field):out+=['**'+labels[label]+'.** '+n[field][locale]]
   out+=[labels[8]+': '+n['source']]

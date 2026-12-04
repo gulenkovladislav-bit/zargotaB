@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-06",
+  "assets": [
+    {
+      "file": "broth-texture.png",
+      "prompt": "Create one square seamless tileable game texture, full bleed edge to edge: a close orthographic top-down surface of thin humble brown-gold vegetable broth in a dark medieval family supper. Natural painterly realism with subtle translucent cloudy liquid veils, faint oily patches and tiny soft flecks, very understated warm candlelight glints, gentle soft surface ripples. Desaturated ochre, earthy amber brown, low to medium contrast, dark enough for a candlelit wooden-table game UI. This is ONLY a flat liquid surface MATERIAL texture, no bowl, no pot, no border, no tabletop, no spoon, no recognisable ingredient chunks, no steam painted onto it, no text. No large concentric circle or central hotspot. Even lighting and detail distribution, edges must visually tile without seams. It will be animated and clipped to an ellipse and also a narrow pouring stream in code. 1024 square.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-e0c49804-2dd9-4a40-9593-99cd167fc4c9.png"
+    },
+    {
+      "file": "single-morsels.png",
+      "prompt": "Production game sprite sheet, exactly FIVE isolated single cooked morsels in ONE horizontal row, transparent background. Canvas wide 3:1; equal five columns. Center each object at 10%,30%,50%,70%,90% canvas width and exactly50% height. Keep each object inside middle60% height and its own equal20% width column with generous transparent margins. Left to right: ONE short whole boiled edible root (not cut, tapered ochre brown); ONE small whole peeled boiled egg with a small soft split revealing dull yellow yolk; ONE piece of cooked freshwater mussel meat with NO shell; ONE single curved cooked earthworm (not coiled pile); ONE single round dark purple-black berry with NO branch or leaves. Exactly one object in each cell, not groups. Hand-painted realistic dark medieval game inventory artwork viewed directly overhead, humble wet cooked texture and subtle warm candlelight, muted earthy colors, understated tiny soft contact shadows only, no dishes, no liquid background, no lettering or grid or panel borders. All five clearly separated, consistent scale suitable to float as individual morsels in a bowl of broth.",
+      "source": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-429515a9-7786-4373-ab68-6c731e30f146.png"
+    }
+  ]
+}

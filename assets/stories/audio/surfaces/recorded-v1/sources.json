@@ -1,0 +1,240 @@
+{
+  "sampleRate": 44100,
+  "items": [
+    {
+      "id": "water",
+      "option": 1,
+      "ru": "Вода",
+      "uk": "Вода",
+      "source": "https://freesound.org/people/aglinder/sounds/265582/",
+      "license": "CC0",
+      "input": "Public HQ MP3 preview decoded to PCM; not lossless original",
+      "clips": [
+        {
+          "path": "cuts/water-01.wav",
+          "start": 12.64,
+          "end": 12.91,
+          "duration": 0.27,
+          "gainDb": -3.03,
+          "peakDbFS": -16.01,
+          "rmsDbFS": -35.79
+        },
+        {
+          "path": "cuts/water-02.wav",
+          "start": 13.89,
+          "end": 14.18,
+          "duration": 0.29,
+          "gainDb": -0.04,
+          "peakDbFS": -16.37,
+          "rmsDbFS": -34.06
+        },
+        {
+          "path": "cuts/water-03.wav",
+          "start": 14.84,
+          "end": 15.13,
+          "duration": 0.29,
+          "gainDb": -4.34,
+          "peakDbFS": -16.11,
+          "rmsDbFS": -34.91
+        }
+      ],
+      "preview": "previews/water.wav"
+    },
+    {
+      "id": "grass",
+      "option": 2,
+      "ru": "Трава",
+      "uk": "Трава",
+      "source": "https://freesound.org/people/EminYILDIRIM/sounds/535467/",
+      "license": "CC0",
+      "input": "Public HQ MP3 preview decoded to PCM; not lossless original",
+      "clips": [
+        {
+          "path": "cuts/grass-01.wav",
+          "start": 1.74,
+          "end": 2.17,
+          "duration": 0.43,
+          "gainDb": 15.85,
+          "peakDbFS": -16.62,
+          "rmsDbFS": -33.51
+        },
+        {
+          "path": "cuts/grass-02.wav",
+          "start": 2.67,
+          "end": 3.14,
+          "duration": 0.47,
+          "gainDb": 11.22,
+          "peakDbFS": -17.2,
+          "rmsDbFS": -33.63
+        },
+        {
+          "path": "cuts/grass-03.wav",
+          "start": 3.42,
+          "end": 3.81,
+          "duration": 0.39,
+          "gainDb": 11.54,
+          "peakDbFS": -16.78,
+          "rmsDbFS": -33.58
+        }
+      ],
+      "preview": "previews/grass.wav"
+    },
+    {
+      "id": "dirt",
+      "option": 2,
+      "ru": "Грунт",
+      "uk": "Ґрунт",
+      "source": "https://freesound.org/people/aglinder/sounds/264474/",
+      "license": "CC0",
+      "input": "Public HQ MP3 preview decoded to PCM; not lossless original",
+      "clips": [
+        {
+          "path": "cuts/dirt-01.wav",
+          "start": 13.08,
+          "end": 13.51,
+          "duration": 0.43,
+          "gainDb": -0.14,
+          "peakDbFS": -16.95,
+          "rmsDbFS": -34.15
+        },
+        {
+          "path": "cuts/dirt-02.wav",
+          "start": 13.9,
+          "end": 14.36,
+          "duration": 0.46,
+          "gainDb": 3.3,
+          "peakDbFS": -16.33,
+          "rmsDbFS": -34.59
+        },
+        {
+          "path": "cuts/dirt-03.wav",
+          "start": 14.84,
+          "end": 15.34,
+          "duration": 0.5,
+          "gainDb": 0.62,
+          "peakDbFS": -17.19,
+          "rmsDbFS": -33.96
+        }
+      ],
+      "preview": "previews/dirt.wav"
+    },
+    {
+      "id": "gravel",
+      "option": 3,
+      "ru": "Грунт — запасной",
+      "uk": "Ґрунт — запасний",
+      "source": "https://freesound.org/people/PotatokingXII/sounds/352870/",
+      "license": "CC0",
+      "input": "Public HQ MP3 preview decoded to PCM; not lossless original",
+      "clips": [
+        {
+          "path": "cuts/gravel-01.wav",
+          "start": 7.35,
+          "end": 7.7,
+          "duration": 0.35,
+          "gainDb": 14.15,
+          "peakDbFS": -16.03,
+          "rmsDbFS": -34.93
+        },
+        {
+          "path": "cuts/gravel-02.wav",
+          "start": 9.68,
+          "end": 10.02,
+          "duration": 0.34,
+          "gainDb": 15.51,
+          "peakDbFS": -16.44,
+          "rmsDbFS": -34.13
+        },
+        {
+          "path": "cuts/gravel-03.wav",
+          "start": 10.28,
+          "end": 10.76,
+          "duration": 0.48,
+          "gainDb": 12.77,
+          "peakDbFS": -16.08,
+          "rmsDbFS": -34.47
+        }
+      ],
+      "preview": "previews/gravel.wav"
+    },
+    {
+      "id": "stone",
+      "option": 1,
+      "ru": "Каменный пол",
+      "uk": "Кам’яна підлога",
+      "source": "https://freesound.org/people/Phil25/sounds/208103/",
+      "license": "CC0",
+      "input": "Public HQ MP3 preview decoded to PCM; not lossless original",
+      "clips": [
+        {
+          "path": "cuts/stone-01.wav",
+          "start": 2.77,
+          "end": 3.08,
+          "duration": 0.31,
+          "gainDb": 1.34,
+          "peakDbFS": -16.93,
+          "rmsDbFS": -34.71
+        },
+        {
+          "path": "cuts/stone-02.wav",
+          "start": 3.41,
+          "end": 3.69,
+          "duration": 0.28,
+          "gainDb": -0.52,
+          "peakDbFS": -16.08,
+          "rmsDbFS": -34.8
+        },
+        {
+          "path": "cuts/stone-03.wav",
+          "start": 5.04,
+          "end": 5.36,
+          "duration": 0.32,
+          "gainDb": 1.83,
+          "peakDbFS": -16.18,
+          "rmsDbFS": -35.05
+        }
+      ],
+      "preview": "previews/stone.wav"
+    },
+    {
+      "id": "mud",
+      "ru": "Вязкая грязь",
+      "uk": "В’язка багнюка",
+      "source": "https://freesound.org/people/Breviceps/sounds/508179/",
+      "author": "Breviceps",
+      "title": "Walking through Mud",
+      "license": "CC0",
+      "previewSource": "https://cdn.freesound.org/previews/508/508179_9159316-hq.mp3",
+      "input": "Public HQ MP3 preview decoded to mono PCM; isolated steps, short fades, conservative gain matching existing footsteps",
+      "clips": [
+        {
+          "path": "mud-01.wav",
+          "start": 2.88,
+          "end": 3.5,
+          "duration": 0.62,
+          "gainDb": -13.71,
+          "peakDbFS": -16.0,
+          "rmsDbFS": -43.61
+        },
+        {
+          "path": "mud-02.wav",
+          "start": 6.83,
+          "end": 7.47,
+          "duration": 0.64,
+          "gainDb": -13.63,
+          "peakDbFS": -16.0,
+          "rmsDbFS": -42.69
+        },
+        {
+          "path": "mud-03.wav",
+          "start": 12.48,
+          "end": 13.03,
+          "duration": 0.55,
+          "gainDb": -10.47,
+          "peakDbFS": -16.0,
+          "rmsDbFS": -41.81
+        }
+      ]
+    }
+  ]
+}

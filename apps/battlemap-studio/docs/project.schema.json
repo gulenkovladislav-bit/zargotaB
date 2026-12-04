@@ -1,0 +1,1883 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zargota.local/schemas/battlemap-project-v1.json",
+  "title": "Zargota Battlemap Project v1",
+  "description": "Local portable scene model. Additional invariants enforced by src/model.mjs include total point budget, nondegenerate regions, unique IDs/orders, protected view, asset aspect and exact src/id matching.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "zargota-battlemap"
+    },
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "nameUk": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[^\\u0000-\\u001f]+$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740990
+    },
+    "asset": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/asset"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/layer"
+      },
+      "minItems": 0,
+      "maxItems": 32
+    },
+    "grid": {
+      "$ref": "#/$defs/grid"
+    },
+    "view": {
+      "$ref": "#/$defs/view"
+    },
+    "playback": {
+      "$ref": "#/$defs/playback"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "id",
+    "name",
+    "nameUk",
+    "revision",
+    "asset",
+    "layers",
+    "grid",
+    "view",
+    "playback"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "asset": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "layers": {
+            "maxItems": 0
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "mime": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "src": {
+          "type": "string",
+          "pattern": "^/media/[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "mime",
+        "width",
+        "height",
+        "src"
+      ],
+      "description": "Host-imported raster asset. src must equal /media/<id>; model additionally enforces pixel budget and registry ownership."
+    },
+    "params": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
+        },
+        "direction": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "foam": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gust": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "surfaceDetail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "profile": {
+          "enum": [
+            "river",
+            "stream",
+            "sea",
+            "shore",
+            "tall",
+            "meadow",
+            "reeds",
+            "conifer",
+            "blades",
+            "canopy",
+            "wildgrass",
+            "glow",
+            "sunshaft",
+            "moonlight",
+            "pollen",
+            "fireflies",
+            "beacon",
+            "mist",
+            "concealment",
+            "sky"
+          ]
+        },
+        "shoreStyle": {
+          "enum": ["standard", "rocky"]
+        },
+        "bankWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "impact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fogStyle": {
+          "enum": ["standard", "sea-bank"]
+        },
+        "zoneAnchor": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": [
+        "speed",
+        "strength",
+        "scale",
+        "direction",
+        "foam",
+        "gust"
+      ]
+    },
+    "paramsPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "scale": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 4
+        },
+        "direction": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "foam": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "gust": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "surfaceDetail": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "profile": {
+          "enum": [
+            "river",
+            "stream",
+            "sea",
+            "shore",
+            "tall",
+            "meadow",
+            "reeds",
+            "conifer",
+            "blades",
+            "canopy",
+            "wildgrass",
+            "glow",
+            "sunshaft",
+            "moonlight",
+            "pollen",
+            "fireflies",
+            "beacon",
+            "mist",
+            "concealment",
+            "sky"
+          ]
+        },
+        "shoreStyle": {
+          "enum": ["standard", "rocky"]
+        },
+        "bankWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "impact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fogStyle": {
+          "enum": ["standard", "sea-bank"]
+        },
+        "zoneAnchor": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": []
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "cellMm": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "pixelsPerMm": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "referenceWidth": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 16384
+        },
+        "referenceHeight": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 16384
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "offsetX": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        },
+        "offsetY": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        }
+      },
+      "required": [
+        "enabled",
+        "cellMm",
+        "pixelsPerMm",
+        "referenceWidth",
+        "referenceHeight",
+        "opacity",
+        "color",
+        "offsetX",
+        "offsetY"
+      ]
+    },
+    "gridPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "cellMm": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "pixelsPerMm": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        },
+        "referenceWidth": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 16384
+        },
+        "referenceHeight": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 16384
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "offsetX": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        },
+        "offsetY": {
+          "type": "number",
+          "minimum": -16384,
+          "maximum": 16384
+        }
+      },
+      "required": []
+    },
+    "view": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zoom": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "panX": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "panY": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "zoom",
+        "panX",
+        "panY",
+        "rotation",
+        "locked"
+      ]
+    },
+    "viewPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "zoom": {
+          "type": "number",
+          "minimum": 0.05,
+          "maximum": 20
+        },
+        "panX": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "panY": {
+          "type": "number",
+          "minimum": -5,
+          "maximum": 5
+        },
+        "rotation": {
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "playback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paused": {
+          "type": "boolean"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "paused",
+        "volume"
+      ]
+    },
+    "playbackPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paused": {
+          "type": "boolean"
+        },
+        "volume": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": []
+    },
+    "stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.5
+        },
+        "softness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "points",
+        "radius",
+        "softness",
+        "order"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "side"
+            ]
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "strokeInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 1,
+          "maxItems": 4096
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 0.0001,
+          "maximum": 0.5
+        },
+        "softness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        },
+        "side": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "points",
+        "radius",
+        "softness"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "side"
+            ]
+          },
+          "then": {
+            "properties": {
+              "points": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "polygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3,
+          "maxItems": 4096
+        },
+        "feather": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        }
+      },
+      "required": [
+        "mode",
+        "points",
+        "feather",
+        "order"
+      ]
+    },
+    "polygonInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 3,
+          "maxItems": 4096
+        },
+        "feather": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        }
+      },
+      "required": [
+        "mode",
+        "points",
+        "feather"
+      ]
+    },
+    "mask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "strokes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stroke"
+          },
+          "minItems": 0,
+          "maxItems": 2048
+        },
+        "polygons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/polygon"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "raster": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/asset"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fills": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/fill"
+          }
+        }
+      },
+      "required": [
+        "strokes",
+        "polygons",
+        "raster"
+      ],
+      "description": "Raster baseline with vector marks applied in global order across strokes and polygons. Orders are unique within this mask."
+    },
+    "flow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "minItems": 2,
+          "maxItems": 512
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "kind": {
+          "enum": [
+            "shore",
+            "current"
+          ]
+        }
+      },
+      "required": [
+        "points",
+        "strength"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+        },
+        "type": {
+          "enum": [
+            "water",
+            "grass",
+            "fire",
+            "smoke",
+            "fog",
+            "light",
+            "rain",
+            "snow"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "nameUk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mask": {
+          "$ref": "#/$defs/mask"
+        },
+        "flow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flow"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "params": {
+          "$ref": "#/$defs/params"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "name",
+        "nameUk",
+        "enabled",
+        "opacity",
+        "mask",
+        "flow",
+        "params"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "river",
+                      "stream",
+                      "sea",
+                      "shore"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "grass"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "tall",
+                      "meadow",
+                      "reeds",
+                      "conifer",
+                      "blades",
+                      "canopy",
+                      "wildgrass"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "light"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "glow",
+                      "sunshaft",
+                      "moonlight",
+                      "pollen",
+                      "fireflies",
+                      "beacon"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "fog"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "mist",
+                      "concealment",
+                      "sky"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "fire",
+                  "smoke",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "fog",
+                  "light",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "bankWidth": false,
+                  "shoreStyle": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water",
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "fog",
+                  "light"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "impact": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water",
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "light",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "zoneAnchor": false,
+                  "fogStyle": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "layerInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+        },
+        "type": {
+          "enum": [
+            "water",
+            "grass",
+            "fire",
+            "smoke",
+            "fog",
+            "light",
+            "rain",
+            "snow"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "nameUk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "mask": {
+          "$ref": "#/$defs/mask"
+        },
+        "flow": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/flow"
+          },
+          "minItems": 0,
+          "maxItems": 256
+        },
+        "params": {
+          "$ref": "#/$defs/paramsPatch"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "dependentRequired": {
+        "name": [
+          "nameUk"
+        ],
+        "nameUk": [
+          "name"
+        ]
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "river",
+                      "stream",
+                      "sea",
+                      "shore"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "grass"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "tall",
+                      "meadow",
+                      "reeds",
+                      "conifer",
+                      "blades",
+                      "canopy",
+                      "wildgrass"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "light"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "glow",
+                      "sunshaft",
+                      "moonlight",
+                      "pollen",
+                      "fireflies",
+                      "beacon"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "fog"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": {
+                    "enum": [
+                      "mist",
+                      "concealment",
+                      "sky"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "fire",
+                  "smoke",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "profile": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "fog",
+                  "light",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "bankWidth": false,
+                  "shoreStyle": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water",
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "fog",
+                  "light"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "impact": false
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "water",
+                  "grass",
+                  "fire",
+                  "smoke",
+                  "light",
+                  "rain",
+                  "snow"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "params": {
+                "properties": {
+                  "zoneAnchor": false,
+                  "fogStyle": false
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "layerPatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "nameUk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "pattern": "^[^\\u0000-\\u001f]+$"
+        },
+        "interactive": {
+          "type": "boolean"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "params": {
+          "$ref": "#/$defs/paramsPatch"
+        }
+      },
+      "required": [],
+      "dependentRequired": {
+        "name": [
+          "nameUk"
+        ],
+        "nameUk": [
+          "name"
+        ]
+      }
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "project.rename"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[^\\u0000-\\u001f]+$"
+            },
+            "nameUk": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160,
+              "pattern": "^[^\\u0000-\\u001f]+$"
+            }
+          },
+          "required": [
+            "type",
+            "name",
+            "nameUk"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "map.set"
+            },
+            "asset": {
+              "$ref": "#/$defs/asset"
+            }
+          },
+          "required": [
+            "type",
+            "asset"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "layer.add"
+            },
+            "layer": {
+              "$ref": "#/$defs/layerInput"
+            }
+          },
+          "required": [
+            "type",
+            "layer"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "layer.update"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "patch": {
+              "$ref": "#/$defs/layerPatch"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "patch"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "layer.remove"
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            }
+          },
+          "required": [
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "mask.stroke"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "stroke": {
+              "$ref": "#/$defs/strokeInput"
+            }
+          },
+          "required": [
+            "type",
+            "layerId",
+            "stroke"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "mask.polygon"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "polygon": {
+              "$ref": "#/$defs/polygonInput"
+            }
+          },
+          "required": [
+            "type",
+            "layerId",
+            "polygon"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "mask.fill"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "fill": {
+              "$ref": "#/$defs/fillInput"
+            }
+          },
+          "required": [
+            "type",
+            "layerId",
+            "fill"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "mask.raster"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "asset": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/asset"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "layerId",
+            "asset"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "mask.clear"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            }
+          },
+          "required": [
+            "type",
+            "layerId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "flow.add"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "flow": {
+              "$ref": "#/$defs/flow"
+            }
+          },
+          "required": [
+            "type",
+            "layerId",
+            "flow"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "flow.clear"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            },
+            "kind": {
+              "enum": [
+                "shore",
+                "current"
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "layerId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "flow.reverseLast"
+            },
+            "layerId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$"
+            }
+          },
+          "required": [
+            "type",
+            "layerId"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "grid.update"
+            },
+            "patch": {
+              "$ref": "#/$defs/gridPatch"
+            }
+          },
+          "required": [
+            "type",
+            "patch"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "view.update"
+            },
+            "patch": {
+              "$ref": "#/$defs/viewPatch"
+            }
+          },
+          "required": [
+            "type",
+            "patch"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "playback.update"
+            },
+            "patch": {
+              "$ref": "#/$defs/playbackPatch"
+            }
+          },
+          "required": [
+            "type",
+            "patch"
+          ]
+        }
+      ]
+    },
+    "commands": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/command"
+      },
+      "minItems": 1,
+      "maxItems": 256
+    },
+    "previewPacket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        },
+        "commands": {
+          "$ref": "#/$defs/commands"
+        },
+        "visible": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "commands"
+      ]
+    },
+    "applyPacket": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "previewId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        }
+      },
+      "required": [
+        "previewId",
+        "expectedRevision"
+      ]
+    },
+    "fill": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "seed": {
+          "$ref": "#/$defs/point"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        }
+      },
+      "required": [
+        "mode",
+        "seed",
+        "tolerance",
+        "order"
+      ]
+    },
+    "fillInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "add",
+            "erase"
+          ]
+        },
+        "seed": {
+          "$ref": "#/$defs/point"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740990
+        }
+      },
+      "required": [
+        "mode",
+        "seed",
+        "tolerance"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-26",
+  "source": "Generated with ImageGen for the user-requested freshwater mussel minigame",
+  "files": {
+    "whole.png": "Closed muddy freshwater mussel; transparent RGBA",
+    "cracked.png": "Same shell with a crack; transparent RGBA",
+    "open-meat.png": "Opened shell with meat; active reward, no pearl",
+    "open-pearl-reserve.png": "Reserve alternate only, never referenced by episode rewards",
+    "stone-background.png": "Full-frame marsh shore stone background",
+    "open-spoiled.png": "ImageGen edit of open-meat.png: same shell, charcoal-purple spoiled contents; transparent RGBA; no creature."
+  },
+  "continuity": "Three shell states share canvas size and placement."
+}

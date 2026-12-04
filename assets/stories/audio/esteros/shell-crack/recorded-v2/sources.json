@@ -1,0 +1,53 @@
+{
+  "author": "rubberduck",
+  "license": "CC0",
+  "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+  "download": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+  "processing": "Mono, silence trimmed, peak limited to -15 dBFS, tail fade; no synthesized sounds.",
+  "files": [
+    {
+      "file": "hit-01.wav",
+      "sourceFile": "bfh1_rock_hit_01.ogg",
+      "sr": 48000,
+      "startSeconds": 0,
+      "endSeconds": 0.09183333333333334,
+      "sourceDuration": 0.108,
+      "gain": 0.22480119126030204,
+      "duration": 0.09183333333333334,
+      "peak": 0.17782793939113617
+    },
+    {
+      "file": "hit-02.wav",
+      "sourceFile": "bfh1_rock_falling_06.ogg",
+      "sr": 48000,
+      "startSeconds": 0.0086875,
+      "endSeconds": 0.2059375,
+      "sourceDuration": 0.4643541666666667,
+      "gain": 0.21392238003632164,
+      "duration": 0.19725,
+      "peak": 0.17782793939113617
+    },
+    {
+      "file": "hit-03.wav",
+      "sourceFile": "bfh1_rock_falling_04.ogg",
+      "sr": 48000,
+      "startSeconds": 0.010166666666666666,
+      "endSeconds": 0.23925,
+      "sourceDuration": 0.32033333333333336,
+      "gain": 0.1974857152332554,
+      "duration": 0.22908333333333333,
+      "peak": 0.17782793939113617
+    },
+    {
+      "file": "open.wav",
+      "sourceFile": "bfh1_rock_breaking_03.ogg",
+      "sr": 48000,
+      "startSeconds": 0,
+      "endSeconds": 0.45047916666666665,
+      "sourceDuration": 0.45547916666666666,
+      "gain": 0.22396149212017913,
+      "duration": 0.45047916666666665,
+      "peak": 0.17782793939113617
+    }
+  ]
+}

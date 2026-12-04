@@ -41,12 +41,12 @@
   function notice(text){if(w.showToast)w.showToast(text);}
   function character(data){var token=(data.scene&&data.scene.tokens||[]).find(function(x){return x.id===data.heroTokenId;})||{};return Object.assign({name:token.name||t('Герой','Герой'),portrait:token.image||'',hp:10,hpMax:10,ac:10,speed:7,initiative:0,level:1,stats:{str:0,dex:0,int:0,cha:0,per:0,con:0},inventoryItems:[]},clone(data.player||{}));}
   function portrait(data,node,runtimeCharacter){var base=node.speaker==='@player'?Object.assign({},(data.speakers||{})[data.playerSpeakerId]||{},character(data)):(data.speakers||{})[node.speaker]||{},emotion=(base.emotions||{})[node.emotion]||{},result=node.portrait?Object.assign({},base,{portrait:node.portrait,position:'50% 50%',zoom:1}):emotion.portrait?Object.assign({},base,emotion):Object.assign({},base);if(w.ZargotaStoryOutfits)result=w.ZargotaStoryOutfits.resolve(data,node,runtimeCharacter,result);return Object.assign(result,{name:node.speakerName||base.name,nameUk:node.speakerNameUk||node.speakerName||base.nameUk},node.portraitOverride===false?{}:node.portraitFrame||{});}
-  function mutate(source,operation){var rules=w.ZargotaEquipmentRules;if(!rules||!rules.applyCreatureInventory)return{ok:false};return rules.applyCreatureInventory(source,operation);}
+  function mutate(source,operation){if(operation.action==='equip'&&!source.inventoryItems?.[operation.index]?.equipped&&!w.ZargotaStoryItems?.canEquip(source.inventoryItems?.[operation.index]))return{ok:false};var rules=w.ZargotaEquipmentRules;if(!rules||!rules.applyCreatureInventory)return{ok:false};return rules.applyCreatureInventory(source,operation);}
   function inventory(host,source,save,editing){
     var list=el('div');list.className='zg-story-inventory-list';host.appendChild(list);
     (source.inventoryItems||[]).forEach(function(item,index){var row=el('article'),details=el('details'),summary=el('summary');if(w.ZargotaStoryItems?.icon(item)||item.image){var art=el('img');art.src=w.ZargotaStoryItems?.icon(item)||item.image;art.alt='';summary.appendChild(art);}summary.appendChild(el('strong',item.name||item.itemId));summary.appendChild(el('small',' ×'+(item.qty||1)+(item.charges!=null?' · '+item.charges+'/'+(item.maxCharges==null?item.charges:item.maxCharges):'')));details.append(summary,el('p',item.description||item.effectText||item.effect||''));row.appendChild(details);
       function act(action){var result=mutate(source,{action:action,index:index,usedAt:Date.now()});if(result.ok)save(result.source);else notice(t('Действие недоступно: проверьте заряды и совместимость слотов.','Дія недоступна: перевірте заряди й сумісність слотів.'));}
-      row.appendChild(btn(item.equipped?t('Снять','Зняти'):t('Экипировать','Спорядити'),function(){act('equip');}));
+      if(w.ZargotaStoryItems?.canEquip(item)||item.equipped)row.appendChild(btn(item.equipped?t('Снять','Зняти'):t('Экипировать','Спорядити'),function(){act('equip');}));
       if(item.charges!=null||item.consumption||/consum|расход|зель|эликсир|свиток/.test(item.category||''))row.appendChild(btn(t('Потратить','Витратити'),function(){act('use');}));
       if(editing)row.appendChild(btn(t('Удалить','Видалити'),function(){act('remove');}));list.appendChild(row);
     });
@@ -58,7 +58,7 @@
     var items=(catalog||[]).filter(function(i){return !search||String(i.name||'').toLowerCase().includes(search.toLowerCase());}).slice(0,100),choice=select(host,t('Предмет из каталога · первые 100 совпадений','Предмет із каталогу · перші 100 збігів'),'',[['',t('Выберите предмет','Оберіть предмет')]].concat(items.map(function(i){return[i.id,i.name];})),function(){});
     host.appendChild(btn(t('Добавить из каталога','Додати з каталогу'),function(){var definition=items.find(function(i){return String(i.id)===choice.value;});if(!definition)return;var item=w.ZargotaItemEconomy.definitionToInventorySnapshot(definition,'story-item-'+Date.now(),1),result=mutate(source,{action:'add',item:item});if(result.ok)save(result.source);}));
     var custom=el('details');custom.appendChild(el('summary',t('＋ Собственный предмет','＋ Власний предмет')));host.appendChild(custom);
-    var draft={name:'',description:'',category:'key',qty:1};field(custom,t('Название','Назва'),'',function(v){draft.name=v;});field(custom,t('Описание','Опис'),'',function(v){draft.description=v;});field(custom,t('Изображение · URL / путь','Зображення · URL / шлях'),'',function(v){draft.image=v;});field(custom,t('Количество','Кількість'),1,function(v){draft.qty=Math.max(1,v);},'number');select(custom,t('Тип','Тип'),'key',[['key',t('Сюжетный предмет','Сюжетний предмет')],['consumable',t('Расходник','Витратний предмет')],['other',t('Прочее','Інше')]],function(v){draft.category=v;});custom.appendChild(btn(t('Добавить предмет','Додати предмет'),function(){if(!draft.name.trim())return;var result=mutate(source,{action:'add',item:Object.assign({itemId:'story-item-'+Date.now()},draft)});if(result.ok)save(result.source);}));
+    var draft={name:'',description:'',category:'key',qty:1};field(custom,t('Название','Назва'),'',function(v){draft.name=v;});field(custom,t('Описание','Опис'),'',function(v){draft.description=v;});field(custom,t('Изображение · URL / путь','Зображення · URL / шлях'),'',function(v){draft.image=v;});field(custom,t('Количество','Кількість'),1,function(v){draft.qty=Math.max(1,v);},'number');select(custom,t('Тип','Тип'),'key',[['key',t('Сюжетный предмет','Сюжетний предмет')],['consumable',t('Расходник','Витратний предмет')],['clothing',t('Одежда','Одяг')],['other',t('Прочее','Інше')]],function(v){draft.category=v;});custom.appendChild(btn(t('Добавить предмет','Додати предмет'),function(){if(!draft.name.trim())return;var result=mutate(source,{action:'add',item:Object.assign({itemId:'story-item-'+Date.now()},draft)});if(result.ok)save(result.source);}));
   }
   function modal(){var root=document.getElementById('zg-story-actors');if(!root){root=el('section');root.id='zg-story-actors';root.setAttribute('role','dialog');root.setAttribute('aria-label',t('Герой, инвентарь и портреты','Герой, інвентар і портрети'));document.body.appendChild(root);}root.hidden=false;root.classList.remove('zg-story-play-bag');root.replaceChildren();return root;}
   function stats(host,c,save,editing){var grid=el('div');grid.className='zg-story-actor-stats';host.appendChild(grid);[['hp',t('HP сейчас','HP зараз')],['hpMax',t('HP максимум','HP максимум')],['ac',t('Защита','Захист')],['speed',t('Скорость','Швидкість')],['initiative',t('Инициатива','Ініціатива')],['level',t('Уровень','Рівень')]].forEach(function(p){if(editing||p[0]==='hp')field(grid,p[1],c[p[0]],function(v){var next=clone(c);next[p[0]]=Math.max(p[0]==='hpMax'||p[0]==='level'?1:p[0]==='initiative'?-100:0,v);next.hp=Math.min(next.hp,next.hpMax);save(next);},'number');else grid.appendChild(el('span',p[1]+': '+c[p[0]]));});
@@ -88,34 +88,70 @@
     }
   }
   function enhance(data,node,host,save){var box=el('fieldset');box.className='zg-story-extra';box.appendChild(el('legend',t('Портрет этой реплики','Портрет цієї репліки')));if(w.ZargotaStoryPortraitKit){box.classList.add('zg-first-portrait');w.ZargotaStoryPortraitKit.picker(data,node,box,function(patch){save(function(d){Object.assign(d.nodes.find(function(n){return n.id===node.id;}),patch);});},true);host.appendChild(box);return;}var speaker=(data.speakers||{})[node.speaker==='@player'?data.playerSpeakerId:node.speaker]||{};select(box,t('Эмоция','Емоція'),node.emotion,[['',t('Обычный портрет','Звичайний портрет')]].concat(Object.keys(speaker.emotions||{}).map(function(key){return[key,local(speaker.emotions[key],'name')||key];})),function(v){save(function(d){d.nodes.find(function(n){return n.id===node.id;}).emotion=v;});});field(box,t('Другой портрет только здесь · URL / путь','Інший портрет лише тут · URL / шлях'),node.portrait||'',function(v){save(function(d){d.nodes.find(function(n){return n.id===node.id;}).portrait=v;});});var resolved=portrait(data,node);if(resolved.portrait){var preview=el('img');preview.src=resolved.portrait;preview.alt=t('Портрет выбранной реплики','Портрет обраної репліки');preview.className='zg-story-actor-preview';box.appendChild(preview);}host.appendChild(box);}
-  function inspectItem(item,trigger){
+  function inspectItem(item,trigger,soundAllowed=bagSoundAllowed){
+    if(item.travelMap?.mode==='itinerary' && w.ZargotaStoryPlayer?.openTravelMap(item.itemId,true))return;
     var inspectionAudio=null,paper=item.itemId==='evan-draft-folder'||/черт[её]ж|креслен|blueprint|sketch|drawing|draft-folder-v1/i.test([item.itemId,item.name,item.nameUk,item.inspectImage,(item.tags||[]).toString()].join(' '));
     var dialog=el('dialog');dialog.className='zg-story-item-inspection';
     var bag=document.querySelector('.zg-story-play-bag');
     if(bag)bag.classList.add('is-inspecting-item');
     var coin=w.ZargotaStoryCoins?.detail(item);if(coin)dialog.classList.add('zg-story-coin-inspection');
-    var coinView=w.ZargotaStoryCoins?.viewer(item,{soundAllowed:bagSoundAllowed}),art=coinView||el('img');if(!coinView){art.src=item.inspectImage;art.alt=local(item,'name')||'';}
-    var back=btn(t('Закрыть осмотр','Закрити огляд'),function(){dialog.close();});
-    dialog.append(art,back);document.body.appendChild(dialog);
-    dialog.addEventListener('close',function(){coinView?.dispose();if(inspectionAudio){inspectionAudio.pause();inspectionAudio.src='';}dialog.remove();if(bag)bag.classList.remove('is-inspecting-item');if(trigger&&trigger.isConnected)trigger.focus();},{once:true});
+    var coinView=w.ZargotaStoryCoins?.viewer(item,{soundAllowed:soundAllowed}),art=coinView||el('img');if(!coinView){art.src=item.inspectImage||w.ZargotaStoryItems?.icon(item)||item.image;art.alt=local(item,'name')||'';}
+    let foldedMap=null;
+    function dismiss(){if(foldedMap)foldedMap.close(()=>dialog.close());else dialog.close();}
+    var back=btn(t('Закрыть осмотр','Закрити огляд'),dismiss);
+    dialog.addEventListener('cancel',function(e){e.preventDefault();dismiss();});
+    if(item.itemId==='linin-dorogograd-map'){
+      dialog.classList.add('is-city-map');
+      const title=el('h2',local(item,'name'));
+      title.id='zg-city-map-title';
+      dialog.setAttribute('aria-labelledby',title.id);
+      const header=el('header'), sheet=el('figure');
+      header.append(title,back);
+      sheet.appendChild(art);
+      dialog.append(header,sheet);
+    }else dialog.append(art,back);
+    if(local(item,'inspectText')){var thought=el('div');thought.className='zg-story-item-thought';if(local(item,'inspectSpeaker'))thought.appendChild(el('strong',local(item,'inspectSpeaker')));thought.appendChild(el('p',local(item,'inspectText')));dialog.appendChild(thought);dialog.classList.add('has-thought');}
+    document.body.appendChild(dialog);
+    dialog.addEventListener('close',function(){foldedMap?.dispose();coinView?.dispose();if(inspectionAudio){inspectionAudio.pause();inspectionAudio.src='';}dialog.remove();if(bag)bag.classList.remove('is-inspecting-item');if(trigger&&trigger.isConnected)trigger.focus();},{once:true});
     dialog.addEventListener('keydown',function(e){e.stopPropagation();});
     dialog.showModal();back.focus();
-    if(paper&&bagSoundAllowed()){try{inspectionAudio=new Audio('assets/stories/audio/mixkit-paper-slide-1530.wav');inspectionAudio.volume=.45;inspectionAudio.play().catch(function(){});}catch(e){}}
+    if(dialog.classList.contains('is-city-map'))foldedMap=w.ZargotaStoryTravelMap?.paperFold(dialog,dialog.querySelector('figure'),art);
+    if(item.inspectSound!==false&&soundAllowed()){try{inspectionAudio=new Audio(item.inspectSound||(paper?'assets/stories/audio/mixkit-paper-slide-1530.wav':'assets/stories/audio/heavy-cloth-rustle-jacobzeier-163164.mp3'));inspectionAudio.volume=Math.max(0,Math.min(1,item.inspectVolume==null?.09:Number(item.inspectVolume)||0));inspectionAudio.play().catch(function(){});}catch(e){}}
   }
   function showCharacter(c,save,onClose){
+    var normalized=w.ZargotaStoryItems?.normalizeEquipment(c)||c;if(normalized!==c){c=normalized;save(c);}
     var alreadyOpen=bagIsOpen();if(bagAnimation){bagAnimation.onfinish=null;bagAnimation.cancel();bagAnimation=null;}
     var root=modal(),header=el('header');document.body.appendChild(root);root.classList.remove('zg-story-embedded');root.classList.add('zg-story-play-bag');root.setAttribute('aria-label',t('Инвентарь','Інвентар'));
     var closing=false;function dismissBag(){if(closing)return;closing=true;animateBag(root,false,function(){close();document.querySelector('.zg-story-bag-button')?.focus();if(onClose)onClose();});}bagDismiss=dismissBag;
     var icon=el('img');icon.src='images/vtt-icons/inventory.png';icon.alt='';var dismiss=btn('×',dismissBag);dismiss.setAttribute('aria-label',t('Закрыть сумку','Закрити сумку'));header.append(icon,dismiss);root.appendChild(header);
     var grid=el('div');grid.className='zg-story-bag-grid';root.appendChild(grid);var detail=el('div');detail.className='zg-story-bag-detail';detail.hidden=true;root.appendChild(detail);
-    var items=c.inventoryItems||[];for(var i=0;i<Math.max(9,Math.ceil(items.length/3)*3);i++)(function(index){var item=items[index],slot=btn('',function(){
-      if(item.storyUnread){delete item.storyUnread;slot.classList.remove('is-new-item');var newMark=slot.querySelector('.zg-story-item-new');if(newMark)newMark.remove();slot.setAttribute('aria-label',(local(item,'name')||item.itemId)+' ×'+(item.qty||1));save(c);}
+    var items=c.inventoryItems||[];for(var i=0;i<Math.max(9,Math.ceil(items.length/3)*3);i++)(function(index){var item=items[index],unreadSketch=item?.sketchbookNodeId && w.ZargotaStoryPlayer?.hasUnreadSketch?.(item),slot=btn('',function(){
+      if(item.storyUnread){
+        delete item.storyUnread;
+        if(!unreadSketch){
+          slot.classList.remove('is-new-item');slot.querySelector('.zg-story-item-new')?.remove();
+          slot.setAttribute('aria-label',(local(item,'name')||item.itemId)+' ×'+(item.qty||1));
+        }
+        save(c);
+      }
       detail.replaceChildren(el('strong',local(item,'name')||item.itemId),el('p',local(item,'description')||item.effectText||item.effect||''));detail.hidden=false;
       function act(action){var result=mutate(c,{action:action,index:index,usedAt:Date.now()});if(result.ok){var sound=action==='use'?item.useSound:action==='equip'&&!item.equipped?item.equipSound:'';if(sound){var audio=new Audio(sound);audio.volume=.6;audio.play().catch(function(){});}save(result.source);showCharacter(result.source,save,onClose);}else notice(t('Действие недоступно: проверьте заряды и совместимость слотов.','Дія недоступна: перевірте заряди й сумісність слотів.'));}
-      if(item.inspectImage||w.ZargotaStoryCoins?.metal(item))detail.appendChild(btn(t('Осмотреть','Оглянути'),function(){inspectItem(item,this);}));
-      if(item.travelMap)detail.appendChild(btn(t('Открыть карту','Відкрити мапу'),function(){w.ZargotaStoryPlayer?.openTravelMap(item.itemId);}));
-      if(item.category!=='key'&&!w.ZargotaStoryCoins?.metal(item))detail.appendChild(btn(item.equipped?t('Снять','Зняти'):t('Экипировать','Спорядити'),function(){act('equip');}));if(item.useSound||item.charges!=null||item.consumption||/consum|расход|зель|эликсир|свиток/.test(item.category||''))detail.appendChild(btn(t('Использовать','Використати'),function(){act('use');}));
-    });slot.className='zg-story-bag-slot';if(!item){slot.disabled=true;slot.setAttribute('aria-label',t('Пустой слот','Порожня комірка'));}else{slot.title=local(item,'name')||item.itemId;slot.setAttribute('aria-label',slot.title+' ×'+(item.qty||1));if(w.ZargotaStoryItems?.icon(item)||item.image){var art=el('img');art.src=w.ZargotaStoryItems?.icon(item)||item.image;art.alt='';slot.appendChild(art);}else slot.appendChild(el('span',slot.title));if(item.storyUnread){slot.classList.add('is-new-item');var mark=el('span',t('Новое','Нове'));mark.className='zg-story-item-new';slot.appendChild(mark);slot.setAttribute('aria-label',slot.getAttribute('aria-label')+' · '+t('Новый предмет','Новий предмет'));}if(item.qty>1)slot.appendChild(el('small',item.qty));if(item.equipped){var equipped=el('b','◆');equipped.title=t('Экипировано','Споряджено');slot.appendChild(equipped);}}grid.appendChild(slot);})(i);
+      if(item.sketchbookNodeId){
+        const read=btn(t('Открыть скетчбук','Відкрити скетчбук'),()=>w.ZargotaStoryPlayer.openInventorySketchbook(item.itemId));
+        read.disabled=!!document.querySelector('.zg-story-dialogue:not([hidden])');
+        detail.appendChild(read);
+      }
+      else if(item.inspectImage||(!item.travelMap&&item.image)||w.ZargotaStoryCoins?.metal(item))detail.appendChild(btn(t('Осмотреть','Оглянути'),function(){inspectItem(item,this);}));
+      if(w.ZargotaStoryPlayer?.canOpenShell(item.itemId))detail.appendChild(btn(t('Разбить','Розбити'),function(){w.ZargotaStoryPlayer.openShell(item.itemId);}));
+      if(item.travelMap && item.travelMap.mode!=='itinerary')detail.appendChild(btn(t('Открыть карту','Відкрити мапу'),function(){w.ZargotaStoryPlayer?.openTravelMap(item.itemId);}));
+      if(w.ZargotaStoryItems?.canEquip(item))detail.appendChild(btn(item.equipped?t('Снять','Зняти'):t('Экипировать','Спорядити'),function(){act('equip');}));if(item.useSound||item.charges!=null||item.consumption||/consum|расход|зель|эликсир|свиток/.test(item.category||''))detail.appendChild(btn(t('Использовать','Використати'),function(){act('use');}));
+    });slot.className='zg-story-bag-slot';if(!item){slot.disabled=true;slot.setAttribute('aria-label',t('Пустой слот','Порожня комірка'));}else{slot.title=local(item,'name')||item.itemId;slot.setAttribute('aria-label',slot.title+' ×'+(item.qty||1));if(w.ZargotaStoryItems?.icon(item)||item.image){var art=el('img');art.src=w.ZargotaStoryItems?.icon(item)||item.image;art.alt='';slot.appendChild(art);}else slot.appendChild(el('span',slot.title));if(item.storyUnread||unreadSketch){
+      slot.classList.add('is-new-item');
+      const label=unreadSketch?t('Новый рисунок','Новий малюнок'):t('Новый предмет','Новий предмет');
+      const mark=el('span',unreadSketch?label:t('Новое','Нове'));mark.className='zg-story-item-new';slot.appendChild(mark);
+      slot.setAttribute('aria-label',slot.getAttribute('aria-label')+' · '+label);
+    }if(item.qty>1)slot.appendChild(el('small',item.qty));if(item.equipped){var equipped=el('b','◆');equipped.title=t('Экипировано','Споряджено');slot.appendChild(equipped);}}grid.appendChild(slot);})(i);
+    root.querySelectorAll('img').forEach(function(image){image.draggable=false;});
     root.onkeydown=function(e){if(e.key==='Escape'){e.stopPropagation();dismissBag();}};
     if(!alreadyOpen){bagSound();animateBag(root,true);}
   }
@@ -130,5 +166,5 @@
     var archived=Object.keys(speakers).filter(function(id){return speakers[id].archived;});if(archived.length){var fold=el('details');fold.appendChild(el('summary',t('Архив персонажей','Архів персонажів')+' · '+archived.length));fold.appendChild(el('p',t('Удалённые персонажи остаются в старых репликах. Их можно восстановить вместе с эмоциями.','Видалені персонажі залишаються у старих репліках. Їх можна відновити разом з емоціями.')));archived.forEach(function(id){fold.appendChild(btn(t('↶ Восстановить: ','↶ Відновити: ')+local(speakers[id],'name'),function(){speakerKey=id;remember();save(function(d){delete d.speakers[id].archived;});}));});tools.appendChild(fold);}
     body.prepend(tools);
   }
-  w.ZargotaStoryActors={displayName:function(actor){return local(actor||{},'name');},open:open,enhance:enhance,character:character,portrait:portrait,mutate:mutate,showCharacter:showCharacter,toggleCharacter:toggleCharacter,close:close};
+  w.ZargotaStoryActors={displayName:function(actor){return local(actor||{},'name');},open:open,enhance:enhance,character:character,portrait:portrait,mutate:mutate,showCharacter:showCharacter,inspectItem:inspectItem,toggleCharacter:toggleCharacter,close:close};
 })(window);

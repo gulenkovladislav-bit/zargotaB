@@ -1,0 +1,33 @@
+/* Served only on the isolated local preview origin. */
+#zgml-dialog .zgml-path-stage[data-bonus-concept] .zgml-path-gallery {overflow:visible}
+#zgml-dialog.zgml-path-overlay .zgp-marker {position:absolute;top:68%;left:50%;width:29px;height:29px;transform:translateX(-50%) rotate(45deg);border:1px solid #aaa9;background:#16161677;color:#c6c6c6;z-index:5;box-shadow:0 0 20px #bcbcbc16;pointer-events:none}
+#zgml-dialog.zgml-path-overlay .zgp-marker span {display:block;transform:rotate(-45deg);font:24px/29px Georgia,serif;text-align:center}
+#zgml-dialog.zgml-path-overlay .zgp-veiled {position:absolute;top:calc(68% + 40px);left:0;right:0;font:italic 15px/1.3 Georgia,serif;filter:blur(1.3px);opacity:.6;color:#bbb;pointer-events:none}
+#zgml-dialog.zgml-path-overlay .zgp-focus {position:absolute;inset:0;z-index:8;isolation:isolate;background:linear-gradient(transparent 15%,#0b0b0b33 52%,#0b0b0bd9 100%);color:#d6d6d6;animation:zgp-focus-in .7s ease both}
+#zgml-dialog.zgml-path-overlay .zgp-focus[hidden] {display:none}
+#zgml-dialog.zgml-path-overlay .zgp-focus-art {position:absolute;inset:0;width:100%;height:87%;object-fit:cover;object-position:center 25%;filter:grayscale(1) blur(.65px) brightness(.88);mask-image:linear-gradient(transparent,#000 8%,#000 50%,#0009 68%,transparent 100%);z-index:-1}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-back {position:absolute;top:12px;left:10px;min-height:44px;padding:8px 12px;color:#d7d7d7;background:#10101070;border:0;font:italic 15px Georgia,serif}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-switch {position:absolute;left:50%;bottom:42%;transform:translateX(-50%);display:flex;gap:20px;z-index:2}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-diamond {width:44px;height:44px;min-height:44px;padding:9px;background:transparent;border:0;color:#c7c7c7;display:grid;place-items:center}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-diamond span {position:relative;display:block;width:27px;height:27px;line-height:27px;border:1px solid #bcbcbc80;transform:rotate(45deg);font-size:0;background:#1118}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-diamond span::after {content:'?';position:absolute;inset:0;display:block;font:22px/27px Georgia,serif;transform:rotate(-45deg)}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-diamond[aria-pressed=true] span {border-color:#ddd;background:#96969633;box-shadow:0 0 17px #cccccc25}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-gifts {position:absolute;bottom:4%;left:18px;right:18px;text-align:center}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-gifts h3 {font:italic 18px/1.3 Georgia,serif;color:#ccc;margin:0 0 16px}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonuses {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus {display:flex;flex-direction:column;align-items:center;gap:8px;padding:4px 1px 9px;min-height:84px;color:#bfbfbf;background:transparent;border:0;border-bottom:1px solid transparent;font:13px/1.2 Georgia,serif}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus img {width:44px;height:44px;object-fit:contain;filter:grayscale(1);opacity:.9}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus[aria-expanded=true] {color:#fff;border-bottom-color:#aaaaaa66}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus[aria-expanded=true] img {opacity:1;filter:grayscale(1) brightness(1.2)}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-hint {min-height:46px;max-width:380px;margin:15px auto 4px;color:#b6b6b6;font:italic 14px/1.4 Georgia,serif}
+#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-uncertain {display:block;color:#838383;font:12px/1.4 Georgia,serif}
+#zgml-dialog.zgml-path-overlay .zgp-selected .zgml-path-land {opacity:.35;transition:opacity .7s}
+#zgml-dialog.zgml-path-overlay .zgp-selected .zgml-path-gallery {opacity:0;transition:opacity .5s}
+#zgml-dialog.zgml-path-overlay .zgp-focus button:focus-visible {outline:1px solid #ccc;outline-offset:3px}
+@keyframes zgp-focus-in {from{opacity:0;transform:translateY(15px) scale(.96)}to{opacity:1;transform:none}}
+@media(max-height:650px) {#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-gifts {bottom:3%;left:12px;right:12px}#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-gifts h3{margin-bottom:7px;font-size:16px}#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-switch {bottom:46%}#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus img{width:36px;height:36px}#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-bonus {min-height:64px;font-size:12px}#zgml-dialog.zgml-path-overlay .zgp-focus .zgp-hint{font-size:12px;min-height:34px;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){#zgml-dialog.zgml-path-overlay .zgp-focus{animation:none}#zgml-dialog.zgml-path-overlay .zgp-selected .zgml-path-land,#zgml-dialog.zgml-path-overlay .zgp-selected .zgml-path-gallery{transition:none}}
+/* The GM portal's generic dialog buttons have important declarations. */
+#zgml-dialog.zgml-path-overlay .zgp-focus button.zgp-bonus {background:transparent!important;border:0!important;box-shadow:none!important;font:13px/1.2 Georgia,serif!important;padding:4px 1px 9px!important}
+#zgml-dialog.zgml-path-overlay .zgp-focus button.zgp-diamond {background:transparent!important;border:0!important;box-shadow:none!important;width:44px!important;height:44px!important;min-height:44px!important;padding:9px!important}
+#zgml-dialog.zgml-path-overlay .zgp-focus button.zgp-back {background:#10101070!important;border:0!important;box-shadow:none!important;font:italic 15px Georgia,serif!important;padding:8px 12px!important}

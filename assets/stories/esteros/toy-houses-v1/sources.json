@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "created": "2026-11-15",
+  "files": [
+    {
+      "file": "house.png",
+      "source": "OpenAI built-in image generation",
+      "sourceFile": "/Users/merkov/.codex/generated_images/01a1add8-c275-7143-98f9-d75a6e45e790/exec-067a318a-9fd1-4e6a-9d1e-80c326eb795c.png",
+      "prompt": "Create a single game sprite PNG with genuinely transparent background. One small handmade STRAW TOY COTTAGE, for a dark rustic tabletop game played with straw figurines on brown burlap in warm muted firelight. Three-quarter high overhead view with front doorway clearly visible, not low camera. Thick tied bundles of real golden-brown dry straw form both walls and broad simple roof, small rough wooden sticks and twine hold the construction. Primitive poor family's handmade toy, no plaster, no stone, no fancy decoration, no character or person. Large open dark doorway facing bottom, one tiny rough window, readable compact silhouette. Mature painterly realism, burnt umber shadows, muted ochre highlights, visible straw fiber texture, restrained contrast matching brown oil-painted game assets; no cartoon, no neon, no outline stroke. One isolated intact house centered and filling about 82 percent of square canvas, with generous clean transparent padding all around. No circular token frame, no ground, no pedestal, no broad painted shadow, no text, no icons, no UI, no grid. Output transparent RGBA.",
+      "size": [
+        1254,
+        1254
+      ],
+      "format": "RGBA PNG",
+      "usage": "Straw toy cottage in the mother-and-child tabletop minigame; not world-building canon."
+    }
+  ]
+}

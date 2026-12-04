@@ -1,0 +1,16 @@
+/* Clip only the decal: the token's existing gold frame stays fully visible. */
+.zg-story-play-token>.zg-reeds-token-injury{position:absolute;inset:0;overflow:hidden;border-radius:50%;isolation:isolate;pointer-events:none;z-index:3}
+.zg-story-play-token>.zg-reeds-token-injury>img{position:absolute;inset:0;display:block;width:100%;height:100%;border-radius:0;object-fit:fill;filter:none;opacity:0;animation:zg-reeds-blood 9s linear both;pointer-events:none}
+.zg-story-play-token>.zg-reeds-token-injury>.zg-reeds-claws{animation:zg-reeds-claws 3.4s ease-out both}
+.zg-story-play-token>.zg-reeds-token-injury.is-lethal>.zg-reeds-claws{animation:zg-reeds-claws-lethal .34s ease-out both}
+@keyframes zg-reeds-blood{0%{opacity:0;transform:scale(.94)}2%{opacity:.9;transform:scale(1)}30%{opacity:.82}100%{opacity:0;transform:scale(1)}}
+@keyframes zg-reeds-claws{0%{opacity:0;transform:translate(-8%,-8%) scale(.96)}7%,35%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(0,0) scale(1)}}
+@keyframes zg-reeds-claws-lethal{from{opacity:0;transform:translate(-8%,-8%) scale(.96)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.zg-story-play-token>.zg-reeds-token-injury>img{animation-name:zg-reeds-blood-still}.zg-story-play-token>.zg-reeds-token-injury.is-lethal>img{animation:none;opacity:1}}
+@keyframes zg-reeds-blood-still{0%,30%{opacity:.85}100%{opacity:0}}
+
+/* Stronger contact feedback only for the reeds creature, not the snake minigame. */
+.zg-snake-bite-vignette.is-reeds-hit{background:radial-gradient(ellipse at center,#83091512 0%,#910b202e 28%,#9e0a258f 60%,#a50822e8 85%,#790415 100%);box-shadow:inset 0 0 9vw #90051c99}
+
+/* A compositor-only aftershock survives the world swap, then settles in the grove. */
+.zg-reeds-injury-vignette{position:fixed;inset:0;pointer-events:none;z-index:180;opacity:0;background:radial-gradient(ellipse at 50% 48%,transparent 38%,#760e202b 58%,#8e102b9e 82%,#770b1ee8 100%);box-shadow:inset 0 0 7vw #790b1d55;will-change:opacity}

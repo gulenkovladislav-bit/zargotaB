@@ -1,0 +1,9 @@
+.fog-map-details { margin-block: 6px; }
+.fog-map-details > summary { cursor: pointer; width: fit-content; color: var(--gold, #dfc083); font-size: 12px; padding: 4px 0; }
+.fog-map-board { position: relative; max-width: 318px; margin: 6px auto; }
+.fog-map-board img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.fog-map-board .fog-map-pin { position: absolute; transform: translate(-50%,-50%); display: grid; place-content: center;
+  width: 24px; height: 24px; padding: 0; min-width: 0; min-height: 0; border-radius: 50%; font: 600 12px/1 sans-serif;
+  color: #f7dfa3; background: #211b16; border: 1px dashed #d0ad74; box-shadow: 0 1px 5px #000; }
+.fog-map-board .fog-map-pin[data-fog-hidden="true"] { background: #eaca84; border: 2px solid #4f3c21; color: #261d14; }
+.fog-map-pin:focus-visible { outline: 2px solid white; outline-offset: 2px; }

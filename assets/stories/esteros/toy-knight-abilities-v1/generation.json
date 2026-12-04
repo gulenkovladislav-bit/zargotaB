@@ -1,0 +1,23 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-17",
+  "base": "Use case: stylized-concept. A finished square ability-card illustration for the existing straw-toy tactical game. Match the supplied oil-painted illustrations closely: rough canvas grain, thick warm ochre brushwork, straw fibers tied with twine, carved wooden props, dark brown/charcoal background, restrained amber highlights. This is a handmade straw knight, not a metal-armored human. Strong simple silhouette readable at 120 pixels. Main action centered in upper 70%, bottom softly dark, no text, no symbols, no frame, no UI, no photoreal plastic, no neon. One individual square artwork, not a sheet.",
+  "specs": [
+    [
+      "double-strike",
+      "Close view of one straw knight arm gripping a single carved wooden sword. Depict two successive strong diagonal cuts with TWO clearly separated pale-gold painted motion sweeps and a faint secondary sword afterimage. One real sword, one ghosted prior position. Intent is two attacks in succession, not two weapons."
+    ],
+    [
+      "horse",
+      "A straw knight with familiar cylindrical straw helmet and straw plume riding a small handmade horse sculpted of bundled straw and twine. Both horse and rider fully readable together in side three-quarter view, horse moving briskly, wooden sword held upright. Heroic but handmade toy, no circular token border. Few scattered straw fibers under hooves."
+    ],
+    [
+      "inspire",
+      "The straw knight raises a wooden pole bearing a small worn ochre cloth banner. Large banner and gripping straw hand dominate composition; two smaller straw defenders gather below, one with small wooden bow and one with wooden spear. Warm reflected light gives resolve. No crosses, insignia, letters or shield dominating the image."
+    ],
+    [
+      "sweep",
+      "Three-quarter slightly overhead view of straw knight turning with ONE wooden sword extended horizontally. One broad clear CIRCULAR golden brushstroke arc sweeps around his waist, scattered straw flecks follow the arc. A forceful sweeping movement readable as striking all around, no magic explosion, no extra swords."
+    ]
+  ]
+}

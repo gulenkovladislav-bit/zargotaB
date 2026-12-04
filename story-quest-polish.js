@@ -1,9 +1,17 @@
 (function(w){
  function install(root){const title=root.querySelector('[data-play-title]'),panel=title?.parentElement;if(!panel)return;panel.classList.add('zg-quest-polish');let previous='';
-  root.addEventListener('pointermove',e=>{
+  function fadeUnderPointer(e){
    const r=panel.getBoundingClientRect();
    panel.classList.toggle('is-pointer-over',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom);
-  },{passive:true});
+  }
+  new ResizeObserver(([entry])=>{
+   const visible=entry.contentRect.width>0 && entry.contentRect.height>0;
+   if(visible)root.addEventListener('pointermove',fadeUnderPointer,{passive:true});
+   else{
+    root.removeEventListener('pointermove',fadeUnderPointer);
+    panel.classList.remove('is-pointer-over');
+   }
+  }).observe(panel);
   root.addEventListener('pointerleave',()=>panel.classList.remove('is-pointer-over'));
   new MutationObserver(()=>{const value=title.textContent;if(value===previous)return;const animate=!!previous;previous=value;if(!animate||!root.classList.contains('open')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
    panel.querySelectorAll('.zg-quest-spark').forEach(e=>e.remove());title.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'ease-out'});

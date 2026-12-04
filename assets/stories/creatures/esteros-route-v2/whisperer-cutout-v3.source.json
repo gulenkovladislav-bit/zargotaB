@@ -1,0 +1,7 @@
+{
+  "tool": "built-in image_gen",
+  "useCase": "background-extraction",
+  "source": "whisperer.png",
+  "output": "whisperer-cutout-v3.png",
+  "note": "Existing design preserved; both source and output contain alpha. Runtime staging is the main encounter change."
+}

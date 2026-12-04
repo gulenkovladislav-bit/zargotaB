@@ -85,7 +85,7 @@ function validateSheet(result){
     }
   }
   const legacyLists=['skills','mastery','inventoryItems','equipItems'];
-  for(const key of [...legacyLists,'family','journalEntries','levelHistory','effectHistory','tempEffects','statuses','spellRefs']){
+  for(const key of [...legacyLists,'family','contacts','journalEntries','levelHistory','effectHistory','tempEffects','statuses','spellRefs']){
     const values=result[key];
     if(values==null)continue;
     if(!Array.isArray(values)||values.length>1000)fail('invalid-character');
@@ -94,7 +94,11 @@ function validateSheet(result){
         if((typeof entry!=='string'&&typeof entry!=='number')||!keyPattern.test(String(entry)))fail('invalid-character');
       }else if(!isRecord(entry)&&!(legacyLists.includes(key)&&typeof entry==='string'))fail('invalid-character');
     }
-    if(key==='family')validateFamily(values);
+    if(key==='family'||key==='contacts')validateFamily(values);
+    if(key==='contacts'){
+      const familyIds=new Set((result.family||[]).map(person=>String(person.id)));
+      if(values.some(person=>familyIds.has(String(person.id))))fail('invalid-character');
+    }
     if(key==='journalEntries'){
       const seen=new Set();
       for(const entry of values){
@@ -156,6 +160,14 @@ function equal(a,b){
   if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;
   const keys=Object.keys(a);return keys.length===Object.keys(b).length&&keys.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]));
 }
+function allowedPathChoice(before,after){
+  if(equal(before,after))return true;
+  if(!Array.isArray(before?.offers)||!after)return false;
+  const current={...before};
+  delete current.offers;
+  return before.offers.some(option=>typeof option?.title==='string'&&typeof option.description==='string'&&
+    equal(after,{...current,title:option.title,description:option.description,development:''}));
+}
 function changes(before,after){
   return [...new Set([...Object.keys(before),...Object.keys(after)])].filter(k=>!META.has(k)&&!equal(before[k],after[k])).map(field=>({field,before:Object.hasOwn(before,field)?{value:before[field]}:{absent:true},after:Object.hasOwn(after,field)?{value:after[field]}:{absent:true}}));
 }
@@ -176,7 +188,7 @@ function commit(sheet,uid,input,now){
   const previous=sheet.receipts&&sheet.receipts[input.operationId];
   if(previous){if(previous.uid!==uid||previous.fingerprint!==fingerprint)fail('operation-reused');return sheet;}
   if(input.expectedRevision!==sheet.state.revision)fail('revision-conflict');
-  if(actor==='player'&&(!equal(before.narrativePath,next.narrativePath)||!equal(masterEntries(before),masterEntries(next))))fail('access-denied');
+  if(actor==='player'&&(!allowedPathChoice(before.narrativePath,next.narrativePath)||!equal(masterEntries(before),masterEntries(next))))fail('access-denied');
   const delta=changes(before,next);if(!delta.length)return sheet;
   const revision=sheet.state.revision+1;
   const result=JSON.parse(JSON.stringify(sheet));

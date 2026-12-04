@@ -97,6 +97,12 @@
 #zg-story-editor .zg-stage-effects-menu>div{position:absolute;top:calc(100% + 6px);left:0;min-width:190px;max-width:80vw;padding:8px;background:#14231e;border:1px solid #52695c;border-radius:8px;box-shadow:0 8px 24px #0008}
 #zg-story-editor .zg-stage-effects-menu:not([open])>div{display:none}
 #zg-story-editor .zg-stage-effects-menu[open]>div{display:grid;gap:5px}
+#zg-story-editor .zg-stage-effects-grouped>div{width:240px;box-sizing:border-box;max-height:min(420px,50dvh);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#zg-story-editor .zg-stage-effect-group{margin:0;border:0;padding:0}
+#zg-story-editor .zg-stage-effect-group>summary{cursor:pointer;padding:9px 8px;color:#e1ce9b;font-size:12px;border-radius:5px;background:#203229}
+#zg-story-editor .zg-stage-effect-group>div{display:grid;gap:4px;padding:5px 0}
+#zg-story-editor .zg-stage-effect-group:not([open])>div{display:none}
+#zg-story-editor .zg-stage-effect-group>div>button{width:100%;text-align:left}
 #zg-story-editor .zg-stage-palette-open>div{position:static;display:flex;flex-wrap:wrap;gap:5px;box-shadow:none;background:transparent;border:0;padding:0;max-height:none;max-width:none;width:auto}
 #zg-story-editor button.zg-object-tool{border-left:3px solid var(--tool-color);font-size:12px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px;margin:0}
 .zg-object-tool svg{width:18px;height:18px;stroke:var(--tool-color);fill:none;stroke-width:1.6;flex-shrink:0}
@@ -204,3 +210,18 @@
 .zg-object-overlay polygon.is-occlusion{fill:#49b7ad30;stroke:#7ce3d4}.zg-object-overlay polygon.is-occlusion.selected{fill:#49b7ad55;stroke:#b5fff2}
 
 .zg-stage-player-frame{position:absolute;left:50%;top:50%;box-sizing:border-box;border:2px solid #72e09c;box-shadow:0 0 0 1px #102b1ba6;pointer-events:none;z-index:90}
+.zg-object-mask-preview{pointer-events:none;filter:sepia(1) saturate(3) hue-rotate(100deg)}
+
+/* Editor controls stay legible above atmospheric effects; portraits keep their size. */
+#zg-story-editor .zg-stage-minimap button.zg-stage-pin.zg-stage-icon-pin{--pin-size:28px;display:grid;place-items:center;width:var(--pin-size);height:var(--pin-size);min-width:var(--pin-size);min-height:var(--pin-size);max-width:var(--pin-size);max-height:var(--pin-size);padding:4px!important;line-height:1;border:1px solid #68807399!important;background:#10201de8!important;color:var(--pin-color,#ded4bc);box-shadow:0 1px 4px #0007;overflow:visible;z-index:120;transition:scale .12s ease,border-color .12s ease}
+#zg-story-editor .zg-stage-minimap.has-large-pins button.zg-stage-pin.zg-stage-icon-pin{--pin-size:42px;padding:6px!important}
+#zg-story-editor .zg-stage-minimap button.zg-stage-icon-pin>svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#zg-story-editor .zg-stage-minimap button.zg-stage-icon-pin:is(:hover,:focus-visible){scale:1.15;z-index:122;border-color:#e5d2a3!important}
+#zg-story-editor .zg-stage-minimap button.zg-stage-icon-pin.selected{scale:1.23;z-index:121;border-color:#efd184!important;box-shadow:0 0 0 2px #efd18445,0 2px 6px #0008}
+#zg-story-editor [data-large-pins-toggle][aria-pressed=true]{border-color:#e1c777;color:#f3dba0;background:#344237}
+@media(prefers-reduced-motion:reduce){#zg-story-editor .zg-stage-minimap button.zg-stage-icon-pin{transition:none}}
+
+/* Selected contours stay reachable above transparent effect drag areas. */
+#zg-story-editor .zg-object-overlay:has(polygon.selected){z-index:4}
+.zg-object-overlay polygon[data-zone-id]{cursor:grab;touch-action:none}
+.zg-object-overlay polygon[data-zone-id]:active{cursor:grabbing}

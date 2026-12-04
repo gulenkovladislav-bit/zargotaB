@@ -1,0 +1,64 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-07",
+  "transparent_background": true,
+  "assets": [
+    {
+      "file": "stat-health.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-09038a88-9dbd-46f3-96d0-e37c813d57b1.png",
+      "sha256": "b076466d8fdb4e5f29dbe8e4510ed8982695fd641992807e35c4a86d243558cf",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        13,
+        1253,
+        1198
+      ],
+      "bytes": 1658567
+    },
+    {
+      "file": "stat-damage.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-b3782a3b-4008-4088-b994-1a5fc1c82f12.png",
+      "sha256": "c35c287454ec2a2f2d2a48e57bf61f2241e768bc26a7e028a0d95922ef305ce6",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        21,
+        1218,
+        1254
+      ],
+      "bytes": 762936
+    },
+    {
+      "file": "stat-hope.png",
+      "source": "/Users/merkov/.codex/generated_images/01a1b4d7-de2a-7463-b1ec-8bb8efbff1e4/exec-62cf7933-945e-4b58-9062-b4569e9aecbb.png",
+      "sha256": "6f388c726b081babdc20157542023f6f54d5f7d663df778d1f6d5908f1ac35e5",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaRange": [
+        0,
+        255
+      ],
+      "alphaBounds": [
+        0,
+        9,
+        1242,
+        1254
+      ],
+      "bytes": 994376
+    }
+  ]
+}

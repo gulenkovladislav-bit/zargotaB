@@ -1,0 +1,76 @@
+.zg-final-film{position:absolute;inset:0;z-index:35;pointer-events:none;overflow:hidden}
+.zg-final-film-layer,.zg-final-film-black{position:absolute;inset:0;opacity:0;background:#100b08;overflow:hidden}
+.zg-final-film-layer{display:grid;place-items:center}
+.zg-final-film-layer img{width:100%;height:100%;object-fit:contain;transform-origin:var(--film-focus,center);transform:var(--film-from,none)}
+.zg-final-film-layer.moving img{animation:zg-film-camera var(--film-duration,18s) linear forwards;will-change:transform}
+@keyframes zg-film-camera{from{transform:var(--film-from,none)}to{transform:var(--film-to,none)}}
+.zg-final-film-layer[data-camera^=locked] img{animation:none!important;will-change:auto}
+.zg-final-film-layer.camera-frozen img{animation-play-state:paused}
+.zg-final-film-caption{position:absolute;z-index:38;bottom:4%;left:50%;transform:translateX(-50%);width:min(880px,88%);padding:18px 28px;background:none;text-shadow:0 2px 5px #000,0 0 14px #000b;color:#f1dfbb;text-align:center;pointer-events:none;transition:opacity .22s;font-family:Georgia,serif}
+.zg-final-film-caption strong{font-size:clamp(15px,1.4vw,21px);color:#d5b98c}.zg-final-film-caption[data-speaker=wizard] strong{color:#d5b8e0}
+.zg-final-film-caption p{font-size:clamp(20px,2vw,32px);line-height:1.35;margin:7px 0 0;min-height:1.35em}.zg-final-film-caption.leaving{opacity:0}
+.zg-final-film-gate{position:absolute;inset:0;z-index:39;background:rgba(15,10,6,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ead7b1;font:24px Georgia,serif;text-align:center;padding:24px}
+.zg-final-film-gate button{font:inherit;color:#20160c;background:#ddbd85;border:1px solid #f1d59d;border-radius:10px;padding:16px 30px;cursor:pointer}.zg-final-film-gate button:disabled{opacity:.45}
+.has-finale-film .zg-toy-stage-tools{z-index:45}.zg-final-film-black{background:#000}
+.film-hidden .zg-final-film-layer img{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.zg-final-film-layer img{animation:none!important;will-change:auto}}
+.has-finale-film .zg-toy-stage-field{transition:transform 3s cubic-bezier(.45,0,.55,1);}
+@media(prefers-reduced-motion:reduce){.has-finale-film .zg-toy-stage-field{transition:none}}
+
+/* Reuse story dialogue renderer and typography, with an explicit portraitless film layout. */
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue{display:block!important;left:50%!important;right:auto!important;bottom:3%!important;top:auto!important;transform:translateX(-50%);width:min(1000px,90%)!important;height:auto!important;min-height:0!important;max-height:38%;padding:20px 28px!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;text-shadow:0 2px 5px #000,0 0 14px #000b;overflow:hidden}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-speaker-frame{display:none!important}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue-body{display:block!important;padding:0!important;max-height:none!important;overflow:visible!important}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-speaker-name{font-size:clamp(20px,1.7vw,28px)!important;margin:0 0 10px!important;padding-bottom:8px;min-height:0}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-line{font-size:clamp(20px,1.8vw,28px)!important;line-height:1.45!important;min-height:2.9em!important;margin:0!important;overflow:visible!important;cursor:default}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-answers,.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-dialogue-keys{display:none!important}
+@media(max-width:760px){.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue{padding:14px 18px!important;width:94%!important;bottom:2%!important}.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-line{font-size:20px!important}}
+
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue::before,
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue::after,
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue-body::before,
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue-body::after{display:none!important;content:none!important}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue-body{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-speaker-name{border:0!important;box-shadow:none!important;text-shadow:0 2px 5px #000,0 0 14px #000b}
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-dialogue-backdrop,
+.has-finale-film:not(.is-final-story-dialogue) .zg-card-dialogue-layer .zg-story-speaker-name::after{display:none!important}
+
+.is-finale-review .zg-card-dialogue-layer{pointer-events:none}
+.is-finale-review .zg-card-dialogue-layer .zg-story-dialogue{pointer-events:auto;bottom:96px!important;max-height:55%;overflow:auto}
+.is-finale-review .zg-card-dialogue-layer .zg-story-line{cursor:text}
+.is-finale-review .zg-card-edit-nav{display:none!important}
+.is-finale-review [contenteditable]{outline:1px dashed #d8bc7d;outline-offset:6px}
+.zg-final-review-controls{position:absolute;z-index:50;bottom:8px;left:3%;right:3%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font:14px Georgia,serif;color:#f1dfbb}
+.zg-final-review-controls button{font:inherit;color:#f1dfbb;background:#211b13;border:1px solid #a38a58;border-radius:6px;padding:8px 14px;cursor:pointer}
+.zg-final-review-controls button:disabled{opacity:.4;cursor:default}
+.zg-final-review-status{flex-basis:100%;text-align:center;text-shadow:0 1px 5px #000}
+
+.has-finale-film[data-finale-speaker="wizard"] .zg-card-dialogue-layer .zg-story-speaker-name{color:#c395ef!important}
+/* The one remaining ember answers the knight's line, without adding hope. */
+.is-last-hope-speaking .zg-toy-stage-embers i:first-child{animation:zg-final-hope-answer 1.8s ease-in-out 1}
+@keyframes zg-final-hope-answer{0%,100%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.22);filter:brightness(1.8) drop-shadow(0 0 12px #fff2bc)}}
+.zg-final-ability-choice{position:absolute;inset:0;z-index:48;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at center,#120c20cf,#08060bdd);padding:24px;gap:18px;color:#e9ddc9;font-family:Georgia,serif;animation:zg-final-choice-in .7s ease-out}
+.zg-final-ability-choice h2{font-size:clamp(20px,2vw,30px);font-weight:normal;letter-spacing:.06em;margin:0}
+.zg-final-soul-card{display:flex;flex-direction:column;align-items:center;gap:12px;width:min(310px,65vw);max-height:74vh;overflow:auto;border:1px solid #ad82c6;border-radius:12px;padding:12px 12px 18px;background:linear-gradient(#24172f,#100c17);color:#eadff4;box-shadow:0 0 45px #7943a52a;cursor:pointer;font:16px/1.4 Georgia,serif;transition:box-shadow .3s,transform .3s}
+.zg-final-soul-card:hover,.zg-final-soul-card:focus-visible{transform:translateY(-3px);box-shadow:0 0 55px #a86be45c;outline:2px solid #d8b5f0;outline-offset:4px}
+.zg-final-soul-card img{width:100%;max-height:35vh;object-fit:cover;border-radius:7px}
+.zg-final-soul-card strong{font-size:25px;font-weight:normal;color:#d6b0f4}
+.zg-final-soul-card span{padding:0 10px;text-align:center;font-size:15px;color:#bdafc8}
+.zg-final-soul-card small{border-top:1px solid #6e4c88;padding-top:10px;width:85%;text-align:center;color:#eddaff}
+.zg-final-knight-choice{position:absolute;left:7%;top:47%;display:flex;gap:4px;transform:rotate(-6deg);opacity:.6;pointer-events:none}
+.zg-final-knight-choice i{display:block;width:45px;height:68px;border:1px solid #b49a65;border-radius:5px;background:repeating-linear-gradient(45deg,#252119 0 5px,#393023 6px 7px);animation:zg-final-hidden-choice 3s ease-in-out infinite;animation-delay:calc(var(--card-index)*.7s)}
+.zg-final-knight-choice span{position:absolute;top:84px;left:-24px;width:200px;text-align:center;font-size:14px}
+@keyframes zg-final-hidden-choice{0%,65%,100%{transform:translateY(0);filter:brightness(.6)}30%{transform:translateY(-12px);filter:brightness(1.4)}}
+@keyframes zg-final-choice-in{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.zg-final-knight-choice{position:relative;left:auto;top:auto;transform:scale(.65);margin-bottom:8px}.zg-final-ability-choice{gap:10px}.zg-final-soul-card{max-height:62vh}.zg-final-soul-card img{max-height:26vh}}
+@media(prefers-reduced-motion:reduce){.is-last-hope-speaking .zg-toy-stage-embers i:first-child,.zg-final-knight-choice i,.zg-final-ability-choice{animation:none}.zg-final-soul-card{transition:none}}
+
+.has-finale-film .zg-toy-stage-tools{z-index:55}
+
+.zg-film-impact-mote{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:50%;background:#dfbaff;box-shadow:0 0 12px 4px #aa6de488;filter:blur(1px);opacity:0;animation:zg-film-purple-drift 2.8s ease-in-out var(--delay) infinite;pointer-events:none}
+@keyframes zg-film-purple-drift{0%{opacity:0;transform:translate(0,35px) scale(.5)}35%{opacity:.55}100%{opacity:0;transform:translate(var(--drift),-100px) scale(1.4)}}
+.is-final-story-dialogue .zg-card-dialogue-layer{animation:zg-final-dialogue-in .65s ease both}
+@keyframes zg-final-dialogue-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zg-film-impact-mote{animation:none}.is-final-story-dialogue .zg-card-dialogue-layer{animation:none}}
+
+.has-finale-film[data-finale-speaker="knight"] .zg-card-dialogue-layer .zg-story-speaker-name{color:#e9c679!important}

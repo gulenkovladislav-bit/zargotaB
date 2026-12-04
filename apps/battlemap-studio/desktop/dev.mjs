@@ -1,0 +1,11 @@
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createService} from './service.mjs';
+import {loadStarterLibrary} from './starter-library.mjs';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dataDir=process.env.ZARGOTA_BATTLEMAP_DATA||path.join(root,'.runtime');
+const service=await createService({dataDir,staticDir:root,port:Number(process.env.ZARGOTA_BATTLEMAP_PORT)||0});
+await loadStarterLibrary(service,root);
+console.log(`Zargota Battlemap development service. Private connection file: ${service.connectionFile}`);
+console.log('Open it through scripts/battlemap.mjs launch-url (the URL contains a local session credential).');
+for(const signal of ['SIGINT','SIGTERM'])process.on(signal,async()=>{await service.close();process.exit(0);});

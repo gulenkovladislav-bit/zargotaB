@@ -1,0 +1,13 @@
+{
+  "generator": "image_gen.imagegen",
+  "sources": {
+    "yard-day.png": "output/esteros-home-yard-v6/day.png",
+    "yard-evening.png": "output/esteros-home-yard-v6/evening.png",
+    "rear-evening.png": "/Users/merkov/.codex/generated_images/01a14b4a-13d0-76e1-947d-9b4d060a3822/exec-b1f4eda8-661b-484b-a3e6-f63ba7087d78.png",
+    "hut-family-evening.png": "output/esteros-hut-family-v10/hut-evening-window.png",
+    "hut-lit-night.png": "output/esteros-hut-family-v12/hut-night-shadows.png",
+    "split-log.png": "exec-47cb34b9-8096-4701-aa03-e8ca01f15a0b.png"
+  },
+  "rear_prompt": "Extend the approved rear yard farther back, add firewood in the distant corner, slightly darker evening light; preserve Meshchera style and house continuity.",
+  "hut_prompt": "Use case: lighting-weather. Edit target: this exact approved isometric cutaway poor hut game background. ONE localized change only: the existing closed wooden shutter/window on the back wall left of center, above the patched boards, should now show faint evening light through narrow irregular slits between its wooden planks. A few muted dusky amber-grey glimmers visible in these slits, with very soft thin streaks reaching only the nearby wall and a small area of floor beneath. Late evening, weak fading exterior light, NOT daylight flood or bright sunbeams. Keep shutters closed, do not add windows or exterior landscape. Retain the overall dark candlelit exposure and palette: exactly the same two candles, same dark unlit clay stove. Everything else must remain identical: exact camera and framing, furniture positions and shapes, three beds, burlap pillows, straw-covered uneven floor, tiny straw figurines, mother's worktable and stool, herbs, black exterior. Preserve crisp fine detail without blur or smoothing. Single landscape image, no people, no text."
+}

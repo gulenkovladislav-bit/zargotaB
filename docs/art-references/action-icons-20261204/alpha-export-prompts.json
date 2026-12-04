@@ -1,0 +1,26 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Background removal and label removal from approved source sheets; deterministic PNG slicing by scripts/export-approved-ui-icons.cjs",
+  "jobs": [
+    {
+      "key": "actions",
+      "ref": "accepted-actions-reference.png",
+      "prompt": "Remove the dark background and ALL TEXT from this approved three-icon concept sheet. Preserve the left sword and right hooked reaction arrow with their small details EXACTLY as drawn: same brushwork, contours, orientation, internal silver shades and proportions. Remove the central wing entirely (that concept was rejected). Return a truly transparent PNG, not a checkerboard painting. Preserve original canvas proportions and the two icons' original placement so they can be exported separately. Do not redesign, recolor, add anything or put shadows behind icons. Two original icons only on alpha."
+    },
+    {
+      "key": "grasp",
+      "ref": "short-action-04-grasp.png",
+      "prompt": "Extract ONLY the approved grey gloved grasping hand icon with its two motion strokes from this concept image. Remove ALL text and dark background to genuine transparency. Preserve original art faithfully, especially the compact five-finger grasp, anatomy, wrist, silhouette, brushwork and internal dark shading. No new painting or reinterpretation. Center the extracted complete hand with motion strokes in square transparent canvas with even 10% padding. No text, background, checkerboard pattern, framing or added shadows."
+    },
+    {
+      "key": "impact",
+      "ref": "accepted-impact-types.png",
+      "prompt": "BACKGROUND REMOVAL / export of existing approved icon sheet. Keep EXACTLY all 16 painted icons in their existing 4 by 4 arrangement and original relative positions, shapes, scale, colors (monochrome silver grey), texture and details. Remove ALL title and label lettering (Russian and Ukrainian) and remove the entire charcoal background to genuine alpha transparency, including gaps inside links, portal, eyes, etc. Keep dark internal painted shading within icons. No redesign, no new symbols, no rearrangement, no resizing individual icons, no checkerboard painted in output. Preserve source square canvas. Output only original 16 icons with transparent empty space between them; all text gone."
+    },
+    {
+      "key": "additional",
+      "ref": "accepted-additional-reference.png",
+      "prompt": "BACKGROUND REMOVAL / export of existing approved icon sheet. Remove the ENTIRE FIRST ROW of three actions (sword, dagger and shield-reaction), these are superseded; leave that region transparent. KEEP EXACTLY the remaining NINE approved icons in the lower three rows, original 3-column layout, positions, silhouettes, internal grey shading and brush texture. These nine: book with slots plus; martial scroll with slots plus; ritual triangle with slots plus; crystal with plus; recovery hourglass circular arrow; concentration eye and circle; range arrow between endpoints; three target people; duration hourglass with dots. Preserve all plus signs, slots, dots and small meaningful parts. Remove ALL Russian/Ukrainian headings and label TEXT. Remove dark charcoal background to actual transparent alpha, including gaps within icons. Do not redesign, add, reposition or alter any of these nine drawings. Preserve canvas proportions. Output nine original icons only with transparent whitespace; no printed checkerboard."
+    }
+  ]
+}

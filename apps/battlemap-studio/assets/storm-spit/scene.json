@@ -1,0 +1,123 @@
+{
+  "format": "zargota-battlemap",
+  "version": 1,
+  "revision": 1,
+  "layers": [
+    {
+      "id": "squall",
+      "type": "rain",
+      "name": "Дождь",
+      "nameUk": "Дощ",
+      "enabled": false,
+      "opacity": 0.93,
+      "mask": {
+        "strokes": [],
+        "polygons": [
+          {
+            "mode": "add",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "feather": 0,
+            "order": 0
+          }
+        ],
+        "raster": null
+      },
+      "flow": [],
+      "params": {
+        "speed": 0.58,
+        "strength": 0.66,
+        "scale": 1,
+        "direction": 96,
+        "foam": 0,
+        "gust": 0.3,
+        "impact": 0.85
+      }
+    },
+    {
+      "id": "flurries",
+      "type": "snow",
+      "name": "Снег",
+      "nameUk": "Сніг",
+      "enabled": false,
+      "opacity": 0.94,
+      "mask": {
+        "strokes": [],
+        "polygons": [
+          {
+            "mode": "add",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "feather": 0,
+            "order": 0
+          }
+        ],
+        "raster": null
+      },
+      "flow": [],
+      "params": {
+        "speed": 0.4,
+        "strength": 0.65,
+        "scale": 0.95,
+        "direction": 86,
+        "foam": 0,
+        "gust": 0.35,
+        "impact": 0.9
+      }
+    }
+  ],
+  "grid": {
+    "enabled": false,
+    "cellMm": 25.4,
+    "pixelsPerMm": 1.52,
+    "referenceWidth": 1920,
+    "referenceHeight": 1080,
+    "opacity": 0.22,
+    "color": "#e8c060",
+    "offsetX": 0,
+    "offsetY": 0
+  },
+  "view": {
+    "zoom": 1,
+    "panX": 0,
+    "panY": 0,
+    "rotation": 0,
+    "locked": false
+  },
+  "playback": {
+    "paused": false,
+    "volume": 0
+  }
+}
