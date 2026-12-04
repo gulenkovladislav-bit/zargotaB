@@ -180,3 +180,11 @@ entry. If newer edits already arrived, verify the committed history rather than
 mistaking those edits for a failed save. The existing website receives the master
 update and uses its normal change notices; first-ever uncached loads simply show
 current data. Test: `node --test tests/character-patch.test.js`.
+
+## Restore an existing legacy status
+
+`restoreLegacyStatus: 123` copies the one existing `statusEffects` record with
+that numeric ID into `tempEffects` when missing. It preserves the original ID,
+remaining time and rules. Existing active identity is a no-op; a same-name entry
+under another identity blocks insertion. No status catalogue or art is changed.
+Use only after reading both arrays and confirming the status should be active.

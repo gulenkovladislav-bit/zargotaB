@@ -391,3 +391,11 @@ test('recap corrections require observed HP and learn an existing spell only onc
   assert.throws(() => mergePatch({...current, hpCur: 7}, change), /HP changed/);
   assert.throws(() => mergePatch(current, {...change, learnCatalogSpell: '99999'}), /Unknown catalog spell/);
 });
+
+test('restore legacy status preserves identity, duration, other effects and is idempotent', () => {
+ const c=hero();c.statusEffects=[{id:123,type:'status',statusKey:'custom_123',value:'Rat sickness',remaining:7}];c.tempEffects=[{id:456,type:'status',value:'Other'}];
+ const p={characterId:c.id,campaignKey:c.campaignKey,restoreLegacyStatus:123};
+ const n=mergePatch(c,p);assert.deepEqual(n.tempEffects,[...c.tempEffects,c.statusEffects[0]]);assert.deepEqual(n.statusEffects,c.statusEffects);assert.deepEqual(mergePatch(n,p),n);
+ assert.throws(()=>mergePatch(c,{...p,restoreLegacyStatus:999}));
+ const duplicate=clone(c);duplicate.tempEffects.push({...c.statusEffects[0],id:789,statusKey:'other'});assert.throws(()=>mergePatch(duplicate,p));
+});

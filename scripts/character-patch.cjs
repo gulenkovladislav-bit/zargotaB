@@ -35,13 +35,29 @@ function validateFamilyFields(fields, defaults = false) {
 function mergePatch(character, patch) {
   need(record(patch) && patch.characterId != null && typeof patch.campaignKey === 'string' && patch.campaignKey, 'Specify characterId AND campaignKey');
   need(String(character.id) === String(patch.characterId) && character.campaignKey === patch.campaignKey, 'Character identity mismatch');
+  const hasStatus = Object.hasOwn(patch, 'restoreLegacyStatus');
   const hasPortrait = Object.hasOwn(patch, 'portrait');
   const hasBiography = Object.hasOwn(patch, 'biography');
   const hasHp = Object.hasOwn(patch, 'currentHp');
   const hasSpell = Object.hasOwn(patch, 'learnCatalogSpell');
-  const operations = patch.operations === undefined && (hasPortrait || hasBiography || hasSpell || hasHp) ? [] : patch.operations;
-  need(Array.isArray(operations) && operations.length <= 100 && (operations.length > 0 || hasPortrait || hasBiography || hasSpell || hasHp), 'Invalid operations');
+  const operations = patch.operations === undefined && (hasPortrait || hasBiography || hasSpell || hasHp || hasStatus) ? [] : patch.operations;
+  need(Array.isArray(operations) && operations.length <= 100 && (operations.length > 0 || hasPortrait || hasBiography || hasSpell || hasHp || hasStatus), 'Invalid operations');
   const next = structuredClone(character);
+  if (hasStatus) {
+    const id = patch.restoreLegacyStatus;
+    need(Number.isSafeInteger(id) && id > 0, 'Legacy status needs numeric ID');
+    const sources = (character.statusEffects || []).filter(e => e && e.id === id && e.type === 'status');
+    need(sources.length === 1, 'Expected one legacy status');
+    const effect = sources[0], active = next.tempEffects || [];
+    need(Array.isArray(active), 'Invalid active effects');
+    const matches = active.filter(e => e.id === id || e.statusKey === effect.statusKey);
+    need(matches.length <= 1, 'Duplicate active status');
+    if (!matches.length) {
+      const normalize = e => String(e.value || e.label || '').toLowerCase().replace(/[^а-яёіїєґa-z]/g, '');
+      need(!active.some(e => normalize(e) === normalize(effect)), 'Same status already active under another ID');
+      next.tempEffects = [...active, structuredClone(effect)];
+    }
+  }
   if (hasHp) {
     const change = patch.currentHp;
     need(record(change) && Number.isInteger(change.from) && Number.isInteger(change.to) &&
