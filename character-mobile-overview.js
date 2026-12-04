@@ -100,9 +100,7 @@
   function highlighted(text){return String(text==null?'':text).split(/([+−-]?\d+(?:[dдк]\d+)?(?:\s*[–—-]\s*\d+)?(?:\s*[%])?)/gi).map(function(part,i){return i%2?'<strong class="zgmo-rule-value">'+e(part)+'</strong>':e(part);}).join('');}
   function statusGlyph(state,st){
     var source=Object.assign({},st,state.effect||{},{key:state.key}),key=w.zgStatusGlyphKey(source,state.label||st.label),color=source.color||'#c6ad70';
-    if(state.key==='poison'||state.key==='shield')return '<img class="zgmo-detail-icon" src="images/ui/character-mobile/status-'+state.key+'-v1.webp" alt="">';
-    if(!/^#[0-9a-f]{3,8}$/i.test(color))color='#c6ad70';
-    return '<svg class="zgmo-status-symbol" data-status-glyph="'+e(key)+'" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:'+color+'"><use href="character-status-symbols.svg?v=2026-11-14.13#'+e(key)+'"></use></svg>';
+    return w.zgStatusGlyphMarkup(source,state.label||st.label,'large');
   }
   function swipeOn(node,move){
     var start=null;

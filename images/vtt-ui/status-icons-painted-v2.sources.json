@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-04",
+  "mode": "imagegen edit from approved boards",
+  "asset": "status-icons-painted-v2.webp",
+  "source": "/Users/merkov/.codex/generated_images/01a23df0-8e02-77a2-95f9-fe0a881bdae6/exec-bdefda04-39bb-4160-86cb-e1c3bfa442ac.png",
+  "grid": {
+    "columns": 6,
+    "rows": 4,
+    "cell": 256
+  },
+  "brief": "Preserve approved painterly symbols and muted colors. Remove labels and backgrounds, genuine alpha. Six columns and four rows in TOKEN_STATUS_ICON_CELLS order. No frames or new detail.",
+  "validation": "Transparent atlas checked on dark background. Shared renderer checked in isolated Edge file://; no page errors."
+}

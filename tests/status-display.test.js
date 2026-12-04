@@ -6,10 +6,10 @@ var path = require('path');
 var vm = require('vm');
 
 var html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
-var statusIconAtlas = path.resolve(__dirname, '..', 'images', 'vtt-ui', 'status-icons-atlas-v1.png');
+var statusIconAtlas = path.resolve(__dirname, '..', 'images', 'vtt-ui', 'status-icons-painted-v2.webp');
 assert.ok(fs.existsSync(statusIconAtlas), 'generated status icon atlas must ship with the token UI');
 assert.match(html, /TOKEN_STATUS_ICON_CELLS=\{stun:\[0,0\][\s\S]*dead:\[5,3\]\}/, 'all 23 manual statuses plus death must have stable atlas cells');
-assert.match(html, /background-image:url\('images\/vtt-ui\/status-icons-atlas-v1\.png\?v=20260831-1'\)/, 'token status glyphs must use the generated atlas');
+assert.match(html, /background-image:url\('images\/vtt-ui\/status-icons-painted-v2\.webp\?v=20261204-1'\)/, 'token status glyphs must use the generated atlas');
 assert.match(html, /function gmStatusIconMarkup\(def,key,className\)[\s\S]*?statusGlyphMarkup\(source,label,className\|\|'gm-status-icon'\)/, 'GM status controls must reuse the generated status atlas');
 assert.match(html, /var statuses=statusCatalog\.map\(function\(def\)[\s\S]*?<i>'\+gmStatusIconMarkup\(def,key\)\+'<\/i>/, 'GM status catalog must render drawn icons instead of emoji');
 assert.match(html, /gmStatusIconMarkup\(def,def\.key,'gm-status-icon dialog'\)/, 'GM status duration dialog must render the same drawn icon');
@@ -95,11 +95,15 @@ assert.strictEqual(context.normalizeStatusDisplayKey('STUN'), 'stun');
 assert.strictEqual(context.normalizeStatusDisplayKey('Оглушён'), 'stun');
 assert.strictEqual(context.normalizeStatusDisplayKey('Горит'), 'burn');
 assert.strictEqual(context.normalizeStatusDisplayKey('Мёртв'), 'dead');
-assert.strictEqual(context.w.zgStatusGlyphKey({statusKey:'custom_dirty',label:'😓 Грязный (-1 к харизме)'}), 'curse');
-assert.strictEqual(context.w.zgStatusGlyphKey({statusKey:'custom_rat',label:'☠ Крысиный Бульк'}), 'poison');
+assert.strictEqual(context.w.zgStatusGlyphKey({statusKey:'custom_dirty',label:'😓 Грязный (-1 к харизме)'}), 'dirty');
+assert.strictEqual(context.w.zgStatusGlyphKey({statusKey:'custom_rat',label:'☠ Крысиный Бульк'}), 'rat_sickness');
 assert.strictEqual(context.w.zgStatusPlainLabel({label:'😓 Грязный (-1 к харизме)'}), 'Грязный (-1 к харизме)');
 assert.strictEqual(context.w.zgStatusPlainLabel({label:'☠ ☠️Крысиный Бульк'}), 'Крысиный Бульк');
-assert.match(context.w.zgStatusGlyphMarkup({statusKey:'custom_rat',label:'☠ Крысиный Бульк'},'Крысиный Бульк','state-status-icon'), /data-status-glyph="poison"/);
+assert.match(context.w.zgStatusGlyphMarkup({statusKey:'custom_rat',label:'☠ Крысиный Бульк'},'Крысиный Бульк','state-status-icon'), /data-status-glyph="rat_sickness"/);
+
+
+assert.strictEqual(context.w.zgStatusGlyphKey({label:'Прокляття Кенку'}), 'kenku_curse');
+assert.strictEqual(context.w.zgStatusGlyphKey({label:'Щурячий Бульк'}), 'rat_sickness');
 
 var deadDisplay = context.collectDisplayStatuses({
   deathSaves:{state:'dead',gmOutcome:'death'}
