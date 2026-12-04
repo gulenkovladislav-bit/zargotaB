@@ -61,17 +61,28 @@
       }
     }
   }
-  function templates(){try{var list=JSON.parse(localStorage.getItem(templatesKey())||'[]');if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(templatesKey()+':ebg-v1')){var ids=new Set(list.map(d=>d.key));list=list.concat(w.ZargotaCampaignSeeds.filter(d=>!ids.has(d.key)));localStorage.setItem(templatesKey(),JSON.stringify(list));localStorage.setItem(templatesKey()+':ebg-v1','1');}if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(templatesKey()+':played-contacts-v1')){
+  function templates(){try{
+    var key=templatesKey(), list=JSON.parse(localStorage.getItem(key)||'[]');
+    // Both published portrait migrations already offered the twelve Ebg contacts.
+    // A missing contact in such a library can be a deliberate removal.
+    var priorPeopleImport=localStorage.getItem(key+':people-oil-v1')||localStorage.getItem(key+':people-oil-v2');
+    if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(key+':ebg-v1')){
+      var ids=new Set(list.map(d=>d.key));
+      list=list.concat(w.ZargotaCampaignSeeds.filter(d=>!ids.has(d.key)&&!(priorPeopleImport&&d._special==='person')));
+      localStorage.setItem(key,JSON.stringify(list));
+      localStorage.setItem(key+':ebg-v1','1');
+    }
+    if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(key+':played-contacts-v1')){
     var playedKeys=new Set(['trakeld','gregor','marta','riks','boy','courier'].map(key=>'person:ebg-'+key));
     var existing=new Set(list.map(d=>d.key));
     list=list.filter(d=>!(d.key==='document:sample-v1'&&d.document?.title==='Тестовое письмо'&&d.document?.text==='Это пример письма. Здесь будет ваш текст.'&&d.document?.textUk==='Це приклад листа. Тут буде ваш текст.'&&!d.document?.image&&!d.document?.sender));
-    list=list.concat(w.ZargotaCampaignSeeds.filter(d=>playedKeys.has(d.key)&&!existing.has(d.key)));
+    if(!priorPeopleImport)list=list.concat(w.ZargotaCampaignSeeds.filter(d=>playedKeys.has(d.key)&&!existing.has(d.key)));
     localStorage.setItem(templatesKey(),JSON.stringify(list));localStorage.setItem(templatesKey()+':played-contacts-v1','1');
   }if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(templatesKey()+':people-profiles-v1')){
     upgradePeople(list);localStorage.setItem(templatesKey(),JSON.stringify(list));localStorage.setItem(templatesKey()+':people-profiles-v1','1');
   }if(Array.isArray(list)&&w.ZargotaCampaignSeeds?.length&&!localStorage.getItem(templatesKey()+':people-oil-v2')){
     var elder=w.ZargotaCampaignSeeds.find(d=>d.key==='person:ebg-poker-elder');
-    if(elder&&!list.some(d=>d.key===elder.key))list.push(elder);
+    if(!priorPeopleImport&&elder&&!list.some(d=>d.key===elder.key))list.push(elder);
     upgradePeople(list);
     localStorage.setItem(templatesKey(),JSON.stringify(list));
     localStorage.setItem(templatesKey()+':people-oil-v2','1');
