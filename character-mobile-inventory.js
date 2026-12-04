@@ -14,12 +14,16 @@
   var grid=document.querySelector('#char-sheet .zgmi-v2 .zgmi-grid'),heights=[],available=0,gap=0;
   if(grid&&grid.clientWidth&&grid.clientHeight){
    available=grid.clientHeight;gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+   // The live-table panel is shorter than a phone. Fit three ordinary rows
+   // without reducing text or changing the character portrait.
+   if(grid.closest('.zg-gm-sheet-host')){state().fitArt=Math.max(56,Math.min(72,Math.floor(available/3)-9));grid.closest('.zgmi-v2').style.setProperty('--zgmi-fit-art',state().fitArt+'px');}
    var probe=document.createElement('div');probe.className='zgmi-grid';probe.setAttribute('aria-hidden','true');probe.inert=true;
    probe.style.cssText='position:absolute!important;left:0;top:0;visibility:hidden!important;pointer-events:none;width:'+grid.clientWidth+'px;height:auto!important;max-height:none!important;overflow:visible!important;flex:none!important';
    // Artwork has a fixed slot; do not request off-page images just to measure text.
    probe.innerHTML=list.map(function(row){return card(c,row);}).join('').replace(/<img\b[^>]*>/gi,'');
    grid.parentElement.appendChild(probe);
-   heights=Array.from(probe.children,function(row){return row.getBoundingClientRect().height;});probe.remove();
+   // clientHeight and offsetHeight both use layout pixels, independent of sheet zoom.
+   heights=Array.from(probe.children,function(row){return row.offsetHeight;});probe.remove();
   }
   // Initial markup is measured again before paint once the inventory has been mounted.
   if(!available||heights.some(function(h){return !h;})){available=4;heights=list.map(function(){return 1;});gap=0;}
@@ -88,7 +92,7 @@
   var v=state(),list=selected(c),pages=pageSlices(c,list),count=pages.length;v.page=Math.min(v.page,count-1);
   var cards=pages[v.page].map(function(row){return card(c,row);});
   if(!cards.length)cards.push(button('add',t('Добавить предмет','Додати предмет'),mark(true)+'<span>'+t('Добавить предмет','Додати предмет')+'</span>','class="zgmi-card zgmi-add"'));
-  return '<section class="zgmi-sheet zgmi-v2" data-zg-i18n-skip><header class="zgmi-toolbar">'+button('back',t('Назад к персонажам','Назад до персонажів'),'‹')+'<h1>'+t('Инвентарь','Інвентар')+'</h1>'+button('add',t('Добавить предмет','Додати предмет'),mark(true))+button('menu',t('Действия инвентаря','Дії інвентарю'),'⋯','aria-expanded="false"')+'</header>'+
+  return '<section class="zgmi-sheet zgmi-v2" style="--zgmi-fit-art:'+ (v.fitArt||72) +'px" data-zg-i18n-skip><header class="zgmi-toolbar">'+button('back',t('Назад к персонажам','Назад до персонажів'),'‹')+'<h1>'+t('Инвентарь','Інвентар')+'</h1>'+button('add',t('Добавить предмет','Додати предмет'),mark(true))+button('menu',t('Действия инвентаря','Дії інвентарю'),'⋯','aria-expanded="false"')+'</header>'+
    '<div class="zgmi-wallet">'+currencies.map(function(x){var value=Math.max(0,parseInt((c.coins||{})[x[0]],10)||0);return button('coin',t(x[3],x[4])+': '+value,w.zgCoinIconHtml(x[1],24)+'<span>'+x[2]+'</span><b>'+value+'</b>','data-coin="'+x[0]+'"');}).join('')+'</div>'+
    '<nav class="zgmi-groups" aria-label="'+t('Разделы инвентаря','Розділи інвентарю')+'">'+[['bag',t('Сумка','Сумка')],['equipment',t('Снаряжение','Спорядження')]].map(function(x){return button('group',x[1],x[1],'data-group="'+x[0]+'" aria-pressed="'+(v.group===x[0])+'"');}).join('')+'</nav>'+
    '<div class="zgmi-tools"><span>'+(v.group==='bag'?(c.inventoryItems||[]).length+' / 20 '+t('мест','місць'):t('Предметов: ','Предметів: ')+list.length)+'</span><label><span class="zgmi-sr">'+t('Сортировка','Сортування')+'</span><select data-zgmi-sort aria-label="'+t('Сортировка','Сортування')+'">'+[['manual',t('По добавлению','За додаванням')],['name',t('По названию','За назвою')],['qty',t('По количеству','За кількістю')]].map(function(x){return '<option value="'+x[0]+'"'+(v.sort===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label></div>'+
@@ -344,5 +348,5 @@
  w.addEventListener('resize',resizeInventory);
  if(w.visualViewport)w.visualViewport.addEventListener('resize',resizeInventory);
  document.addEventListener('DOMContentLoaded',function(){if(w.ZG_APP_CHANGELOG?.[0]){w.ZG_APP_CHANGELOG[0].notes+=' В просмотре предметов инвентаря показана редкость, добавлены мягкие неровные края изображения и подсветка по редкости.';w.ZG_APP_CHANGELOG[0].notesUk+=' У перегляді предметів інвентарю показано рідкість, додано м’які нерівні краї зображення та підсвічування за рідкістю.';}});
- w.ZargotaMobileInventory={previewMarkup:function(item){return itemPage({}, {item:item,catalog:true},false);},render:render,refresh:refresh,setActive:active,rows:rows};
+ w.ZargotaMobileInventory={preloadImages:function(c){return rows(c).map(function(row){return artSources(row).thumb;});},previewMarkup:function(item){return itemPage({}, {item:item,catalog:true},false);},render:render,refresh:refresh,setActive:active,rows:rows};
 })(window);

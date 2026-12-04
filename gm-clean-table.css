@@ -126,3 +126,7 @@ dialog.zg-gm-participants::backdrop{background:#080705b8;backdrop-filter:blur(5p
 .zg-gm-hero .zg-gm-statuses{margin-right:40px;min-width:0}
 .zg-gm-hero .zg-gm-statuses span{min-width:0}
 .zg-gm-hero .zg-gm-statuses span:last-child{flex-shrink:0}
+
+/* Fit inventory rows to the live-table panel, retaining readable type. */
+body.zg-gm-sheet-open #page-gm-table .zg-gm-sheet-host #char-sheet .zgmi-grid .zgmi-card{min-height:0;padding-top:4px;padding-bottom:4px}
+body.zg-gm-sheet-open #page-gm-table .zg-gm-sheet-host #char-sheet .zgmi-grid .zgmi-art{width:var(--zgmi-fit-art,72px);height:var(--zgmi-fit-art,72px);flex-basis:var(--zgmi-fit-art,72px)}

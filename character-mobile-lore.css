@@ -578,6 +578,7 @@
  transform-origin:50% 78%; transform:translateX(var(--road-pan,0%)) scale(var(--road-zoom,1));
 }
 #zgml-dialog .zgml-road-painting {
+ position:relative; top:30%;
  display:block; flex:none; width:110%; height:auto; max-width:none; max-height:none;
  object-fit:cover; object-position:50% 77%;
  mask-image:radial-gradient(ellipse 68% 87% at 50% 53%,#000 42%,rgba(0,0,0,.76) 64%,transparent 87%),
