@@ -79,6 +79,30 @@
     closeMenu();menuRow=row;menuOwner=identity().uid;
     menu=document.createElement('div');menu.className='zg-gm-participant-menu';menu.setAttribute('role','menu');menu.setAttribute('aria-label',t('Персонаж на столе','Персонаж на столі'));menu.setAttribute('data-zg-i18n-skip','');
     menu.innerHTML='<p role="status"></p><button type="button" role="menuitem" data-gmp-open>'+t('Открыть лист','Відкрити аркуш')+'</button><button type="button" role="menuitem" data-gmp-choose>'+t('Выбрать игроков','Вибрати гравців')+'</button><button type="button" role="menuitem" data-gmp-remove>'+t('Убрать со стола','Прибрати зі столу')+'</button>';
+    function lockAction(label, action) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.setAttribute('role','menuitem'); button.textContent = label;
+      button.addEventListener('click', action);
+      menu.insertBefore(button, menu.querySelector('[data-gmp-choose]'));
+    }
+    lockAction(t('Открыть замок на столе','Відкрити замок на столі'), () => {
+      closeMenu(true); w.ZargotaPlayerMessages.openLock();
+    });
+    const sheetId = row.shared?.sheetId;
+    if (w.ZargotaPlayerMessages?.canInviteLock(sheetId)) {
+      lockAction(t('Дать игроку замок','Дати гравцю замок'), async event => {
+        const button = event.currentTarget;
+        button.disabled = true;
+        try {
+          await w.ZargotaPlayerMessages.inviteLock(sheetId);
+          if (menu?.contains(button)) closeMenu(true);
+          w.showToast?.(t('Замок отправлен игроку','Замок надіслано гравцю'));
+        } catch (_) {
+          button.disabled = false;
+          w.showToast?.(t('Не удалось отправить замок','Не вдалося надіслати замок'));
+        }
+      });
+    }
     if(!row.character)menu.querySelector('[data-gmp-open]').disabled=true;
     document.body.appendChild(menu);menuStatus();
     if(!menu)return;
