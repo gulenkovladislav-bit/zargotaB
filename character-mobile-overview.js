@@ -63,6 +63,7 @@
     (c.statuses||[]).forEach(function(key){if(!result.some(function(x){return x.key===key;}))result.push({key:key});});
     return result;
   }
+  function statusTitle(label){return w.zgStatusPlainLabel(null,tr(label));}
   function states(c){
     var all=effects(c),count=Math.max(1,Math.ceil(all.length/2)),page=Math.min(pages[c.id]||0,count-1);pages[c.id]=page;
     return '<section class="zgmo-states" aria-label="'+t('Состояния','Стани')+'"><div class="zgmo-state-heading">'+button('add-status',t('Добавить состояние','Додати стан'),'+')+'<strong>'+t('Состояния','Стани')+'</strong><span class="zgmo-state-total" aria-label="'+t('Всего состояний: ','Усього станів: ')+all.length+'"><span>'+t('Всего','Усього')+'</span><span class="zgmo-count-diamond"><b>'+all.length+'</b></span></span></div><div class="zgmo-state-carousel">'+
@@ -70,8 +71,8 @@
       '<div class="zgmo-state-cards">'+(all.length?all.slice(page*2,page*2+2).map(function(x,i){
       var st=(w.ALL_STATUSES||[]).find(function(s){return s.key===x.key;})||{},f=x.effect;
       var unit=f?({round:t('раунд.','раунд.'),rounds:t('раунд.','раунд.'),minute:t('мин.','хв.'),minutes:t('мин.','хв.'),hour:t('ч.','год.'),hours:t('ч.','год.'),days:t('дн.','дн.')})[f.unit]||tr(f.unit||''):'';
-      var glyph=statusGlyph(x,st);
-      return button('status',tr(x.label||st.label||x.key||t('Состояние','Стан')),'<span class="zgmo-status-icon">'+glyph+'</span><span class="zgmo-state-copy"><b>'+e(tr(x.label||st.label||x.key||t('Состояние','Стан')))+'</b><small>'+e(f&&f.remaining!=null?f.remaining+' '+unit:t('До снятия','До зняття'))+'</small></span>','data-index="'+(page*2+i)+'" style="--tone:'+e(st.color||'#c6ad70')+'"');
+      var glyph=statusGlyph(x,st),label=statusTitle(x.label||st.label||x.key||t('Состояние','Стан'));
+      return button('status',label,'<span class="zgmo-status-icon">'+glyph+'</span><span class="zgmo-state-copy"><b>'+e(label)+'</b><small>'+e(f&&f.remaining!=null?f.remaining+' '+unit:t('До снятия','До зняття'))+'</small></span>','data-index="'+(page*2+i)+'" style="--tone:'+e(st.color||'#c6ad70')+'"');
     }).join(''):'<span class="zgmo-empty">'+t('Нет активных состояний','Немає активних станів')+'</span>')+'</div>'+
       button('next',t('Следующие состояния','Наступні стани'),'›','class="zgmo-state-arrow zgmo-state-next"'+(page<count-1?'':' hidden disabled'))+'</div><span class="zgmo-page-count" aria-live="polite">'+(count>1?(page+1)+' / '+count:'')+'</span></section>';
   }
@@ -215,7 +216,7 @@
 
     var st=(w.ALL_STATUSES||[]).find(function(x){return x.key===state.key;})||{},f=state.effect||{};
     var mech=(typeof w.getStatusMechanics==='function'?w.getStatusMechanics():[]).find(function(x){return x.key===state.key;})||{};
-    var label=tr(state.label||st.label||state.key||t('Состояние','Стан')),rules=[];
+    var label=statusTitle(state.label||st.label||state.key||t('Состояние','Стан')),rules=[];
     function rule(value){rules.push('<span>'+highlighted(value)+'</span>');}
     if(f.tickType&&Number(f.tickValue))rule((f.tickValue>0?'+':'')+f.tickValue+' '+tr(f.tickType)+t(' каждый раунд',' кожен раунд'));
     var units={round:t('раунд.','раунд.'),rounds:t('раунд.','раунд.'),minute:t('мин.','хв.'),hour:t('ч.','год.'),minutes:t('мин.','хв.'),hours:t('ч.','год.'),days:t('дн.','дн.')};
@@ -434,5 +435,5 @@
   }
   var mobile=matchMedia('(max-width: 899px)');mobile.addEventListener('change',function(){if(w.charView==='sheet'&&document.getElementById('page-characters').classList.contains('active')){w.renderCharSheet();}else setActive(false);});
   document.addEventListener('DOMContentLoaded',function(){if(w.ZG_APP_CHANGELOG?.[0]){w.ZG_APP_CHANGELOG[0].notes+=' Особое: истощение и травмы по сторонам HP, вдохновение под меню портрета. Новые иконки, единые рамки со срезанными углами, выдача перетаскиванием, просмотр последствий травм и расходование вдохновения с мягкой анимацией. Истощение накапливается до пяти уровней; до четырёх травм сохраняются с описанием и лечением.';w.ZG_APP_CHANGELOG[0].notesUk+=' Особливе: виснаження й травми обабіч HP, натхнення під меню портрета. Нові іконки, єдині рамки зі зрізаними кутами, надання перетягуванням, перегляд наслідків травм і витрачання натхнення з м’якою анімацією. Виснаження накопичується до п’яти рівнів; до чотирьох травм зберігаються з описом і лікуванням.';}});
-  w.ZargotaMobileSheet={statusPreviewMarkup:function(def,options){var mech=(w.getStatusMechanics?.()||[]).find(function(x){return x.key===def.key;})||{},label=w.ZargotaGmStatusLibrary.label(def),description=w.ZargotaGmStatusLibrary.description(def);return statusMarkup(def,def,{description:description},label,options.unit==='manual'?t('До снятия','До зняття'):String(options.duration||''),[],mech,[],0);},settingsIcon:function(){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 3 .8-2h4.4l.8 2 2.2 1.3 2.1-.3 2.2 3.8-1.3 1.7v2.6l1.3 1.7-2.2 3.8-2.1-.3L15 18.4l-.8 2H9.8l-.8-2-2.2-1.3-2.1.3-2.2-3.8 1.3-1.7V9.3L2.5 7.6l2.2-3.8 2.1.3Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3.2"/></svg>';},setInventoryActive:setInventoryActive,inventory:inventory,updateMarkup:updateMarkup,animatePage:animatePage,cancelPageAnimation:cancelPageAnimation,render:render,fame:fame,navIcon:navIcon,setActive:setActive,mounted:mounted,openTools:function(){action('health');},openMenu:function(){action('menu');}};
+  w.ZargotaMobileSheet={statusPreviewMarkup:function(def,options){var mech=(w.getStatusMechanics?.()||[]).find(function(x){return x.key===def.key;})||{},label=w.zgStatusPlainLabel(null,w.ZargotaGmStatusLibrary.label(def)),description=w.ZargotaGmStatusLibrary.description(def);return statusMarkup(def,def,{description:description},label,options.unit==='manual'?t('До снятия','До зняття'):String(options.duration||''),[],mech,[],0);},settingsIcon:function(){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 3 .8-2h4.4l.8 2 2.2 1.3 2.1-.3 2.2 3.8-1.3 1.7v2.6l1.3 1.7-2.2 3.8-2.1-.3L15 18.4l-.8 2H9.8l-.8-2-2.2-1.3-2.1.3-2.2-3.8 1.3-1.7V9.3L2.5 7.6l2.2-3.8 2.1.3Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3.2"/></svg>';},setInventoryActive:setInventoryActive,inventory:inventory,updateMarkup:updateMarkup,animatePage:animatePage,cancelPageAnimation:cancelPageAnimation,render:render,fame:fame,navIcon:navIcon,setActive:setActive,mounted:mounted,openTools:function(){action('health');},openMenu:function(){action('menu');}};
 })(window);

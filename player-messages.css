@@ -18,10 +18,19 @@
 .zg-chat .zg-chat-launcher{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);width:44px;height:44px;min-width:44px;padding:9px;border:0;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none;color:#f2d38a;filter:drop-shadow(0 1px 3px #000) drop-shadow(0 0 6px #d9a64b66)}
 .zg-chat-launcher span{display:none}.zg-chat-launcher svg{width:26px;height:26px}
 
-.zg-lock-dialog[open]{box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch;width:min(500px,100vw);height:min(850px,100dvh);max-width:100vw;max-height:100dvh;padding:0;border:1px solid #66503b;background:#191615;color:#eadac3}
-.zg-lock-dialog::backdrop{background:#090705ce}
-.zg-lock-dialog>button{align-self:flex-end;margin:4px 8px;padding:6px 12px;color:inherit;background:transparent;border:0;min-height:38px}
-.zg-lock-dialog>iframe{flex:1;min-height:0;width:100%;border:0}
+.zg-lock-dialog[open]{position:fixed;inset:0;margin:0;box-sizing:border-box;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;padding:0;border:0;border-radius:0;background:#110e0c;color:#eadac3}
+.zg-lock-dialog::backdrop{background:#080707;animation:zg-lock-arrive .48s ease both}
+.zg-lock-dialog[open]{animation:zg-lock-arrive .48s ease both}
+@keyframes zg-lock-arrive{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.zg-lock-dialog[open],.zg-lock-dialog::backdrop{animation:none}}
+.zg-lock-dialog>button:focus-visible,.zg-lock-dialog>button:hover{color:#f5e5c8}
+.zg-lock-exit{padding:20px 24px;border:1px solid #6a5841;border-radius:8px;background:#181410;color:#e9dcc7;text-align:center;font:17px Georgia,serif}
+.zg-lock-exit::backdrop{background:#080706ab}
+.zg-lock-exit p{margin:0 0 16px}
+.zg-lock-exit button{min-height:44px;padding:6px 14px;margin:0 3px;border:1px solid #66543d;border-radius:5px;background:#231d16;color:inherit;font:inherit}
+
+.zg-lock-dialog>button{position:absolute;z-index:1;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#d9cbb488;text-shadow:0 1px 4px #000;font:22px/1 Georgia,serif;cursor:pointer}
+.zg-lock-dialog>iframe{display:block;width:100%;height:100%;border:0}
 
 .zg-lock-alerts{position:fixed;z-index:1000100;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));max-width:min(360px,90vw);pointer-events:none}
 .zg-lock-alert{margin-bottom:6px;padding:12px 16px;border:1px solid #a0814a;border-radius:8px;background:#21190f;color:#edd8ad;font:16px/1.4 Georgia,serif;box-shadow:0 4px 18px #0008}
