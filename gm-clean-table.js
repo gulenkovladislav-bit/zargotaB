@@ -88,6 +88,7 @@
   }
   function render(rows,state,helpers){
     if(!document.body.classList.contains('zg-irl-table-view')){unmountSheet();selected='';w.ZargotaGmParticipants?.close();w.ZargotaGmStatusLibrary?.close();return;}
+    w.ZargotaLiveShop?.refresh();
     var shared=w.ZargotaPersistentCharacters?w.ZargotaPersistentCharacters.tableHeroes():[];
     var participants=w.ZargotaGmParticipants?.rows(rows);
     rows=participants||rows.filter(function(row){return row.key.indexOf('sheet-')!==0;}).map(function(row){var c=hero(row),linked=c&&shared.find(function(s){return String(s.localId)===String(c.id);});return Object.assign({},row,{shared:linked||row.shared});});

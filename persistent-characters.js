@@ -33,7 +33,7 @@
     var c=tablePackets.get(e.base);
     if(!c){
       var raw=JSON.parse(e.base.characterJson);
-      c={id:e.localId,campaignKey:raw.campaignKey||'',name:raw.name,hpCur:raw.hpCur,hpMax:raw.hpMax,ac:raw.ac};
+      c={id:e.localId,campaignKey:raw.campaignKey||'',name:raw.name,hpCur:raw.hpCur,hpMax:raw.hpMax,ac:raw.ac,pendingShop:raw.shopRequest?.id};
       tablePackets.set(e.base,c);
     }
     var presence=e.presence||{},connected=navigator.onLine&&transport&&transport.uid()===uid&&Object.keys(presence[uid]||{}).length;
@@ -82,28 +82,41 @@
       return {ok:false,reason:conflict?'conflict':'unconfirmed'};
     }finally{tableWrites.delete(e);render();}
   }
-  async function itemWrite(localId,definition,qty,grantId,acceptedIds,purchaseLines,extraction){
+  const shopPackets=new WeakMap();
+  function shopState(id){
+    const sid=binding(id),e=records[sid];
+    if(!e?.allowed||!e.base||!['master','player'].includes(e.role))return null;
+    if(!shopPackets.has(e.base)){
+      const c=JSON.parse(e.base.characterJson);
+      shopPackets.set(e.base,{visit:c.shopVisit,request:c.shopRequest});
+    }
+    return Object.assign({role:e.role,sheetId:sid,uid},shopPackets.get(e.base));
+  }
+  async function itemWrite(localId,definition,qty,grantId,acceptedIds,purchaseLines,extraction,shop){
     var sid=binding(localId),e=sid&&records[sid];
     if(!e||!e.allowed||!e.base||!tableSeen.has(e)||tableWrites.has(e)||e.pending||e.remote||e.conflict||e.localSaving||e.dirtyInput||editing(e)||inSession(e)||!navigator.onLine)return {ok:false,reason:'not-ready'};
-    if(acceptedIds?e.role!=='player':!tableHeroes().some(function(r){return r.sheetId===sid&&r.ready;}))return {ok:false,reason:'not-ready'};
+    if((acceptedIds||shop?.type==='submit')?e.role!=='player':!tableHeroes().some(function(r){return r.sheetId===sid&&r.ready;}))return {ok:false,reason:'not-ready'};
     var base=e.base,next=JSON.parse(base.characterJson),result;
-    if(extraction){
+    if(shop){
+      if(w.ZargotaShopOrders.applied(next,shop))return {ok:true,changed:false};
+      result=w.ZargotaShopOrders.apply(next,shop,key=>w.ZargotaGmStatusLibrary.lookup('items',key),w.ZargotaItemEconomy?.definitionToInventorySnapshot);
+    }else if(extraction){
       result=w.ZargotaItemGrants.extract(next,extraction,grantId);
       if(result.changed&&extraction.item.equipped)w.applyCharacterEquipmentBonuses?.(next);
     }
     else if(acceptedIds)result={changed:w.ZargotaItemGrants.accept(next,acceptedIds)};
     else if(purchaseLines)result=w.ZargotaItemGrants.purchase(next,purchaseLines,grantId,w.ZargotaItemEconomy?.definitionToInventorySnapshot);
     else result=w.ZargotaItemGrants.apply(next,definition,qty,grantId,w.ZargotaItemEconomy?.definitionToInventorySnapshot);
-    if(!result.changed)return Object.assign({ok:!result.reason||result.reason==='already-granted'},result);
+    if(!result.changed)return Object.assign({ok:!result.reason||(!shop&&result.reason==='already-granted')},result);
     tableWrites.add(e);render();
     try{
-      var response=await transport.call({action:'save',sheetId:sid,operationId:acceptedIds?newId():grantId,expectedRevision:base.revision,source:'sheet',character:next});
+      var response=await transport.call({action:'save',sheetId:sid,operationId:acceptedIds||shop?newId():grantId,expectedRevision:base.revision,source:'sheet',character:next});
       await receiveInOrder(sid,e,response.state);
       return Object.assign({ok:true},result);
     }catch(err){
       // Read back an uncertain acknowledgement; don't issue a second grant.
       try{var packet=await transport.read(sid);await receiveInOrder(sid,e,packet);var saved=JSON.parse(packet.characterJson);
-        if(extraction?saved.gmTableExports?.includes(grantId):acceptedIds?acceptedIds.every(function(id){return saved.gmItemAccepted?.[id];}):purchaseLines?saved.gmPaidOrders?.includes(grantId):(saved.gmItemGrants||[]).some(function(r){return r.id===grantId;}))return Object.assign({ok:true},result);
+        if(shop?w.ZargotaShopOrders.applied(saved,shop):extraction?saved.gmTableExports?.includes(grantId):acceptedIds?acceptedIds.every(function(id){return saved.gmItemAccepted?.[id];}):purchaseLines?saved.gmPaidOrders?.includes(grantId):(saved.gmItemGrants||[]).some(function(r){return r.id===grantId;}))return Object.assign({ok:true},result);
         if(extraction&&packet.revision>base.revision)return {ok:false,reason:'conflict'};
       }catch(_){}
       return {ok:false,reason:/revision-conflict/.test(String(err))?'conflict':'unconfirmed'};
@@ -511,6 +524,7 @@
   function render(){
     warmOwnImages();
     w.ZargotaItemArrival?.refresh();
+    w.ZargotaLiveShop?.refresh();
     w.ZargotaTableObjects?.recoverExports();
     renderAccessNotice();
     if(typeof w.zgIrlSharedHpChanged==='function')w.zgIrlSharedHpChanged();
@@ -648,5 +662,5 @@
   var resizeTimer;w.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(render,100);});
   w.addEventListener('zargota-room-state',function(){resume().catch(failed);});
   document.addEventListener('DOMContentLoaded',function(){boot.then(function(){render();if(state.enabled)connect().catch(failed);});var shared=new URLSearchParams(location.search).get('character');if(shared)sharedView(shared);});
-  w.ZargotaPersistentCharacters={warmOwnImages:warmOwnImages,specialWrite:specialWrite,itemInbox:itemInbox,tableExtract:function(id,source,transferId){return itemWrite(id,null,null,transferId,null,null,source);},tablePurchase:function(id,lines,orderId){return itemWrite(id,null,null,orderId,null,lines);},tableItem:function(id,def,qty,grantId){return itemWrite(id,def,qty,grantId);},acceptItems:function(id,ids){return itemWrite(id,null,null,null,ids);},resolveCharacterId:resolveCharacterId,tableHeroes:tableHeroes,tableIdentity:tableIdentity,tableHp:tableHp,tableStatus:function(id,key,options){return tableStatusWrite(id,key,options);},tableUndoStatus:function(id,receipt){return tableStatusWrite(id,receipt.key,null,receipt);},start:enable,login:login,create:create,saved:saved,beforeSave:function(){Object.values(records).forEach(function(e){e.localSaving=(e.localSaving||0)+1;});},saveFailed:function(){Object.values(records).forEach(function(e){e.localSaving=Math.max(0,(e.localSaving||0)-1);});},usesCharacter:function(id){return !!binding(id);},refresh:function(){setTimeout(render,0);},settings:settings,showGeneralSettings:showGeneralSettings,accountMenu:accountMenu,logout:logout,status:function(){return {account:C.clone(account),uid:uid,enabled:state.enabled,records:C.clone(records),error:error};},visible:function(c){if(String(resolveCharacterId(c.id))!==String(c.id))return false;var roles=Object.values(records).map(function(e){return e.role;});return !state.enabled||!roles.length||roles.includes('master')||!!binding(c.id);}};
+  w.ZargotaPersistentCharacters={shopState,shopWrite:(id,cmd)=>itemWrite(id,null,null,null,null,null,null,cmd),warmOwnImages:warmOwnImages,specialWrite:specialWrite,itemInbox:itemInbox,tableExtract:function(id,source,transferId){return itemWrite(id,null,null,transferId,null,null,source);},tablePurchase:function(id,lines,orderId){return itemWrite(id,null,null,orderId,null,lines);},tableItem:function(id,def,qty,grantId){return itemWrite(id,def,qty,grantId);},acceptItems:function(id,ids){return itemWrite(id,null,null,null,ids);},resolveCharacterId:resolveCharacterId,tableHeroes:tableHeroes,tableIdentity:tableIdentity,tableHp:tableHp,tableStatus:function(id,key,options){return tableStatusWrite(id,key,options);},tableUndoStatus:function(id,receipt){return tableStatusWrite(id,receipt.key,null,receipt);},start:enable,login:login,create:create,saved:saved,beforeSave:function(){Object.values(records).forEach(function(e){e.localSaving=(e.localSaving||0)+1;});},saveFailed:function(){Object.values(records).forEach(function(e){e.localSaving=Math.max(0,(e.localSaving||0)-1);});},usesCharacter:function(id){return !!binding(id);},refresh:function(){setTimeout(render,0);},settings:settings,showGeneralSettings:showGeneralSettings,accountMenu:accountMenu,logout:logout,status:function(){return {account:C.clone(account),uid:uid,enabled:state.enabled,records:C.clone(records),error:error};},visible:function(c){if(String(resolveCharacterId(c.id))!==String(c.id))return false;var roles=Object.values(records).map(function(e){return e.role;});return !state.enabled||!roles.length||roles.includes('master')||!!binding(c.id);}};
 })(window);

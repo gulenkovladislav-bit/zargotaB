@@ -9,7 +9,8 @@ const url=process.env.ZG_TEST_URL||'http://127.0.0.1:8957/';
 const out=process.env.ZG_TEST_OUTPUT||'/private/tmp/zg-item-library';
 const heroes=require('../data/campaign-heroes.v1.json').heroes.map(c=>({...clone(c),statuses:c.statuses||[],deathSaves:c.deathSaves||{success:0,fail:0},spellCD:c.spellCD||{},battleEcho:c.battleEcho||''}));
 heroes.find(c=>c.campaignKey==='esteros').inventoryItems=[];
-heroes.find(c=>c.campaignKey==='esteros').coins={copper:100,silver:0,gold:0,platinum:0};
+if(process.argv.includes('--shop-orders'))Object.assign(heroes.find(c=>c.campaignKey==='esteros'),{inventory:'',equipItems:[],arenaEquipSlots:{}});
+heroes.find(c=>c.campaignKey==='esteros').coins={copper:100,silver:0,gold:0,platinum:process.argv.includes('--shop-orders')?3:0};
 heroes.push({...clone(heroes[0]),id:9876501,campaignKey:'custom-table-hero',name:'Другой игрок',portrait:'',inventoryItems:[]});
 const server=Object.fromEntries(heroes.map(c=>['test-'+c.campaignKey,D.initial(c,'test-gm','player-'+c.campaignKey,'test-only-code',1)]));
 const sid='test-esteros',playerUid='player-esteros';
@@ -71,6 +72,11 @@ async function presenceChanged(){await Promise.all(pages.filter(p=>!p.isClosed()
  try{
  const {p:gm}=await openClient('admin');
  await gm.evaluate(()=>{zgIrlSessionStart();showPage('gm-table');});
+ if(process.argv.includes('--shop-orders')){
+  const {p:player}=await openClient('player');
+  await require('./live-shop-orders-edge.cjs')(gm,player,out);
+  assert.deepEqual(errors,[]);return;
+ }
  if(process.argv.includes('--gear')){
   await require('./gm-creature-gear-edge.cjs')(gm,out);
   const {p:player}=await openClient('player');

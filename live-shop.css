@@ -1,0 +1,59 @@
+.zshop,.zshop-badge{color:#e9d7ad;background:#18130d;border:1px solid #9e793c;font-family:Georgia,serif}
+.zshop{box-sizing:border-box;width:min(33rem,calc(100vw - 1.5rem));max-height:88dvh;padding:0;border-radius:.65rem;box-shadow:0 1rem 4rem #000b}
+.zshop::backdrop{background:#080603bb}
+.zshop header,.zshop footer,.zshop-row{display:flex;align-items:center;gap:.55rem}
+.zshop header{position:sticky;z-index:1;top:0;background:#21190f;border-bottom:1px solid #5b492c;padding:.6rem 1rem;justify-content:space-between}
+.zshop h2,.zshop h3,.zshop p{margin:.45rem 0}
+.zshop h2{font-size:1.25rem}
+.zshop section{padding:.7rem 1rem}.zshop section>small{display:block;color:#c8b491}
+.zshop button,.zshop input,.zshop-badge{font:inherit;color:inherit;border:1px solid #7b6239;background:#241c12;border-radius:.35rem;min-height:2.6rem;padding:.35rem .7rem}
+.zshop button,.zshop-badge{cursor:pointer}.zshop button:disabled{opacity:.45;cursor:default}
+.zshop button:focus-visible,.zshop input:focus-visible,.zshop-badge:focus-visible{outline:2px solid #e6ba71;outline-offset:2px}
+.zshop-row{border-bottom:1px solid #403321;padding:.55rem 0}.zshop-row>:first-child:not(img),.zshop-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+.zshop-row>img{width:2.65rem;height:2.65rem;object-fit:contain}.zshop-copy>small{display:block;color:#c9b490;margin-top:.2rem}
+.zshop output{min-width:1.3em;text-align:center}.zshop input[type=number]{width:5em;min-width:0}.zshop input[type=search]{width:100%}
+.zshop footer{flex-wrap:wrap;position:sticky;bottom:0;background:#18130d;padding:.65rem 0}.zshop footer>b{width:100%}
+.zshop .zshop-primary,.zshop-badge{background:#3d2e19;border-color:#b58b48;color:#f1d8a5}
+.zshop-status:not(:empty){padding:.4rem 1rem .7rem;color:#efca94}
+.zshop-badge{position:fixed;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));z-index:10900;box-shadow:0 3px 16px #0009}
+body:not(.zg-irl-table-view) .zshop-badge{display:none}
+.zshop-stock-list{max-height:51dvh;overflow:auto;margin:.5rem 0}
+
+.zshop{background:linear-gradient(145deg,#211a12,#17130f 55%,#15110d);border-color:#76603f}
+.zshop header{background:linear-gradient(110deg,#302415,#201910);border-bottom-color:#655032}
+.zshop header h2{font-weight:500;letter-spacing:.015em}
+.zshop .zshop-primary{background:linear-gradient(#543d1f,#392914);border-color:#b48c51;color:#fff0cf}
+.zshop .zshop-primary:hover:enabled{background:#614825}
+.zshop button:active:enabled{border-color:#dfbd7c}
+.zshop .zshop-total,.zshop-price,.zshop-coin,.zshop-caption,.zshop-receipt{display:flex;align-items:center}
+.zshop .zshop-total{width:100%;min-height:2.5rem;justify-content:space-between;gap:1rem;font-size:1.15em;font-weight:500;color:#f0dcad}
+.zshop .zshop-price,.zshop .zshop-caption{display:inline-flex;flex-wrap:wrap;gap:.38rem;vertical-align:middle}
+.zshop-coin{gap:.15rem;white-space:nowrap;color:#f0dfbd;font-variant-numeric:tabular-nums;font-weight:600}
+.zshop-coin img{width:1.42rem;height:1.42rem;object-fit:contain;filter:drop-shadow(0 1px 2px #0009)}
+.zshop-total .zshop-coin img{width:1.8rem;height:1.8rem}
+.zshop .zshop-price-note{font-size:.91em;font-style:italic;color:#bfae93}
+.zshop .zshop-qty{white-space:nowrap;font-variant-numeric:tabular-nums;color:#d4c4a6}
+.zshop .zshop-review-card{margin:.4rem 0 .8rem;padding:.65rem .8rem .8rem;border:1px solid #54432d;border-radius:.45rem;background:linear-gradient(115deg,#2d2419,#211b14 70%)}
+.zshop-review-card .zshop-row{padding:0;border:0}
+.zshop-review-card .zshop-row>img{width:3.4rem;height:3.4rem}
+.zshop-review-card .zshop-row>button{min-height:2.2rem;min-width:2.2rem;color:#c4b196;background:transparent}
+.zshop .zshop-price-editor{min-width:0;margin:.75rem 0 0;padding:.45rem 0 0;border:0;border-top:1px solid #53432f}
+.zshop-price-editor legend{padding:0 .6rem 0 0;color:#c9b799;font-size:.85em}
+.zshop-price-editor>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.zshop-price-editor label{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:.15rem .2rem;padding:.28rem .35rem .2rem;border:1px solid #524431;border-radius:.35rem;background:#16120e}
+.zshop-price-editor label:focus-within{border-color:#cfad73;box-shadow:0 0 0 1px #cfad7340;background:#221c14}
+.zshop-price-editor label img{width:1.6rem;height:1.6rem;object-fit:contain;grid-row:1/3}
+.zshop-price-editor label span{color:#c5b699;font-size:.72rem;white-space:nowrap}
+.zshop .zshop-price-editor input{appearance:textfield;-moz-appearance:textfield;box-sizing:border-box;width:100%;min-height:1.6rem;padding:0;border:0;background:transparent;color:#f5e5c3;font-size:1.12rem;font-weight:bold;font-variant-numeric:tabular-nums;outline:none}
+.zshop-price-editor input::-webkit-inner-spin-button,.zshop-price-editor input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.zshop-price-editor input::placeholder{color:#817463;font-weight:400}
+.zshop footer{background:#19140e;border-top:1px solid #57452c}
+.zshop .zshop-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zshop .zshop-receipt{justify-content:space-between;flex-wrap:wrap;gap:.35rem;margin:.1rem 0 .6rem;padding:.6rem .2rem;border-bottom:1px solid #5c4931}
+.zshop .zshop-receipt small{width:100%}
+@media(max-width:440px){
+  .zshop-price-editor label{grid-template-columns:1fr;justify-items:center;gap:.12rem;padding:.3rem .1rem}
+  .zshop-price-editor label img{grid-row:auto;width:1.5rem;height:1.5rem}
+  .zshop .zshop-price-editor input{text-align:center;min-height:1.8rem}
+  .zshop-price-editor>div{gap:.27rem}
+}

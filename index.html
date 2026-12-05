@@ -60,10 +60,13 @@
   <script src="persistent-account-views.js?v=2026-11-17.3"></script>
   <script src="player-messages.js?v=2026-12-05-lock10"></script>
   <link rel="stylesheet" href="player-messages.css?v=2026-12-05-lock8">
-  <script src="character-item-grants.js?v=2026-11-27-sheet-stack"></script>
+  <script src="character-item-grants.js?v=2026-12-06-coin-values"></script>
+  <script src="live-shop-orders.js?v=2026-12-06-coins"></script>
+  <link rel="stylesheet" href="live-shop.css?v=2026-12-06-coins">
+  <script defer src="live-shop.js?v=2026-12-06-coins"></script>
   <script src="character-special.js?v=2026-11-27-people"></script>
   <script src="character-status-operations.js?v=2026-11-21-library-preferences-1"></script>
-  <script src="persistent-characters.js?v=2026-12-04-warmup"></script>
+  <script src="persistent-characters.js?v=2026-12-06-shop-orders"></script>
   <link rel="stylesheet" href="persistent-characters.css?v=2026-11-18.2">
   <script src="character-cloud-store.js?v=2026-09-27.1"></script>
   <script src="character-cloud.js?v=2026-11-18-native-sheet-1"></script>
@@ -27337,7 +27340,7 @@ document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { p
 <link rel="stylesheet" href="character-mobile-inventory.css?v=2026-11-21-table-group-rarity-1">
 <script defer src="personal-item-presentation.js?v=2026-11-27-personal-equipment"></script>
 <script defer src="item-detail-content.js?v=2026-11-27-personal-equipment"></script>
-<script defer src="character-mobile-inventory.js?v=2026-12-04-gm-fit"></script>
+<script defer src="character-mobile-inventory.js?v=2026-12-06-shop-orders"></script>
 <link rel="stylesheet" href="character-mobile-lore.css?v=crossroads-lower-v5">
 <link rel="stylesheet" href="character-mobile-roster.css?v=2026-11-17.3">
 <script defer src="character-mobile-roster.js?v=2026-11-05.3"></script>
@@ -30362,7 +30365,7 @@ window.zgEnsurePortableCharacterMedia = function(character) {
 <script defer src="gm-creature-gear.js?v=2026-12-01"></script>
 <script defer src="gm-mrakochas.js?v=2026-12-01.11"></script>
 <script defer src="gm-enemy-dock.js?v=brush1"></script>
-<script defer src="gm-clean-table.js?v=2026-12-05-lock3"></script>
+<script defer src="gm-clean-table.js?v=2026-12-06-shop-orders"></script>
 <link rel="stylesheet" href="gm-status-library.css?v=2026-12-05-lock4">
 <link rel="stylesheet" href="character-item-arrival.css?v=2026-11-21-arrival-polish-1">
 <script defer src="character-item-arrival.js?v=2026-11-21-arrival-polish-1"></script>
@@ -30378,7 +30381,7 @@ window.zgEnsurePortableCharacterMedia = function(character) {
 <script defer src="gm-morelesye-reconciliation.js?v=2026-12-01.19"></script>
 <script defer src="gm-morelesye-gang.js?v=2026-12-01.18"></script>
 <link rel="stylesheet" href="gm-map-workspace.css?v=2026-12-01.18">
-<script defer src="gm-map-workspace.js?v=2026-12-01.19"></script>
+<script defer src="gm-map-workspace.js?v=2026-12-06-shop-orders"></script>
 <script defer src="gm-morelesye-field-guide.js?v=2026-12-01.12"></script>
 <script defer src="gm-ebg-field-guide.js?v=2026-11-28.15"></script>
 <script defer src="gm-status-library.js?v=2026-12-05-lock5"></script>
@@ -76262,6 +76265,7 @@ ZG_APP_CHANGELOG.unshift({v:'2026-11-05.3',notes:'Обновлены мобил�
 ZG_APP_CHANGELOG.unshift({v:'2026-11-05.4',notes:'В эпизоде Эстероса расширены сцены у колодца и дома: разговоры с родителями, вечерний поход за дровами, осмотры после розжига печи и выбор с соломенной игрушкой.',notesUk:'В епізоді Естероса розширено сцени біля криниці й удома: розмови з батьками, вечірній похід по дрова, огляди після розпалювання печі та вибір із солом’яною іграшкою.'});
 ZG_APP_CHANGELOG[0].notes += ' В учебнике Лин’Ин доступны четыре разворота с перелистыванием, историей Илаи и выбором дорисовок.';
 ZG_APP_CHANGELOG[0].notesUk += ' У підручнику Лін’Ін доступні чотири розвороти з перегортанням, історією Ілаї та вибором домальовок.';
+ZG_APP_CHANGELOG.unshift({v:'2026-12-06.1',notes:'В живой игре мастер открывает игроку лавку с карты. Игрок отправляет корзину из инвентаря, а мастер меняет цены, убирает позиции и подтверждает оплату с выдачей покупок или отклоняет заявку. В корзине цену можно задать в платине, золоте, серебре и меди. Каждый номинал отмечен своей монетой.',notesUk:'У живій грі майстер відкриває гравцеві крамницю з мапи. Гравець надсилає кошик з інвентарю, а майстер змінює ціни, прибирає позиції й підтверджує оплату з видачею покупок або відхиляє заявку. У кошику можна вказати ціну в платині, золоті, сріблі й міді. Кожен номінал позначено своєю монетою.'});
 </script>
 
 

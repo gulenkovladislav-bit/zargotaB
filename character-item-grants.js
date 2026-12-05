@@ -104,5 +104,6 @@
   if(changed)c.gmItemAccepted=next;
   return changed;
  }
- return {extract:extract,apply:apply,purchase:purchase,pending:pending,accept:accept,currency:currency};
+ const coinValues=Object.freeze(Object.fromEntries(denominations.map(([key,,,value])=>[key,value])));
+ return {extract:extract,apply:apply,purchase:purchase,pending:pending,accept:accept,currency:currency,coinValues:coinValues};
 });

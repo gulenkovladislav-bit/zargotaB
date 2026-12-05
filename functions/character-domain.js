@@ -179,6 +179,22 @@ function initial(character,ownerUid,playerUid,playerCode,now){return {meta:{owne
 function masterEntries(character){
   return (character.journalEntries||[]).filter(entry=>entry.updatedBy==='gm');
 }
+function allowedShopChange(before,next){
+  if(!equal(before.shopVisit,next.shopVisit))return false;
+  if(equal(before.shopRequest,next.shopRequest))return true;
+  const visit=before.shopVisit,request=next.shopRequest;
+  if(!visit||before.shopRequest||!isRecord(request)||Object.keys(request).length!==3||
+     typeof request.id!=='string'||!/^[-a-zA-Z0-9_]{8,80}$/.test(request.id)||request.visitId!==visit.id||
+     visit.result?.id===request.id||before.gmPaidOrders?.includes(request.id))return false;
+  const lines=request.lines;
+  if(!Array.isArray(lines)||!Array.isArray(visit.stock)||!lines.length||lines.length>visit.stock.length)return false;
+  const available=new Set(visit.stock.map(row=>row.key)),seen=new Set();
+  return lines.every(line=>{
+    if(!isRecord(line)||Object.keys(line).length!==2||!available.has(line.key)||seen.has(line.key)||
+       !Number.isInteger(line.qty)||line.qty<1||line.qty>999)return false;
+    seen.add(line.key);return true;
+  })&&changes(before,next).every(change=>change.field==='shopRequest');
+}
 function commit(sheet,uid,input,now){
   const actor=role(sheet,uid);if(!actor)fail('access-denied');
   if(typeof input.operationId!=='string'||!/^[a-zA-Z0-9_-]{8,100}$/.test(input.operationId)||Object.hasOwn(Object.prototype,input.operationId))fail('invalid-operation');
@@ -188,7 +204,7 @@ function commit(sheet,uid,input,now){
   const previous=sheet.receipts&&sheet.receipts[input.operationId];
   if(previous){if(previous.uid!==uid||previous.fingerprint!==fingerprint)fail('operation-reused');return sheet;}
   if(input.expectedRevision!==sheet.state.revision)fail('revision-conflict');
-  if(actor==='player'&&(!allowedPathChoice(before.narrativePath,next.narrativePath)||!equal(masterEntries(before),masterEntries(next))))fail('access-denied');
+  if(actor==='player'&&(!allowedShopChange(before,next)||!allowedPathChoice(before.narrativePath,next.narrativePath)||!equal(masterEntries(before),masterEntries(next))))fail('access-denied');
   const delta=changes(before,next);if(!delta.length)return sheet;
   const revision=sheet.state.revision+1;
   const result=JSON.parse(JSON.stringify(sheet));

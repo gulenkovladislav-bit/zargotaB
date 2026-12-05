@@ -482,6 +482,8 @@
   if((!expanded||expanded==='items')&&hasCatalog){
    var catalog=document.createElement('button');catalog.dataset.mapCatalog='';catalog.textContent=t('Открыть каталог','Відкрити каталог');
    side.querySelector('[data-group="items"]').after(catalog);
+   var invite=document.createElement('button');invite.dataset.shopInvite='';invite.textContent=t('Открыть игроку лавку','Відкрити гравцеві крамницю');catalog.after(invite);
+   var stock=document.createElement('button');stock.dataset.shopStock='';stock.textContent=t('Добавить товары','Додати товари');invite.after(stock);
   }
   if(editing){var edit=document.createElement('button');edit.dataset.editPlace='';edit.className='gmap-place-edit';edit.textContent=t('Редактировать место','Редагувати місце');(side.querySelector('.gmap-place-content')||side).append(edit);}
   queueLayout();
@@ -853,6 +855,19 @@
     chooseSpot(b.closest('[data-token-spot]').dataset.tokenSpot);
     win.querySelector('.gmap-floor-detail .gmap-resources-'+b.dataset.kind+' button:not(:disabled)')?.focus();
     return;
+   }
+   if(b.hasAttribute('data-shop-invite')){
+    const p=place();
+    w.ZargotaLiveShop.invite(p,rows(p,'items'),r=>definition('items',r));return;
+   }
+   if(b.hasAttribute('data-shop-stock')){
+    const p=place(),mapKey=key;
+    w.ZargotaLiveShop.pickStock(rows(p,'items'),keys=>{
+      if(!win||mapKey!==key||place()!==p)return false;
+      const existing=new Set(rows(p,'items').map(r=>r.key));
+      if(!change(()=>{(p.items??=[]).push(...keys.filter(k=>!existing.has(k)).map(key=>({key})));}))return false;
+      drawSide();return true;
+    });return;
    }
    if(b.hasAttribute('data-map-catalog')){w.zgOpenMapCatalog();return;}if(b.hasAttribute('data-map-close'))return close();if(b.hasAttribute('data-map-back-atlas'))return atlasVisible()?w.ZargotaGmIslandAtlas.back():w.ZargotaGmIslandAtlas.open();if(b.dataset.pin)return choose(selected===b.dataset.pin&&!editing?'':b.dataset.pin);if(b.dataset.mapArt!==undefined)return showSceneArt();if(b.dataset.floorSpot||b.dataset.floorIndex)return chooseSpot(b.dataset.floorSpot||b.dataset.floorIndex);if(b.hasAttribute('data-floor-index-back'))return chooseSpot('');if(b.hasAttribute('data-floor-markers')){markersOn=!markersOn;syncFloor(place());return;}if(b.dataset.floorId){floorId=b.dataset.floorId;floorSpotId='';drawSide();win.querySelector('[data-floor-id="'+CSS.escape(floorId)+'"]').focus({preventScroll:true});return;}if(b.hasAttribute('data-floor-grid')){gridOn=!gridOn;syncFloor(place());return;}if(b.hasAttribute('data-map-overview')&&expanded==='plans')return toggleSection('plans');if(b.dataset.mapSection)return toggleSection(b.dataset.mapSection);if(b.hasAttribute('data-place-close')||b.hasAttribute('data-map-overview'))return choose('');if(b.hasAttribute('data-map-storage')){if(document.querySelector('.gms-library:not([hidden])')){api().close();if(storageLayout){Object.assign(win.style,storageLayout);storageLayout=null;}return;}if(!storageLayout)storageLayout={width:win.style.width,left:win.style.left};api().open();var panel=document.querySelector('.gms-library');if(panel){var r=panel.getBoundingClientRect();win.style.left=Math.min(innerWidth-400,r.right+12)+'px';win.style.width=Math.max(380,innerWidth-parseFloat(win.style.left)-16)+'px';}return;}
    if(b.hasAttribute('data-floor-destination')){
