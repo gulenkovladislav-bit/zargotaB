@@ -186,3 +186,10 @@
 .gmt-person-trait summary::after{content:'›';font-size:20px;color:#c9a466}
 .gmt-person-trait[open] summary::after{transform:rotate(90deg)}
 .gmt-person-trait p{padding:0 12px 10px;margin:0;color:#e0d1b3}
+
+#gmt-reader.gmt-reader-lock .gmt-window-content{width:318px}
+#gmt-reader .gmt-lock-settings{padding:0 18px 22px;box-sizing:border-box;color:#ead8b1;font:16px/1.35 Georgia,serif}
+#gmt-reader .gmt-lock-settings h2{margin:0 0 14px;font-size:22px}
+#gmt-reader .gmt-lock-settings label{display:block;margin:0}
+#gmt-reader .gmt-lock-settings select,#gmt-reader .gmt-lock-settings button{padding:8px 10px;border:1px solid #806333;border-radius:6px;background:#191309;color:inherit;font:inherit;cursor:pointer}
+#gmt-reader .gmt-lock-settings select{width:100%}

@@ -28,7 +28,7 @@
 .gms-library footer label{flex:1;min-width:0;font-size:12px;color:#c4af83}
 .gms-library footer select{margin-top:4px}
 .gms-library footer input{width:65px}
-body.gms-dragging #page-gm-table .zg-irl-character-dock{padding-left:100px;transition:padding-left .12s ease}
+body.gms-dragging #page-gm-table:has(.gms-all:not([hidden])) .zg-irl-character-dock{padding-left:100px;transition:padding-left .12s ease}
 .gms-all{position:absolute;left:20px;bottom:18px;width:64px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:72;border:1px dashed #ac8b4c;border-radius:10px;background:#261c0e;color:#eed69b;font:14px Georgia,serif;box-sizing:border-box}
 .gms-all svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .gms-all small{color:#b9a477}
@@ -42,7 +42,7 @@ body.gms-dragging #page-gm-table .zg-irl-character-dock{padding-left:100px;trans
 .gms-result li{display:flex;justify-content:space-between;gap:12px;margin:6px 0;font-size:13px}
 .gms-result li span{text-align:right;color:#afbd91}
 .gms-result .gms-error span{color:#e1a58f}
-@media(max-width:1100px){.gms-all{left:12px;bottom:12px}body.gms-dragging #page-gm-table .zg-irl-character-dock{padding-left:88px}}
+@media(max-width:1100px){.gms-all{left:12px;bottom:12px}body.gms-dragging #page-gm-table:has(.gms-all:not([hidden])) .zg-irl-character-dock{padding-left:88px}}
 @media(max-width:620px){#page-gm-table .gms-launcher{left:105px;top:16px;padding:8px;font-size:12px}.gms-library{left:12px;max-width:calc(100vw - 24px);top:65px}}
 @media(prefers-reduced-motion:reduce){body.gms-dragging #page-gm-table .zg-irl-character-dock{transition:none}}
 @media(max-height:800px){.gms-library header{padding:10px 18px}.gms-controls{padding-top:8px}.gms-controls nav{margin-top:5px}.gms-list{padding-top:10px;padding-bottom:10px}.gms-tile{min-height:94px}.gms-tile [data-gms-drag]{height:92px}.gms-library .gms-icon{width:44px!important;height:44px!important}.gms-library footer{padding-top:8px;padding-bottom:8px}}
@@ -105,3 +105,6 @@ body.gms-dragging #page-gm-table .zg-irl-character-dock{padding-left:100px;trans
 #page-gm-table .gms-atlas-shortcut:hover{border-color:#d6ad5a}
 #page-gm-table:has(.ed-rack) .gms-atlas-shortcut{display:none}
 @media(max-width:900px){#page-gm-table .gms-atlas-shortcut{display:none}}
+
+.gms-lock-level{display:block;margin:0 8px 8px;color:#cfbb91;font:13px Georgia,serif}
+.gms-lock-level select{display:block;margin-top:3px;box-sizing:border-box}

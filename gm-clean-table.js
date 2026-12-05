@@ -165,7 +165,7 @@
     c.hpCur=Math.max(0,Math.min(Math.max(1,Number(c.hpMax)||1),(Number(c.hpCur)||0)+delta));
     Promise.resolve(w.saveChars()).then(refresh);refresh();
   }
-  function targets(){return roster.map(function(row){var c=hero(row);return {key:row.key,id:c&&c.id,name:c&&c.name||row.meta.name,shared:!!row.shared,ready:!!c&&(!row.shared||row.shared.ready)};});}
+  function targets(){return roster.map(function(row){var c=hero(row);return {key:row.key,id:c&&c.id,sheetId:row.shared?.sheetId||'',name:c&&c.name||row.meta.name,shared:!!row.shared,ready:!!c&&(!row.shared||row.shared.ready)};});}
   var statusWrites=new Set();
   async function statusWrite(target,key,options,receipt){
     var row=roster.find(function(r){return r.key===target.key;}),c=row&&hero(row);

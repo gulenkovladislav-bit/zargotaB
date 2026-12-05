@@ -190,7 +190,16 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     }catch(_){}
   }
   function gmItems(){return (w.loadShopItems?.()||[]).concat(w.ZargotaMorelesyeItems?.finds||[]);}
-  function catalog(section){if((section||kind)==='people')return templates().filter(function(d){return d._special==='person'&&!d.archived;});if((section||kind)==='maps'){seedVillageMap();return templates().filter(function(d){return d._special==='document'&&['place','map'].includes(d.document?.kind);});}if((section||kind)==='spells')return abilityCatalog().filter(function(d){return !['document','person'].includes(d._special);});if((section||kind)==='documents'){return templates().filter(function(d){return d._special==='document';});}if((section||kind)==='items')return gmItems().filter(function(i){return i&&i.id&&i.name&&!['service','services'].includes(i.category||i.cat);}).map(function(i){return Object.assign({},i,{key:String(i.id),label:i.name,labelUk:i.nameUk,description:i.description||i.desc||'',_item:true});});var states=(w.zgGmStatusCatalog?.()||[]).filter(function(s){return s&&s.key&&s.enabled!==false;});return (section||kind)==='special'?states.filter(function(s){return s.key==='exhausted';}).concat(w.ZargotaCharacterSpecial.catalog(w.ZARGOTA_INJURY_TABLE)):states;}
+  const lockGame = {key:'minigame:lock',_special:'minigame',label:'Вскрытие замка',labelUk:'Відмикання замка',iconPath:'images/shop/thumbs/thief-gear-02.jpg'};
+  function lockDifficultyControl(value=preferences.lockDifficulty,attempts=preferences.lockAttempts){
+    const messages=w.ZargotaPlayerMessages;
+    const current=messages.lockLevel(value);
+    const options=Object.entries(messages.lockLevels).map(([level,names])=>
+      '<option value="'+level+'"'+(level===current?' selected':'')+'>'+t(...names)+'</option>');
+    const counts=Array.from({length:10},(_,i)=>i+1).map(n=>'<option'+(n===messages.lockAttempts(attempts)?' selected':'')+'>'+n+'</option>');
+    return '<label class="gms-lock-level">'+t('Сложность','Складність')+'<select data-lock-difficulty>'+options.join('')+'</select></label><label class="gms-lock-level">'+t('Попытки','Спроби')+'<select data-lock-attempts>'+counts.join('')+'</select></label>';
+  }
+  function catalog(section){if((section||kind)==='people')return templates().filter(function(d){return d._special==='person'&&!d.archived;});if((section||kind)==='maps'){seedVillageMap();return templates().filter(function(d){return d._special==='document'&&['place','map'].includes(d.document?.kind);});}if((section||kind)==='spells')return abilityCatalog().filter(function(d){return !['document','person'].includes(d._special);});if((section||kind)==='documents'){return templates().filter(function(d){return d._special==='document';});}if((section||kind)==='items')return gmItems().filter(function(i){return i&&i.id&&i.name&&!['service','services'].includes(i.category||i.cat);}).map(function(i){return Object.assign({},i,{key:String(i.id),label:i.name,labelUk:i.nameUk,description:i.description||i.desc||'',_item:true});});var states=(w.zgGmStatusCatalog?.()||[]).filter(function(s){return s&&s.key&&s.enabled!==false;});return (section||kind)==='special'?[lockGame].concat(states.filter(function(s){return s.key==='exhausted';})).concat(w.ZargotaCharacterSpecial.catalog(w.ZARGOTA_INJURY_TABLE)):states;}
   function lookup(section,key){return w.ZargotaTableObjects?.snapshotDefinition(section,key)||(section==='people'?templates().find(s=>s._special==='person'&&s.key===key):catalog(section).find(s=>s.key===key));}
   function definition(key){return catalog().find(function(s){return s.key===key;});}
   function glyph(s){
@@ -241,7 +250,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     if(!panel||panel.hidden)return;
     var query=panel.querySelector('input[type=search]').value.toLocaleLowerCase().trim(),favs=favorites();
     var list=catalog().filter(function(s){return (kind!=='documents'||!['place','map'].includes(s.document?.kind))&&(tab!=='favorites'||favs.includes(s.key))&&(kind!=='people'||matchesPerson(s))&&(kind!=='items'||!category||itemCategory(s)===category)&&(kind!=='documents'||!category||s.document?.kind===category)&&(kind!=='spells'||!category||s._special===category||s.spell?.spellType===category)&&(!query||[label(s),s.label,s.labelUk,s.key,...(kind==='people'?[s.ability.relation,s.ability.relationUk,personPlace(s),s.ability.lastKnownPlaceUk]:[])].join(' ').toLocaleLowerCase().includes(query));});
-    panel.querySelector('[data-gms-list]').innerHTML=list.map(function(s){var starred=favs.includes(s.key);return '<article class="gms-tile'+(activeKey===s.key?' is-selected':'')+'"><button type="button" data-gms-drag="'+esc(s.key)+'" aria-label="'+esc(label(s))+'">'+glyph(s)+'<span>'+esc(label(s))+'</span></button><button type="button" class="gms-star" data-gms-star="'+esc(s.key)+'" aria-pressed="'+starred+'" aria-label="'+esc(starred?t('Убрать из избранного','Прибрати з обраного'):t('В избранное','До обраного'))+'">'+(starred?'★':'☆')+'</button></article>';}).join('')||'<p class="gms-empty">'+t('Ничего не найдено','Нічого не знайдено')+'</p>';
+    panel.querySelector('[data-gms-list]').innerHTML=list.map(function(s){var starred=favs.includes(s.key);return '<article class="gms-tile'+(activeKey===s.key?' is-selected':'')+'"><button type="button" data-gms-drag="'+esc(s.key)+'" aria-label="'+esc(label(s))+'">'+glyph(s)+'<span>'+esc(label(s))+'</span></button>'+(s.key===lockGame.key?lockDifficultyControl():'')+'<button type="button" class="gms-star" data-gms-star="'+esc(s.key)+'" aria-pressed="'+starred+'" aria-label="'+esc(starred?t('Убрать из избранного','Прибрати з обраного'):t('В избранное','До обраного'))+'">'+(starred?'★':'☆')+'</button></article>';}).join('')||'<p class="gms-empty">'+t('Ничего не найдено','Нічого не знайдено')+'</p>';
     panel.querySelector('[data-gms-favorites]').setAttribute('aria-pressed',tab==='favorites');
   }
   var defaultDescriptionsUk={
@@ -291,7 +300,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     var menu=document.createElement('div');menu.className='gms-card-menu';menu.setAttribute('popover','auto');
     function action(attr,title){var button=document.createElement('button');button.type='button';button.setAttribute(attr,def.key);button.textContent=title;menu.appendChild(button);}
     if(def.document?.kind==='place')action('data-map-open',t('Открыть карту','Відкрити мапу'));
-    else action('data-gms-inspect',t('Осмотреть','Оглянути'));
+    else action('data-gms-inspect',def.key===lockGame.key?t('Настроить замок','Налаштувати замок'):t('Осмотреть','Оглянути'));
     if(def._special==='person'&&hasStats(def))action('data-person-stats',t('Характеристики','Характеристики'));
     if(def.ability)action('data-template-edit',t('Редактировать шаблон','Редагувати шаблон'));
     if(def._special==='person')action('data-contact-update',t('Обновить у знакомых на столе','Оновити у знайомих на столі'));
@@ -304,7 +313,20 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
   }
   async function updateKnownContacts(button){if(busy)return;var key=button.dataset.contactUpdate,def=definition(key);if(def?._special!=='person')return;var chosen=targets().filter(function(target){var c=(w.characters||[]).find(function(c){return String(c.id)===String(target.id);});return target.ready&&(c?.family||[]).concat(c?.contacts||[]).some(function(p){return p.grantTemplateId===key;});}),box=button.parentElement,message=document.createElement('p');message.dataset.contactResult='';message.setAttribute('role','status');box.querySelector('[data-contact-result]')?.remove();box.appendChild(message);if(!chosen.length){message.textContent=t('На столе ещё никто не знаком с этим контактом.','На столі ще ніхто не знайомий із цим контактом.');return;}busy=true;button.disabled=true;var updated=0,failed=0,epoch=authEpoch;
     try{for(var target of chosen){if(epoch!==authEpoch)return;try{var result=await w.ZargotaGmTable.status(target,key,{unit:'manual',duration:0,updateOnly:true});if(result.ok){if(result.changed)updated++;}else failed++;}catch(_){failed++;}}message.textContent=t('Обновлено: ','Оновлено: ')+updated+(failed?t('. Не удалось: ','. Не вдалося: ')+failed:'');}finally{busy=false;button.disabled=false;}}
+  function setLockDifficulty(value){
+    preferences.lockDifficulty=w.ZargotaPlayerMessages.lockLevel(value);
+    savePreferences();
+    const select=panel.querySelector('[data-lock-difficulty]');
+    if(select)select.value=preferences.lockDifficulty;
+  }
+  function setLockAttempts(value){
+    preferences.lockAttempts=w.ZargotaPlayerMessages.lockAttempts(value);
+    savePreferences();
+    const select=panel.querySelector('[data-lock-attempts]');
+    if(select)select.value=preferences.lockAttempts;
+  }
   function optionsFor(def){
+    if(def.key===lockGame.key)return {difficulty:w.ZargotaPlayerMessages.lockLevel(preferences.lockDifficulty),attempts:w.ZargotaPlayerMessages.lockAttempts(preferences.lockAttempts)};
     if(def.key==='exhausted'){var levels=Number(panel.querySelector('[data-gms-levels]')?.value||1);return Number.isInteger(levels)&&levels>=1&&levels<=5?{unit:'manual',duration:0,levels:levels}:null;}
     if(def._special)return {unit:'manual',duration:0};
     if(def._item){var qty=Number(panel.querySelector('[data-gms-qty]').value);return Number.isInteger(qty)&&qty>0&&qty<=999?{qty:qty}:null;}
@@ -317,6 +339,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     added:t('Добавлен','Додано'),stacked:t('Уровень увеличен','Рівень збільшено'),undone:t('Отменено','Скасовано'),
     'already-active':t('Уже действует','Уже діє'),'stack-limit':t('Достигнут предел накопления','Досягнуто межі накопичення'),
     'duplicate-existing':t('Есть несколько эффектов — проверьте лист','Є кілька ефектів — перевірте аркуш'),
+    'lock-send-failed':t('Не удалось отправить замок игроку','Не вдалося надіслати замок гравцю'),
     'not-ready':t('Лист недоступен или ещё сохраняется','Аркуш недоступний або ще зберігається'),
     conflict:t('Лист изменился — повторите после проверки','Аркуш змінився — повторіть після перевірки'),
     unconfirmed:t('Нет подтверждения — проверьте лист','Немає підтвердження — перевірте аркуш'),
@@ -343,14 +366,28 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
         var def=operation.def,options=operation.options;
         if(epoch!==authEpoch)return;
         var response;
-        try{response=def._item?await w.ZargotaGmTable.item(target,def.key.startsWith('sheet:')?def:gmItems().find(function(i){return String(i.id)===def.key;}),options.qty,w.crypto.randomUUID()):await w.ZargotaGmTable.status(target,def.key,options);}
-        catch(_){response={ok:false,reason:'unconfirmed'};}
+        try{
+          if(def.key===lockGame.key){
+            const current=targets().find(row=>row.key===target.key);
+            if(!current?.ready || current.sheetId!==target.sheetId)response={ok:false,reason:'not-ready'};
+            else if(target.shared){
+              await w.ZargotaPlayerMessages.inviteLock(target.sheetId, options.difficulty,options.attempts);
+              response={ok:true};
+            }else{
+              w.ZargotaPlayerMessages.openLock(options.difficulty,options.attempts);
+              response={ok:true};
+            }
+          }else response=def._item?await w.ZargotaGmTable.item(target,def.key.startsWith('sheet:')?def:gmItems().find(function(i){return String(i.id)===def.key;}),options.qty,w.crypto.randomUUID()):await w.ZargotaGmTable.status(target,def.key,options);}
+        catch(_){response={ok:false,reason:def.key===lockGame.key?'lock-send-failed':'unconfirmed'};}
         if(epoch!==authEpoch)return;
         if(response.ok&&response.changed)receipts.push({target:target,receipt:response.receipt});
         result.push(Object.assign({target:target,entry:label(def)},response));
        }
       }
       showResults(label(def),result);
+      if(def.key===lockGame.key && result[0]?.ok && result[0].target.shared){
+        w.showToast?.(t('Замок отправлен','Замок надіслано')+' · '+result[0].target.name);
+      }
     }finally{busy=false;panel.setAttribute('aria-busy','false');}
   }
   async function undo(){
@@ -375,11 +412,12 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     if(document.body.classList.contains('gms-dragging'))document.body.classList.remove('gms-dragging');
     document.querySelectorAll('.gms-unavailable').forEach(function(el){el.classList.remove('gms-unavailable');});
   }
+  function includesLock(){return drag.def.key===lockGame.key||drag.bundle?.some(entry=>entry.def.key===lockGame.key);}
   function destination(x,y){
     var el=document.elementFromPoint(x,y);if(!el)return null;
-    var mapTarget=w.ZargotaMapWorkspace?.dropTarget(x,y,(drag.bundle||[{def:drag.def}]).map(function(entry){return entry.def;}),drag.sourceToken);
+    var mapTarget=!includesLock() && w.ZargotaMapWorkspace?.dropTarget(x,y,(drag.bundle||[{def:drag.def}]).map(function(entry){return entry.def;}),drag.sourceToken);
     if(mapTarget)return {node:mapTarget.node,map:mapTarget};
-    if(el.closest('[data-gms-all]'))return {node:allTarget,targets:drag.targets};
+    if(!allTarget.hidden&&el.closest('[data-gms-all]'))return {node:allTarget,targets:drag.targets};
     var hero=el.closest('#zg-irl-character-dock [data-gm-key]');
     var target=hero&&drag.targets.find(function(r){return r.key===hero.dataset.gmKey;});
     return target?{node:hero,targets:[target]}:null;
@@ -437,7 +475,10 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
       if(e.key==='Escape'&&filter){e.preventDefault();e.stopPropagation();filter.open=false;filter.querySelector('summary').focus();}
     });
     panel.addEventListener('input',function(e){if(e.target.type==='search'){savePreferences();paintList();}});
-    panel.addEventListener('change',function(e){if(e.target.matches('[data-gms-category]')){category=e.target.value;activeKey='';savePreferences();closeCardMenu();paintList();}if(e.target.matches('[data-gms-unit]'))panel.querySelector('[data-gms-duration]').hidden=['default','manual'].includes(e.target.value);});
+    panel.addEventListener('change',function(e){
+      if(e.target.matches('[data-lock-attempts]')){setLockAttempts(e.target.value);return;}
+      if(e.target.matches('[data-lock-difficulty]')){setLockDifficulty(e.target.value);return;}
+      if(e.target.matches('[data-gms-category]')){category=e.target.value;activeKey='';savePreferences();closeCardMenu();paintList();}if(e.target.matches('[data-gms-unit]'))panel.querySelector('[data-gms-duration]').hidden=['default','manual'].includes(e.target.value);});
     panel.addEventListener('click',function(e){
       var button=e.target.closest('button');if(!button)return;
       if(button.hasAttribute('data-gms-close')){close();launcher.focus();}
@@ -459,7 +500,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
       else if(button.dataset.gmsKind&&!busy){savePreferences();kind=button.dataset.gmsKind;activeKey='';localize();savePreferences();}
       else if(button.hasAttribute('data-gms-favorites')){tab=tab==='favorites'?'all':'favorites';savePreferences();paintList();}
       else if(button.dataset.gmsStar){var fav=favorites(),key=button.dataset.gmsStar;try{localStorage.setItem(favoriteKey(),JSON.stringify(fav.includes(key)?fav.filter(function(k){return k!==key;}):fav.concat(key)));}catch(_){}paintList();}
-      else if(button.dataset.gmsDrag){activeKey=button.dataset.gmsDrag;paintList();var tile=panel.querySelector('.is-selected [data-gms-drag]');if(kind==='maps')showCardMenu(tile);else if(['documents','people'].includes(kind)&&tile&&Date.now()>=suppressUntil)inspectCard(tile);}
+      else if(button.dataset.gmsDrag){activeKey=button.dataset.gmsDrag;paintList();var tile=panel.querySelector('.is-selected [data-gms-drag]');if(kind==='maps')showCardMenu(tile);else if((['documents','people'].includes(kind)||activeKey===lockGame.key)&&tile&&Date.now()>=suppressUntil)inspectCard(tile);}
     });
     panel.addEventListener('contextmenu',function(ev){
       var tile=ev.target.closest('.gms-tile')?.querySelector('[data-gms-drag]');if(!tile)return;
@@ -474,7 +515,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     document.addEventListener('pointermove',function(e){
       if(!drag||drag.id!==e.pointerId)return;
       if(!drag.started&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
-      if(!drag.started){drag.started=true;document.body.classList.add('gms-dragging');allTarget.hidden=!drag.targets.length;refreshTargets();if(!drag.hooks){ghost=document.createElement('div');ghost.className='gms-ghost';ghost.innerHTML=glyph(drag.def)+'<span>'+esc(label(drag.def))+'</span>';document.body.appendChild(ghost);}}
+      if(!drag.started){drag.started=true;document.body.classList.add('gms-dragging');allTarget.hidden=includesLock()||!drag.targets.length;refreshTargets();if(!drag.hooks){ghost=document.createElement('div');ghost.className='gms-ghost';ghost.innerHTML=glyph(drag.def)+'<span>'+esc(label(drag.def))+'</span>';document.body.appendChild(ghost);}}
       if(drag.hooks)drag.hooks.move(e.clientX,e.clientY);
       e.preventDefault();if(ghost){ghost.style.left=(e.clientX+16)+'px';ghost.style.top=(e.clientY-30)+'px';}clearHover();var dest=destination(e.clientX,e.clientY);dest?.node.classList.add('gms-drop-hover');
     },{passive:false});
@@ -540,6 +581,6 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     if(localStorage.getItem(templatesKey())!==encoded)throw Error('preparation-readback-failed');
     if(panel){paintList();closeCardMenu();}
   }
-  w.ZargotaGmStatusLibrary={preparedMap:function(key){return catalog('maps').find(def=>def.key===key);},preparationState:preparationState,savePreparation:savePreparation,preparationCatalog:function(section,query){if(!['maps','people','documents','items'].includes(section))throw Error('unsupported-catalog');return catalog(section).filter(function(d){return !query||[d.key,label(d),d.labelUk].join(' ').toLowerCase().includes(query.toLowerCase());}).map(function(d){return {key:d.key,label:d.label,labelUk:d.labelUk,image:d.image||d.iconPath||'',price:d.price};});},saveMap:function(key,map){var list=templates(),def=list.find(d=>d.key===key);if(!def?.document)throw Error('missing-map');def.document.map=JSON.parse(JSON.stringify(map));localStorage.setItem(templatesKey(),JSON.stringify(list));},abilityCatalog:abilityCatalog,lookup:lookup,label:label,glyph:glyph,description:description,beginPrepared:function(event,section,key,options,hooks,bundle){if(busy)return;var def=lookup(section,key);if(!def)return;var operations=(bundle||[{kind:section,key:key,options:options}]).map(function(entry){return {def:lookup(entry.kind,entry.key),options:JSON.parse(JSON.stringify(entry.options))};});if(operations.some(function(entry){return !entry.def;})){w.showToast?.(t('Часть выбранных карточек больше недоступна в каталоге.','Частина вибраних карток більше недоступна в каталозі.'));return;}drag={id:event.pointerId,x:event.clientX,y:event.clientY,def:def,options:JSON.parse(JSON.stringify(options)),targets:targets(),started:false,prepared:true,sourceToken:event.target.closest('[data-floor-token]'),hooks:hooks,bundle:operations};event.target.closest('[data-table-object],[data-folder-entry]')?.setPointerCapture(event.pointerId);},cancelDrag:cancel,open:open,close:close,refreshTargets:refreshTargets,isActive:function(){return !!drag||!!panel&&!panel.hidden;}};
+  w.ZargotaGmStatusLibrary={lockDifficultyControl,setLockDifficulty,setLockAttempts,preparedMap:function(key){return catalog('maps').find(def=>def.key===key);},preparationState:preparationState,savePreparation:savePreparation,preparationCatalog:function(section,query){if(!['maps','people','documents','items'].includes(section))throw Error('unsupported-catalog');return catalog(section).filter(function(d){return !query||[d.key,label(d),d.labelUk].join(' ').toLowerCase().includes(query.toLowerCase());}).map(function(d){return {key:d.key,label:d.label,labelUk:d.labelUk,image:d.image||d.iconPath||'',price:d.price};});},saveMap:function(key,map){var list=templates(),def=list.find(d=>d.key===key);if(!def?.document)throw Error('missing-map');def.document.map=JSON.parse(JSON.stringify(map));localStorage.setItem(templatesKey(),JSON.stringify(list));},abilityCatalog:abilityCatalog,lookup:lookup,label:label,glyph:glyph,description:description,beginPrepared:function(event,section,key,options,hooks,bundle){if(busy)return;var def=lookup(section,key);if(!def)return;var operations=(bundle||[{kind:section,key:key,options:options}]).map(function(entry){return {def:lookup(entry.kind,entry.key),options:JSON.parse(JSON.stringify(entry.options))};});if(operations.some(function(entry){return !entry.def;})){w.showToast?.(t('Часть выбранных карточек больше недоступна в каталоге.','Частина вибраних карток більше недоступна в каталозі.'));return;}drag={id:event.pointerId,x:event.clientX,y:event.clientY,def:def,options:JSON.parse(JSON.stringify(options)),targets:targets(),started:false,prepared:true,sourceToken:event.target.closest('[data-floor-token]'),hooks:hooks,bundle:operations};event.target.closest('[data-table-object],[data-folder-entry]')?.setPointerCapture(event.pointerId);},cancelDrag:cancel,open:open,close:close,refreshTargets:refreshTargets,isActive:function(){return !!drag||!!panel&&!panel.hidden;}};
   if(document.readyState==='complete')init();else document.addEventListener('DOMContentLoaded',init,{once:true});
 })(window);

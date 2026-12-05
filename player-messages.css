@@ -22,3 +22,6 @@
 .zg-lock-dialog::backdrop{background:#090705ce}
 .zg-lock-dialog>button{align-self:flex-end;margin:4px 8px;padding:6px 12px;color:inherit;background:transparent;border:0;min-height:38px}
 .zg-lock-dialog>iframe{flex:1;min-height:0;width:100%;border:0}
+
+.zg-lock-alerts{position:fixed;z-index:1000100;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));max-width:min(360px,90vw);pointer-events:none}
+.zg-lock-alert{margin-bottom:6px;padding:12px 16px;border:1px solid #a0814a;border-radius:8px;background:#21190f;color:#edd8ad;font:16px/1.4 Georgia,serif;box-shadow:0 4px 18px #0008}

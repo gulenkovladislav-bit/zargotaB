@@ -11,7 +11,70 @@
   const lockInvites = ['Мини-игра: Воронёный замок', 'Мінігра: Воронений замок'];
   const lockName = () => t('Вскрыть замок','Відімкнути замок');
   let lockDialog = null;
-  function openLock() {
+  const lockLevels = {easy:['Лёгкая','Легка'],normal:['Обычная','Звичайна'],hard:['Сложная','Складна']};
+  function lockLevel(value) { return Object.hasOwn(lockLevels,value) ? value : 'normal'; }
+  function lockAttempts(value){
+    const n=Number(value);
+    return Number.isInteger(n)&&n>=1&&n<=10?n:3;
+  }
+  function invitation(text){
+    const [base,levelText,countText]=text.split(' · ');
+    const language=lockInvites.indexOf(base);
+    if(language<0)return null;
+    const level=levelText?Object.keys(lockLevels).find(k=>lockLevels[k][language]===levelText):'normal';
+    if(!level)return null;
+    return {level,total:lockAttempts(countText?.match(/^(?:Попытки|Спроби): (\d+)$/)?.[1])};
+  }
+  function resultText(kind,used,total){
+    if(kind==='opened')return t('Замок открыт','Замок відкрито');
+    return (used>=total?t('Отмычка сломалась. Попытки закончились','Відмичка зламалася. Спроби закінчилися'):
+      t('Отмычка сломалась. Осталось попыток: ','Відмичка зламалася. Залишилося спроб: ')+(total-used));
+  }
+  function reportId(invite,used,kind){return 'lock_'+invite+'_'+used+'_'+kind;}
+  function readReport(key){
+    const m=/^lock_([\w-]{16,50})_(\d{1,2})_(opened|broken)$/.exec(key);
+    return m&&{invite:m[1],used:Number(m[2]),kind:m[3]};
+  }
+  let pending=[],sending=false,retryTimer;
+  function pendingKey(){return 'zg-lock-reports-v1:'+user;}
+  function storeReports(){try{localStorage.setItem(pendingKey(),JSON.stringify(pending));}catch(_){}}
+  async function flushReports(){
+    if(sending||!api)return;
+    const item=pending.find(r=>roles[r.sheetId]==='player');
+    if(!item)return;
+    const session=epoch;
+    sending=true;
+    let delay=1100;
+    try{
+      await api.call({action:'message',sheetId:item.sheetId,messageId:item.messageId,text:item.text});
+      if(epoch!==session)return;
+      const thread=threads[item.sheetId]||(threads[item.sheetId]={});
+      const messages=thread.messages||(thread.messages={});
+      messages[item.messageId]||={role:'player',senderUid:user,text:item.text,createdAt:Date.now()};
+      pending=pending.filter(r=>r.messageId!==item.messageId);
+      storeReports();
+      paint();
+    }catch(_){delay=3500;}
+    finally{if(epoch===session){sending=false;clearTimeout(retryTimer);if(pending.length)retryTimer=setTimeout(flushReports,delay);}}
+  }
+  function progress(id,invite){
+    const keys=entries(id).filter(([,m])=>m.role==='player').map(([key])=>key)
+      .concat(pending.filter(r=>r.sheetId===id).map(r=>r.messageId));
+    let used=0,opened=false;
+    for(const key of keys){const r=readReport(key);if(r?.invite===invite){used=Math.max(used,r.used);opened||=r.kind==='opened';}}
+    return {used,opened};
+  }
+  function lockAlert(id,text){
+    let stack=document.querySelector('.zg-lock-alerts');
+    if(!stack){stack=el('aside','zg-lock-alerts');stack.setAttribute('aria-live','polite');document.body.append(stack);}
+    const note=el('div','zg-lock-alert',name(id)+' · '+text);
+    stack.append(note);setTimeout(()=>note.remove(),7500);
+  }
+  function openLock(level,attempts,sheetId,inviteId) {
+    const total=lockAttempts(attempts);
+    const assigned=!!inviteId && roles[sheetId]==='player';
+    const state=assigned?progress(sheetId,inviteId):{used:0,opened:false};
+    if(state.opened||state.used>=total)return;
     if (lockDialog?.isConnected) return;
     const dialog = document.createElement('dialog');
     lockDialog = dialog;
@@ -20,16 +83,31 @@
     const close = button(t('Закрыть','Закрити'), () => dialog.close());
     const frame = document.createElement('iframe');
     frame.title = lockName();
-    frame.src = 'gm-lock-game.html?v=2&lang=' + t('ru','uk');
+    frame.src = 'gm-lock-game.html?v=5&lang=' + t('ru','uk') + '&difficulty=' + lockLevel(level)+'&attempts='+total+'&used='+state.used;
+    function receive(event){
+      if(event.source!==frame.contentWindow||!dialog.open)return;
+      if(event.origin!==location.origin && !(location.protocol==='file:' && event.origin==='null'))return;
+      const data=event.data;
+      if(data?.type!=='zg-lock-result'||!['opened','broken'].includes(data.kind)||state.opened||state.used>=total)return;
+      if(data.used!==state.used+(data.kind==='broken'?1:0))return;
+      state.used=data.used;state.opened=data.kind==='opened';
+      if(!assigned)return;
+      const messageId=reportId(inviteId,state.used,data.kind);
+      const text=resultText(data.kind,state.used,total);
+      pending.push({sheetId,messageId,text});
+      storeReports();paint();flushReports();
+    }
+    w.addEventListener('message',receive);
+    dialog.addEventListener('close',()=>w.removeEventListener('message',receive),{once:true});
     dialog.append(close, frame);
     dialog.addEventListener('close', () => { dialog.remove(); if(lockDialog === dialog) lockDialog = null; }, {once:true});
     document.body.append(dialog);
     dialog.showModal();
   }
   function canInviteLock(id) { return !!api && roles[id] === 'master'; }
-  function inviteLock(id) {
+  function inviteLock(id,level,attempts) {
     if (!canInviteLock(id)) return Promise.reject(new Error('access-denied'));
-    return api.call({action:'message', sheetId:id, messageId:w.crypto.randomUUID(), text:t(...lockInvites)});
+    return api.call({action:'message', sheetId:id, messageId:w.crypto.randomUUID(), text:t(...lockInvites) + ' · ' + t(...lockLevels[lockLevel(level)])+' · '+t('Попытки: ','Спроби: ')+lockAttempts(attempts)});
   }
   function ensure(){
     if(root)return;
@@ -70,9 +148,13 @@
     var log=root.querySelector('.zg-chat-log'),rows=entries(selected),nearBottom=log.scrollHeight-log.scrollTop-log.clientHeight<32;
     if(log.dataset.sheet!==selected){log.replaceChildren();log.dataset.sheet=selected;nearBottom=true;}
     var present=new Set(rows.map(function(p){return p[0];}));Array.from(log.children).forEach(function(n){if(!present.has(n.dataset.message))n.remove();});
-    rows.forEach(function(pair){if(Array.from(log.children).some(function(n){return n.dataset.message===pair[0];}))return;var msg=pair[1],node=el('article','zg-chat-message'+(msg.senderUid===user?' is-own':''));node.dataset.message=pair[0];if(msg.role==='master' && lockInvites.includes(msg.text)) {
-      node.append(button(lockName(),openLock,'zg-chat-lock-invite'));
-    } else node.append(el('p','',msg.text));var at=new Date(msg.createdAt).toLocaleTimeString(t('ru-RU','uk-UA'),{hour:'2-digit',minute:'2-digit'});node.append(el('small','', (msg.senderUid===user?t('Вы','Ви'):name(selected))+' · '+at));log.append(node);});
+    rows.forEach(function(pair){const existing=Array.from(log.children).find(n=>n.dataset.message===pair[0]);if(existing&&!existing.querySelector('.zg-chat-lock-invite'))return;var msg=pair[1],node=el('article','zg-chat-message'+(msg.senderUid===user?' is-own':''));node.dataset.message=pair[0];const lock=msg.role==='master' && invitation(msg.text); if(lock) {
+      const id=selected,invite=pair[0],state=progress(id,invite);
+      const finished=state.opened||state.used>=lock.total;
+      const title=finished?resultText(state.opened?'opened':'broken',state.used,lock.total):lockName()+' · '+t(...lockLevels[lock.level])+' · '+(lock.total-state.used)+' / '+lock.total;
+      const btn=button(title,()=>openLock(lock.level,lock.total,id,invite),'zg-chat-lock-invite');
+      btn.disabled=finished&&roles[id]==='player';node.append(btn);
+    } else node.append(el('p','',msg.text));var at=new Date(msg.createdAt).toLocaleTimeString(t('ru-RU','uk-UA'),{hour:'2-digit',minute:'2-digit'});node.append(el('small','', (msg.senderUid===user?t('Вы','Ви'):name(selected))+' · '+at));if(existing)existing.replaceWith(node);else log.append(node);});
     if(!rows.length)log.append(el('p','zg-chat-empty',t('Здесь можно написать короткое сообщение.','Тут можна написати коротке повідомлення.')));
     var d=drafts[selected]||{},input=root.querySelector('textarea');if(input.dataset.sheet!==selected){input.value=d.text||'';input.dataset.sheet=selected;root.querySelector('.zg-chat-error').textContent='';}input.disabled=!!d.sending;root.querySelector('.zg-chat-send').disabled=!!d.sending;root.querySelector('.zg-chat-send').textContent=d.sending?t('Отправка…','Надсилання…'):t('Отправить','Надіслати');
     if(nearBottom)log.scrollTop=log.scrollHeight;read();
@@ -95,15 +177,27 @@
     finally{if(e===epoch){d.sending=false;paint();}}
   }
   function open(id){if(!roles[id])return;selected=id;expanded=true;ensure();paint();}
-  function stop(){lockDialog?.close();epoch++;clearTimeout(launcherTimer);launcherUntil=0;stops.forEach(function(fn){fn();});stops=[];api=null;user='';roles={};threads={};drafts={};reading={};selected='';expanded=false;if(root)root.remove();root=null;}
+  function stop(){clearTimeout(retryTimer);sending=false;pending=[];document.querySelector('.zg-lock-alerts')?.remove();lockDialog?.close();epoch++;clearTimeout(launcherTimer);launcherUntil=0;stops.forEach(function(fn){fn();});stops=[];api=null;user='';roles={};threads={};drafts={};reading={};selected='';expanded=false;if(root)root.remove();root=null;}
   function start(client,uid,ids,names){
-    stop();api=client;user=uid;roles=Object.assign({},ids);resolveName=names;var e=epoch,notified={};selected=Object.keys(roles)[0]||'';if(!selected||!client.watchMessages)return;ensure();paint();
+    stop();api=client;user=uid;roles=Object.assign({},ids);resolveName=names;try{pending=JSON.parse(localStorage.getItem(pendingKey())||'[]');if(!Array.isArray(pending))pending=[];}catch(_){pending=[];}flushReports();var e=epoch,notified={},seenReports=new Set();selected=Object.keys(roles)[0]||'';if(!selected||!client.watchMessages)return;ensure();paint();
     Object.keys(roles).forEach(function(id){stops.push(client.watchMessages(id,function(thread){
-      if(e!==epoch)return;threads[id]=thread||{};var incoming=entries(id).filter(function(p){return p[1].senderUid!==user;}).pop(),last=incoming&&incoming[0];
+      if(e!==epoch)return;const initial=!Object.hasOwn(threads,id);threads[id]=thread||{};
+      if(roles[id]==='master'){
+        for(const [key,msg] of entries(id)){
+          const report=readReport(key);
+          if(!report||msg.role!=='player'||seenReports.has(key))continue;
+          seenReports.add(key);
+          const source=thread.messages[report.invite];
+          const lock=source?.role==='master'&&invitation(source.text);
+          if(lock && (!initial || (msg.createdAt>(thread.read?.[user]||0)&&Date.now()-msg.createdAt<15000)))
+            lockAlert(id,resultText(report.kind,report.used,lock.total));
+        }
+      }
+      var incoming=entries(id).filter(function(p){return p[1].senderUid!==user;}).pop(),last=incoming&&incoming[0];
       if(last&&last!==notified[id]&&unread(id)){signalMessage();if(!expanded){selected=id;if(roles[id]==='player')expanded=true;}}
       notified[id]=last;paint();
     },function(){if(e!==epoch)return;if(root&&selected===id)root.querySelector('.zg-chat-error').textContent=t('Переписка временно недоступна.','Листування тимчасово недоступне.');}));});
   }
   document.addEventListener('zargota:localechange',paint);document.addEventListener('visibilitychange',read);w.addEventListener('resize',viewport);if(w.visualViewport){w.visualViewport.addEventListener('resize',viewport);w.visualViewport.addEventListener('scroll',viewport);}
-  w.ZargotaPlayerMessages={start:start,stop:stop,open:open,openLock,inviteLock,canInviteLock};
+  w.ZargotaPlayerMessages={start:start,stop:stop,open:open,openLock,inviteLock,canInviteLock,lockLevels,lockLevel,lockAttempts};
 })(window);
