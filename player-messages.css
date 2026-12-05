@@ -32,7 +32,8 @@
 .zg-lock-exit button{min-height:44px;padding:6px 14px;margin:0 3px;border:1px solid #66543d;border-radius:5px;background:#231d16;color:inherit;font:inherit}
 
 .zg-lock-dialog>button{position:absolute;z-index:1;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#d9cbb488;text-shadow:0 1px 4px #000;font:22px/1 Georgia,serif;cursor:pointer}
-.zg-lock-dialog>iframe{display:block;width:100%;height:100%;border:0}
+.zg-lock-scene{display:grid;place-items:stretch;width:100%;height:100%;outline:none}
+.zg-lock-scene>button{align-self:center;justify-self:center;min-height:44px;color:#edd8ad;background:#21190f;border:1px solid #a0814a;border-radius:6px;padding:8px 16px}
 
 .zg-lock-alerts{position:fixed;z-index:1000100;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));max-width:min(360px,90vw);pointer-events:none}
 .zg-lock-alert{--accent:#e2b463;--wash:#332719;display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:11px 16px 12px 12px;border:1px solid var(--accent);border-left-width:3px;border-radius:6px;background:linear-gradient(105deg,var(--wash),#191612 80%);color:#f2e4ca;font:16px/1.35 Georgia,serif;box-shadow:0 4px 18px #0008}

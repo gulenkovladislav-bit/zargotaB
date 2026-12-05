@@ -81,6 +81,20 @@
     stack.append(note);setTimeout(()=>note.remove(),7500);
   }
   let incomingLocks=[],handledLocks=new Set();
+  let lockScript;
+  function loadLockGame(){
+    if(w.ZargotaLockGame)return Promise.resolve(w.ZargotaLockGame);
+    if(!lockScript){
+      lockScript=new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='gm-lock-game.js?v=8';
+        script.onload=()=>resolve(w.ZargotaLockGame);
+        script.onerror=()=>{script.remove();lockScript=null;reject(new Error('lock-load'));};
+        document.head.append(script);
+      });
+    }
+    return lockScript;
+  }
   function rememberClosed(sheetId,inviteId){
     handledLocks.add(sheetId+'/'+inviteId);
     try{localStorage.setItem('zg-closed-locks:'+user,JSON.stringify(Array.from(handledLocks).slice(-250)));}catch(_){}
@@ -109,7 +123,7 @@
     exitPrompt.className='zg-lock-exit';
     const question=el('p','',t('Выйти из замка?','Вийти із замка?'));
     question.id='zg-lock-exit-title';exitPrompt.setAttribute('aria-labelledby',question.id);
-    const stay=button(t('Продолжить','Продовжити'),()=>{exitPrompt.close();frame.focus();});
+    const stay=button(t('Продолжить','Продовжити'),()=>{exitPrompt.close();scene.focus({preventScroll:true});});
     const leave=button(t('Выйти','Вийти'),()=>{exitPrompt.close();dialog.close();});
     exitPrompt.append(question,stay,leave);
     function askExit(){if(!finishTimer&&!exitPrompt.open){exitPrompt.showModal();stay.focus();}}
@@ -117,26 +131,22 @@
     const close = button('×', askExit);
     close.setAttribute('aria-label',t('Закрыть замок','Закрити замок'));
     const session=epoch;
-    const frame = document.createElement('iframe');
-    frame.title = lockName();
-    frame.allow='autoplay';
-    frame.src = 'gm-lock-game.html?v=7&lang=' + t('ru','uk') + '&difficulty=' + lockLevel(level)+'&attempts='+total+'&used='+state.used;
-    let finishTimer=0;
+    const scene=el('div','zg-lock-scene');
+    scene.tabIndex=-1;
+    scene.dataset.zgSound='custom';
+    const params=new URLSearchParams({lang:t('ru','uk'),difficulty:lockLevel(level),attempts:total,used:state.used});
+    let finishTimer=0,dispose;
     function finish(opened){
       if(exitPrompt.open)exitPrompt.close();
       close.disabled=true;
-      // Leave the frame alive while the latch sounds and the door lifts.
+      // Return to the sheet as soon as the door has lifted.
       finishTimer=setTimeout(()=>{
         dialog.classList.add('is-leaving');
         finishTimer=setTimeout(()=>dialog.close(),220);
       },opened?1480:800);
     }
-    function receive(event){
-      if(event.source!==frame.contentWindow||!dialog.open)return;
-      if(event.origin!==location.origin && !(location.protocol==='file:' && event.origin==='null'))return;
-      const data=event.data;
-      if(data?.type==='zg-lock-close'){askExit();return;}
-      if(data?.type!=='zg-lock-result'||!['opened','broken'].includes(data.kind)||state.opened||state.used>=total)return;
+    function receive(data){
+      if(!dialog.open||!['opened','broken'].includes(data.kind)||state.opened||state.used>=total)return;
       if(data.used!==state.used+(data.kind==='broken'?1:0))return;
       state.used=data.used;state.opened=data.kind==='opened';
       if(state.opened||state.used===total)finish(state.opened);
@@ -146,15 +156,23 @@
       pending.push({sheetId,messageId,text});
       storeReports();paint();flushReports();
     }
-    w.addEventListener('message',receive);
-    dialog.addEventListener('close',()=>w.removeEventListener('message',receive),{once:true});
-    dialog.append(close,frame,exitPrompt);
-    dialog.addEventListener('close', () => { clearTimeout(finishTimer);dialog.remove(); if(lockDialog === dialog) lockDialog = null;
+    dialog.append(close,scene,exitPrompt);
+    dialog.addEventListener('close', () => { clearTimeout(finishTimer);dispose?.();dialog.remove(); if(lockDialog === dialog) lockDialog = null;
       if(epoch===session&&assigned)rememberClosed(sheetId,inviteId);
       presentNextLock(); }, {once:true});
     document.body.append(dialog);
     dialog.showModal();
-    frame.focus({preventScroll:true});
+    scene.focus({preventScroll:true});
+    function mountScene(){
+      loadLockGame().then(game=>{
+        if(dialog.open)dispose=game.mount(scene,params,receive);
+      }).catch(()=>{
+        if(!dialog.open)return;
+        const retry=button(t('Загрузить замок ещё раз','Завантажити замок ще раз'),()=>{retry.remove();mountScene();});
+        scene.append(retry);
+      });
+    }
+    mountScene();
   }
   function canInviteLock(id) { return !!api && roles[id] === 'master'; }
   function inviteLock(id,level,attempts) {
