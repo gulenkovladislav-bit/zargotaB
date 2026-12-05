@@ -87,7 +87,7 @@
     if(!lockScript){
       lockScript=new Promise((resolve,reject)=>{
         const script=document.createElement('script');
-        script.src='gm-lock-game.js?v=8';
+        script.src='gm-lock-game.js?v=9';
         script.onload=()=>resolve(w.ZargotaLockGame);
         script.onerror=()=>{script.remove();lockScript=null;reject(new Error('lock-load'));};
         document.head.append(script);
