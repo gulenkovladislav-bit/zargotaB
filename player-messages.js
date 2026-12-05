@@ -67,10 +67,17 @@
     for(const key of keys){const r=readReport(key);if(r?.invite===invite){used=Math.max(used,r.used);opened||=r.kind==='opened';}}
     return {used,opened};
   }
-  function lockAlert(id,text){
+  function lockAlert(id,report,total){
     let stack=document.querySelector('.zg-lock-alerts');
     if(!stack){stack=el('aside','zg-lock-alerts');stack.setAttribute('aria-live','polite');document.body.append(stack);}
-    const note=el('div','zg-lock-alert',name(id)+' · '+text);
+    const outcome=report.kind==='opened'?'opened':report.used>=total?'failed':'broken';
+    const note=el('div','zg-lock-alert');
+    note.dataset.outcome=outcome;
+    const mark=el('span','zg-lock-mark',{opened:'✓',failed:'×',broken:'!'}[outcome]);
+    mark.setAttribute('aria-hidden','true');
+    const details=el('div','zg-lock-notice-text');
+    details.append(el('small','',name(id)),el('strong','',resultText(report.kind,report.used,total)));
+    note.append(mark,details);
     stack.append(note);setTimeout(()=>note.remove(),7500);
   }
   let incomingLocks=[],handledLocks=new Set();
@@ -105,14 +112,25 @@
     const stay=button(t('Продолжить','Продовжити'),()=>{exitPrompt.close();frame.focus();});
     const leave=button(t('Выйти','Вийти'),()=>{exitPrompt.close();dialog.close();});
     exitPrompt.append(question,stay,leave);
-    function askExit(){if(!exitPrompt.open){exitPrompt.showModal();stay.focus();}}
+    function askExit(){if(!finishTimer&&!exitPrompt.open){exitPrompt.showModal();stay.focus();}}
     dialog.addEventListener('cancel',event=>{if(event.target===dialog){event.preventDefault();askExit();}});
     const close = button('×', askExit);
     close.setAttribute('aria-label',t('Закрыть замок','Закрити замок'));
     const session=epoch;
     const frame = document.createElement('iframe');
     frame.title = lockName();
-    frame.src = 'gm-lock-game.html?v=6&lang=' + t('ru','uk') + '&difficulty=' + lockLevel(level)+'&attempts='+total+'&used='+state.used;
+    frame.allow='autoplay';
+    frame.src = 'gm-lock-game.html?v=7&lang=' + t('ru','uk') + '&difficulty=' + lockLevel(level)+'&attempts='+total+'&used='+state.used;
+    let finishTimer=0;
+    function finish(opened){
+      if(exitPrompt.open)exitPrompt.close();
+      close.disabled=true;
+      // Leave the frame alive while the latch sounds and the door lifts.
+      finishTimer=setTimeout(()=>{
+        dialog.classList.add('is-leaving');
+        finishTimer=setTimeout(()=>dialog.close(),220);
+      },opened?1480:800);
+    }
     function receive(event){
       if(event.source!==frame.contentWindow||!dialog.open)return;
       if(event.origin!==location.origin && !(location.protocol==='file:' && event.origin==='null'))return;
@@ -121,6 +139,7 @@
       if(data?.type!=='zg-lock-result'||!['opened','broken'].includes(data.kind)||state.opened||state.used>=total)return;
       if(data.used!==state.used+(data.kind==='broken'?1:0))return;
       state.used=data.used;state.opened=data.kind==='opened';
+      if(state.opened||state.used===total)finish(state.opened);
       if(!assigned)return;
       const messageId=reportId(inviteId,state.used,data.kind);
       const text=resultText(data.kind,state.used,total);
@@ -130,7 +149,7 @@
     w.addEventListener('message',receive);
     dialog.addEventListener('close',()=>w.removeEventListener('message',receive),{once:true});
     dialog.append(close,frame,exitPrompt);
-    dialog.addEventListener('close', () => { dialog.remove(); if(lockDialog === dialog) lockDialog = null;
+    dialog.addEventListener('close', () => { clearTimeout(finishTimer);dialog.remove(); if(lockDialog === dialog) lockDialog = null;
       if(epoch===session&&assigned)rememberClosed(sheetId,inviteId);
       presentNextLock(); }, {once:true});
     document.body.append(dialog);
@@ -220,7 +239,7 @@
           const source=thread.messages[report.invite];
           const lock=source?.role==='master'&&invitation(source.text);
           if(lock && (!initial || (msg.createdAt>(thread.read?.[user]||0)&&Date.now()-msg.createdAt<15000)))
-            lockAlert(id,resultText(report.kind,report.used,lock.total));
+            lockAlert(id,report,lock.total);
         }
       }
       if(roles[id]==='player'){

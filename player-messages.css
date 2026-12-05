@@ -22,6 +22,8 @@
 .zg-lock-dialog::backdrop{background:#080707;animation:zg-lock-arrive .48s ease both}
 .zg-lock-dialog[open]{animation:zg-lock-arrive .48s ease both}
 @keyframes zg-lock-arrive{from{opacity:0}to{opacity:1}}
+.zg-lock-dialog.is-leaving[open],.zg-lock-dialog.is-leaving::backdrop{animation:zg-lock-leave .2s ease-out both;pointer-events:none}
+@keyframes zg-lock-leave{to{opacity:0}}
 @media(prefers-reduced-motion:reduce){.zg-lock-dialog[open],.zg-lock-dialog::backdrop{animation:none}}
 .zg-lock-dialog>button:focus-visible,.zg-lock-dialog>button:hover{color:#f5e5c8}
 .zg-lock-exit{padding:20px 24px;border:1px solid #6a5841;border-radius:8px;background:#181410;color:#e9dcc7;text-align:center;font:17px Georgia,serif}
@@ -33,4 +35,11 @@
 .zg-lock-dialog>iframe{display:block;width:100%;height:100%;border:0}
 
 .zg-lock-alerts{position:fixed;z-index:1000100;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));max-width:min(360px,90vw);pointer-events:none}
-.zg-lock-alert{margin-bottom:6px;padding:12px 16px;border:1px solid #a0814a;border-radius:8px;background:#21190f;color:#edd8ad;font:16px/1.4 Georgia,serif;box-shadow:0 4px 18px #0008}
+.zg-lock-alert{--accent:#e2b463;--wash:#332719;display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:11px 16px 12px 12px;border:1px solid var(--accent);border-left-width:3px;border-radius:6px;background:linear-gradient(105deg,var(--wash),#191612 80%);color:#f2e4ca;font:16px/1.35 Georgia,serif;box-shadow:0 4px 18px #0008}
+.zg-lock-alert[data-outcome="opened"]{--accent:#a5c892;--wash:#273329}
+.zg-lock-alert[data-outcome="failed"]{--accent:#e69b8c;--wash:#3e2623}
+.zg-lock-mark{flex:none;display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--accent);border-radius:50%;color:var(--accent);font:600 18px/1 system-ui}
+.zg-lock-notice-text{display:grid;gap:2px}
+.zg-lock-notice-text small{color:var(--accent);font-size:14px}
+.zg-lock-notice-text strong{font-weight:600}
+@media(prefers-reduced-motion:reduce){.zg-lock-dialog.is-leaving[open],.zg-lock-dialog.is-leaving::backdrop{animation:none}}
