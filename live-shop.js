@@ -147,12 +147,30 @@
     function update(){apply.textContent=t('Добавить','Додати')+' · '+selected.size;apply.disabled=!selected.size;}
     search.addEventListener('input',draw);body.append(search,list,apply);draw();
   }
+  function openStorefront(id){
+    if(openPlayer(id))return;
+    const identity=pc()?.tableIdentity();
+    modal(t('Лавка','Крамниця'),{kind:'guide',uid:identity?.uid});
+    body.append(el('p',identity?.role==='admin'
+      ?t('На карте открой торговую точку, нажми «Открыть игроку лавку» и выбери героя.','На мапі відкрий торгову точку, натисни «Відкрити гравцеві крамницю» й вибери героя.')
+      :t('Для покупки войди по коду игрока и открой его инвентарь. Код выдаёт мастер.','Для покупки увійди за кодом гравця й відкрий його інвентар. Код видає майстер.')));
+  }
   function openPlayer(id){
-    const s=pc()?.shopState(id);if(s?.role!=='player'||!s.visit)return false;
-    modal(label(s.visit),{kind:'player',id,uid:s.uid,sheet:s.sheetId});drawPlayer(s);return true;
+    const s=pc()?.shopState(id);
+    if(s?.role!=='player'&&pc()?.tableIdentity().role!=='player')return false;
+    modal(t('Лавка','Крамниця'),{kind:'player',id,uid:pc().tableIdentity().uid,sheet:s?.sheetId});
+    drawPlayer(s);
+    return true;
   }
   function drawPlayer(s){
-    const v=s.visit,order=s.request,key=[s.uid,s.sheetId,v.id].join('/');
+    const v=s?.visit;
+    dialog.querySelector('h2').textContent=v?label(v):t('Лавка','Крамниця');
+    dialog.setAttribute('aria-label',dialog.querySelector('h2').textContent);
+    if(!v){
+      body.replaceChildren(el('p',s?t('Лавка пока закрыта. Попроси мастера открыть тебе лавку на карте.','Крамницю поки зачинено. Попроси майстра відкрити тобі крамницю на мапі.'):t('Ожидаем подключения листа игрока.','Очікуємо на підключення аркуша гравця.')));
+      status.textContent='';screen.visit=undefined;return;
+    }
+    const order=s.request,key=[s.uid,s.sheetId,v.id].join('/');
     let cart=drafts.get(key);if(!cart){cart=new Map();drafts.set(key,cart);}
     screen.visit=v.id;screen.request=order?.id;screen.result=v.result?.id;
     body.replaceChildren();status.textContent='';
@@ -222,11 +240,15 @@
   function sync(){
     frame=0;const id=pc()?.tableIdentity();if(!id)return;
     const table=id.role==='admin'&&document.body.classList.contains('zg-irl-table-view');
-    if(screen && (id.uid!==screen.uid || (screen.kind!=='player'&&!table)))dialog.close();
+    if(screen && (id.uid!==screen.uid || (screen.kind!=='player'&&screen.kind!=='guide'&&!table)))dialog.close();
     if(screen?.kind==='player'||screen?.kind==='review'){
       const s=pc().shopState(screen.id);
-      if(!s?.visit||s.sheetId!==screen.sheet||s.uid!==screen.uid)dialog.close();
-      else if(!busy && screen.kind==='player' && (screen.visit!==s.visit.id||screen.request!==s.request?.id||screen.result!==s.visit.result?.id))drawPlayer(s);
+      if(screen.kind==='player'){
+        if(id.role!=='player'||(screen.sheet&&s?.sheetId&&s.sheetId!==screen.sheet))dialog.close();
+        else if(!busy&&(s?.sheetId!==screen.sheet||screen.visit!==s?.visit?.id||screen.request!==s?.request?.id||screen.result!==s?.visit?.result?.id)){
+          screen.sheet=s?.sheetId;drawPlayer(s);
+        }
+      }else if(!s?.visit||s.sheetId!==screen.sheet||s.uid!==screen.uid)dialog.close();
       else if(!busy && screen.kind==='review'&&s.request?.id!==screen.request)dialog.close();
     }
     const pending=table?pc().tableHeroes().filter(h=>h.character.pendingShop):[];
@@ -241,6 +263,6 @@
     if(badge.textContent!==caption)badge.textContent=caption;
   }
   function refresh(){if(!frame)frame=requestAnimationFrame(sync);}
-  w.ZargotaLiveShop={invite,pickStock,openPlayer,refresh};
+  w.ZargotaLiveShop={invite,pickStock,openPlayer,openStorefront,refresh};
   document.addEventListener('zargota:localechange',refresh);
 })(window);

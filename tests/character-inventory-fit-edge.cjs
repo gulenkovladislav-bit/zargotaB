@@ -5,6 +5,10 @@ const paint=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestA
 const output='/private/tmp/zg-fit-inventory';fs.mkdirSync(output,{recursive:true});
 for(const locale of ['ru','uk'])for(const [width,height] of [[320,568],[390,694],[390,700],[390,780]])for(const count of [8,12,17]){
 await p.setViewportSize({width,height});await p.evaluate(({count,locale})=>{ZargotaI18n.setLocale(locale);let c=characters.find(c=>c.id===1776626039651);c.inventoryItems=Array.from({length:count},(_,i)=>({...__paginationItems[i%__paginationItems.length],itemId:'page-check-'+i}));ZargotaMobileInventory.refresh(c.id);},{count,locale});await paint();
+const shopButton=p.locator('.zgmi-footer [data-zgmi=storefront]');
+const shopBox=await shopButton.boundingBox(), navBox=await p.locator('.zgmo-nav').boundingBox();
+assert.ok(shopBox.y+shopBox.height<=navBox.y+1,'the shop button must fit above the fixed character tabs');
+await shopButton.tap({trial:true});
 let prev=p.locator('.zgmi-footer [data-zgmi=prev]');while(await prev.isEnabled()){await prev.tap();await paint();}
 const before=await p.evaluate(()=>JSON.stringify(characters.find(c=>c.id===1776626039651).inventoryItems));let seen=[],sizes=[];
 for(let page=0;page<10;page++){await paint();const geometry=await p.locator('.zgmi-grid').evaluate(el=>({overflow:el.scrollHeight-el.clientHeight,height:el.clientHeight,rows:[...el.children].map(x=>[x.innerText,x.getBoundingClientRect().height]),keys:[...el.querySelectorAll('[data-zgmi=item]')].map(x=>x.dataset.key)}));assert.ok(geometry.overflow<=1,JSON.stringify({width,height,count,geometry}));seen.push(...geometry.keys);sizes.push(geometry.keys.length);if(count===12&&width===390&&height===694)await p.screenshot({path:output+'/'+locale+'-page-'+(page+1)+'.png',animations:'disabled'});if(!await p.locator('[data-zgmi=next]').isEnabled())break;await p.locator('[data-zgmi=next]').tap();}

@@ -13,7 +13,10 @@
 #zgml-dialog[data-hidden-paths] .zgml-vision-photo{filter:grayscale(1) blur(2px) brightness(.8)!important}
 #zgml-dialog[data-hidden-paths] .zgp-focus{position:absolute;inset:0;z-index:8;display:grid;grid-template-rows:minmax(0,1fr) 52px auto 22px;gap:6px;padding:0 16px 12px;min-height:0;overflow:hidden;background:none;isolation:auto}
 #zgml-dialog[data-hidden-paths] .zgp-focus[hidden]{display:none!important}
-#zgml-dialog[data-hidden-paths] .zgp-portal{position:relative;min-height:0!important;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;cursor:zoom-out;outline-offset:-10px}
+#zgml-dialog[data-hidden-paths] .zgp-portal{position:relative;min-height:0!important;width:100%;height:100%;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible;cursor:zoom-out}
+/* The arrow marks focus for the full-size zoom-out button, including modal focus restoration. */
+#zgml-dialog[data-hidden-paths] .zgp-portal:focus-visible{outline:none}
+#zgml-dialog[data-hidden-paths] .zgp-portal:focus-visible + .zgp-back{color:#f1cf81!important;text-shadow:0 0 6px #c79e5b}
 #zgml-dialog[data-hidden-paths] .zgp-back{position:absolute;top:7px;left:9px;width:44px!important;height:44px!important;min-height:44px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#aaa!important;font:30px Georgia!important;padding:0!important;z-index:2}
 #zgml-dialog[data-hidden-paths] .zgp-concealed{align-self:center;height:52px;overflow:hidden;text-align:center;filter:blur(7px);opacity:.38;user-select:none;pointer-events:auto;cursor:zoom-out;-webkit-user-select:none}
 #zgml-dialog[data-hidden-paths] .zgp-path-title{font:22px/1.2 Georgia;color:#c4c3bd;margin:0 0 5px;white-space:nowrap}

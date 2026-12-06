@@ -44,7 +44,8 @@
   dialog.querySelector('h2').textContent=text(localized(r,'name'));
   dialog.querySelector('.gia-description').textContent=text(localized(r,'description'));
   dialog.querySelector('.gia-quantity').textContent='× '+r.qty;
-  var img=dialog.querySelector('img'),src=r.image||w.ZargotaItemIcons?.pathFor(r)||'',valid=/^(https?:\/\/|images\/|assets\/|data:image\/)/i.test(src);
+  var icons=w.ZargotaItemIcons,original=r.image||icons?.pathFor(r)||'';
+  var img=dialog.querySelector('img'),src=icons?.imageSources?.(original,r.imageThumb,r).full||original,valid=/^(https?:\/\/|images\/|assets\/|data:image\/)/i.test(src);
   img.hidden=!valid;dialog.querySelector('.gia-art span').hidden=valid;
   if(valid&&img.getAttribute('src')!==src){img.src=src;img.onerror=function(){img.hidden=true;if(dialog)dialog.querySelector('.gia-art span').hidden=false;};}
   dialog.querySelector('.gia-count').textContent=(index+1)+' / '+items.length;

@@ -349,7 +349,7 @@
     var model=w.ZargotaItemDetailContent,locale=w.ZargotaI18n?.getLocale()||'ru',item=model.resolve(def,[],null);
     function localized(field){return String(locale==='uk'&&item[field+'Uk']?item[field+'Uk']:item[field]||'');}
     function section(heading,value){if(!value)return;var block=document.createElement('section'),h=document.createElement('h3'),p=document.createElement('p');h.textContent=heading;p.innerHTML=w.ZargotaSpellDetailContent?.highlightPersonal(value)||esc(value);block.append(h,p);popup.appendChild(block);}
-    var art=document.createElement('div');art.className='gmt-detail-art';art.innerHTML=api().glyph(Object.assign({},def,{imageThumb:def.image||def.imageThumb}));popup.insertBefore(art,title);
+    var art=document.createElement('div');art.className='gmt-detail-art';art.innerHTML=api().glyph(def,true);popup.insertBefore(art,title);
     var meta=document.createElement('p');meta.className='gmt-detail-kind';meta.textContent=model.kind(item,locale);popup.appendChild(meta);
     var stats=model.stats(item,locale);if(stats.length){var chips=document.createElement('div');chips.className='gmt-detail-stats';chips.innerHTML=stats.map(function(value){return '<span>'+(w.ZargotaSpellDetailContent?.highlightPersonal(value)||esc(value))+'</span>';}).join('');popup.appendChild(chips);}
     section(t('Свойства','Властивості'),localized('effectText'));

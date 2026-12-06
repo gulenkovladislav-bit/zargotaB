@@ -33,6 +33,305 @@
   var byKey = Object.create(null);
   catalog.forEach(function (entry) { byKey[entry.key] = entry; });
 
+  // Saved inventory snapshots and shared links can contain any of these asset paths.
+  var paintedPaths = new Map();
+  var itemPaintings = new Map();
+  var appBase = global.document && /^https?:/.test(global.document.baseURI) ? new URL('.', global.document.baseURI) : null;
+  function registerPainting(name, aliases) {
+    var folder = BASE + 'campaign-oil-v1/';
+    var art = {full:folder + name + '.webp', thumb:folder + 'thumbs/' + name + '.webp'};
+    [art.full, art.thumb].concat(aliases).forEach(function (path) { paintedPaths.set(path, art); });
+  }
+  [
+    ['esteros-animal-grimoire', 'grimoire'],
+    ['esteros-coin-sack', 'coin-pouch'],
+    ['esteros-dead-white-squirrels', 'squirrels'],
+    ['esteros-large-potatoes', 'large-potato'],
+    ['esteros-rat-teeth-claws', 'rat-remains'],
+    ['esteros-staff-fragment', 'staff-fragment'],
+    ['esteros-swamp-mushrooms', 'mushrooms'],
+    ['esteros-torn-clothes', 'rags'],
+    ['evan-bread-pendant', 'bread-pendant'],
+    ['evan-charred-robe', 'robe'],
+    ['evan-hardened-baguette', 'baguette'],
+    ['evan-pilgrim-sack', 'pilgrim-sack'],
+    ['linyin-charred-clue-page', 'charred-page'],
+    ['linyin-disappointment-tea-flask', 'tea-flask'],
+    ['linyin-human-phrases-book', 'phrasebook'],
+    ['linyin-mysterious-metal-box', 'locked-box'],
+    ['linyin-tel-moss-flower', 'tel-moss']
+  ].forEach(function (row) {
+    registerPainting(row[1], [BASE + 'hero-' + row[0] + '.png', 'images/character-items/' + row[0] + '.png']);
+  });
+  [
+    ['esteros-crab-claw', 'crab-claw'],
+    ['evan-gloves', 'tanned-gloves'],
+    ['linin-library-robe', 'library-mantle'],
+    ['linin-lying-quill', 'lie-quill'],
+    ['melissa-dishes', 'dishes'],
+    ['melissa-hive', 'hive'],
+    ['melissa-honey', 'honey'],
+    ['melissa-mortar', 'mortar'],
+    ['melissa-pollen', 'pollen'],
+    ['melissa-seeds', 'seeds'],
+    ['melissa-shovel', 'shovel'],
+    ['vrotik-berry', 'berry'],
+    ['vrotik-cloak', 'travel-cloak'],
+    ['vrotik-coin', 'strange-coin'],
+    ['vrotik-dagger', 'broken-dirk'],
+    ['vrotik-queens-eye', 'queens-eye'],
+    ['vrotik-raw-meat', 'squirrel-meat'],
+    ['vrotik-rest', 'rest-pack'],
+    ['vrotik-roast', 'roast'],
+    ['vrotik-sack', 'travel-sack']
+  ].forEach(function (row) {
+    registerPainting(row[1], ['images/items/personal/' + row[0] + '.jpg']);
+  });
+  [
+    'sword', 'bow', 'shield', 'armor', 'helmet', 'boots',
+    'gloves', 'ring', 'amulet', 'gemstone', 'spellbook', 'scroll',
+    'key', 'coin-pouch', 'toolkit', 'lantern', 'rope', 'rations',
+    'potion'
+  ].forEach(function (key) {
+    registerPainting('inventory-' + key, [BASE + key + '.png']);
+  });
+  registerPainting('axe', [BASE + 'axe.png']);
+  registerPainting('traveler-backpack', [BASE + 'backpack.png']);
+  registerPainting('guard-spear', [BASE + 'spear.png', 'images/shop/road-guard-spear.png', 'images/shop/thumbs/road-guard-spear.jpg']);
+  registerPainting('waterskin', [BASE + 'waterskin.png', 'images/shop/leather-waterskin.png', 'images/shop/thumbs/leather-waterskin.jpg']);
+
+  var shopIconAliases = {
+    'stormproof-tinderbox': 'tinderbox',
+    'weatherproof-map-case': 'map-case',
+    'food-smoked-tide-pack': 'meal-pack',
+    'delayed-step-crystal': 'magic-crystal',
+    'minor-ward-candle': 'candle',
+    'mirror-sand-vial': 'vial',
+    'focus-wand-01': 'wand',
+    'focus-bracer-closed-circle': 'bracer',
+    'resin-bandage': 'bandage',
+    'bitter-beast-herbs': 'herbs',
+    'faceless-mask': 'mask',
+    'road-mentor-staff': 'staff',
+    'lore-goods-10': 'instrument',
+    'lore-goods-11': 'drum',
+    'lore-goods-12': 'flute',
+    'lore-goods-13': 'crowbar',
+    'lore-goods-14': 'hook',
+    'lore-goods-20': 'bolas',
+    'swamp-tracker-cloak': 'cloak',
+    'packbreaker-whistle': 'whistle',
+    'watch-smith-hammer': 'hammer',
+    'mine-guard-war-pick': 'pickaxe',
+    'ammunition-arrow-01': 'arrows',
+    'seven-knot-binding-chain': 'chain',
+    'peacekeeper-weighted-net': 'net',
+    'red-thread-weapon-oil': 'weapon-oil',
+    'scalecracker-clay-bomb': 'bomb',
+    'poison-06': 'material-pouch',
+    'wanderer-dagger': 'dagger',
+    'heavy-crossbow': 'crossbow'
+  };
+  [
+    'trail-ridge-tent', 'caravan-party-tent', 'waxed-rain-tarp',
+    'wool-travel-bedroll', 'iron-expedition-canteen', 'charcoal-water-filter',
+    'ceramic-camp-water-jug', 'iron-camp-cooking-pot', 'folding-camp-stove',
+    'tin-mess-kit', 'stormproof-tinderbox', 'shuttered-camp-lantern',
+    'hemp-rope-coil', 'folding-field-shovel', 'compact-camp-hatchet',
+    'travel-repair-roll', 'weatherproof-map-case', 'wooden-pack-frame',
+    'insect-smoke-coils', 'barley-small-beer', 'smoked-dark-ale',
+    'orchard-apple-cider', 'heather-mead', 'moreles-red-wine',
+    'upperland-white-wine', 'spiced-plum-wine', 'salt-coast-rum',
+    'guild-grain-spirit', 'juniper-bitter-spirit', 'miner-pepper-tincture',
+    'apothecary-blue-absinthe', 'food-moreles-eel', 'food-lighthouse-stew',
+    'food-smoked-tide-pack', 'food-village-mystery-stew', 'food-onion-road-cakes',
+    'food-third-song-pie', 'food-travelling-troupe-ration', 'food-honeyed-singer-pears',
+    'lore-goods-01',
+    'delayed-step-crystal', 'watcher-glass-eye', 'levitation-seed',
+    'true-contour-ash', 'minor-ward-candle', 'second-voice-coin',
+    'slow-fall-drop', 'ether-glue-vial', 'paper-scout-moth',
+    'spell-siphon-sponge', 'emberglass-node', 'moon-salt-cluster',
+    'ether-silk-spool', 'basilisk-shed-scale', 'deadwood-heart-shard',
+    'storm-copper-filament', 'mirror-sand-vial', 'dream-resin-lump',
+    'grave-silver-filings', 'living-rune-clay', 'remedy-mint-stomach-salt',
+    'remedy-clear-bell-drops', 'remedy-ginger-lift', 'remedy-free-shore-balm',
+    'remedy-three-knot-bandage', 'remedy-quiet-pain-extract', 'remedy-silver-seam-salve',
+    'remedy-steady-voice-tincture', 'mobility-01', 'mobility-02',
+    'mobility-03', 'mobility-04', 'mobility-05',
+    'mobility-06', 'mobility-07', 'mobility-08',
+    'mobility-09', 'mobility-10', 'mobility-11',
+    'mobility-12',
+    'border-watch-leather-coat', 'marsh-trapper-leather-armor', 'mounted-scout-leather-cuirass',
+    'caravan-guard-studded-vest', 'river-patrol-studded-coat', 'city-catcher-studded-jack',
+    'militia-chain-shirt', 'road-company-chainmail', 'harbor-watch-chain-hauberk',
+    'scout-short-chain-shirt', 'stablehand-outfit', 'guild-scribe-outfit-v2',
+    'shield-01', 'shield-02', 'shield-03',
+    'shield-04', 'shield-05', 'cuirass-01',
+    'cuirass-02', 'cuirass-03', 'cuirass-04',
+    'ring-01', 'ring-02', 'ring-03',
+    'ring-04', 'ring-05', 'amulet-06',
+    'amulet-07', 'amulet-08', 'amulet-09',
+    'amulet-10', 'charm-11', 'charm-12',
+    'charm-13', 'charm-14', 'charm-15',
+    'spell-form-ring-directed', 'spell-form-bracers-concentration', 'spell-form-gloves-touch',
+    'spell-form-amulet-area',
+    'artifact-02', 'artifact-05', 'artifact-06',
+    'prosthesis-01', 'prosthesis-02', 'prosthesis-03',
+    'prosthesis-04', 'prosthesis-05', 'prosthesis-06',
+    'prosthesis-07', 'transport-horse-01', 'transport-horse-02',
+    'transport-horse-03', 'transport-horse-04', 'transport-wagon-01',
+    'transport-wagon-02', 'transport-wagon-03', 'transport-wagon-04',
+    'transport-stagecoach-seven-bells', 'transport-stagecoach-red-knot', 'transport-stagecoach-deaf-run',
+    'transport-carriage-quiet-lantern', 'transport-carriage-soft-axle', 'transport-carriage-four-seals',
+    'transport-cart-stone-vein', 'transport-cart-wide-rut', 'transport-cart-folding-wall',
+    'transport-boat-01', 'transport-boat-02', 'transport-boat-03',
+    'transport-boat-04', 'saddle-road-glupishche', 'saddle-root-courier',
+    'saddle-lesorubka-pack', 'saddle-upper-watch-cavalry', 'saddle-kazad-mountain',
+    'saddle-levoshlak-marsh', 'trained-animal-01', 'trained-animal-02',
+    'trained-animal-03',
+    'scroll-finger-heat', 'scroll-saving-touch', 'scroll-memory-beacon',
+    'scroll-fire-projectile', 'scroll-invisibility', 'scroll-mending',
+    'scroll-energy-protection', 'scroll-remove-curse', 'scroll-magical-message',
+    'scroll-source-discharge', 'scroll-patience-seal', 'scroll-animate-weapon',
+    'scroll-sun-shines', 'scroll-heaven-piercing-spear', 'scroll-ice-storm',
+    'focus-staff-01', 'focus-staff-02', 'focus-staff-03',
+    'focus-staff-04', 'focus-wand-01', 'focus-wand-02',
+    'focus-wand-03', 'focus-wand-04', 'focus-scepter-01',
+    'focus-scepter-02', 'focus-scepter-03', 'focus-scepter-04',
+    'focus-staff-mirror-bastion', 'focus-staff-root-step', 'focus-staff-source-fork',
+    'focus-staff-ray-of-hope', 'focus-wand-false-face', 'focus-wand-intercept-hook',
+    'focus-wand-silent-line', 'focus-bracer-reverse-impulse', 'focus-bracer-closed-circle',
+    'focus-bracer-six-veins', 'focus-glove-conducting-seam', 'focus-glove-divided-sign',
+    'focus-glove-silent-count',
+    'resin-bandage', 'cold-moss-salve', 'thunder-root-draught',
+    'quiet-mind-tea', 'march-bark', 'firefly-oil-capsule',
+    'return-chalk', 'armorer-resin-patch', 'bowstring-oil',
+    'road-guard-caltrops', 'clay-noise-popper', 'track-dust',
+    'smith-caustic-salt', 'glue-web-bundle', 'upperland-warming-coal',
+    'bitter-beast-herbs', 'silence-wax', 'fisher-slip-grease',
+    'reserve-breath-seal', 'runic-mending-stitch', 'potion-01',
+    'potion-02', 'potion-03', 'potion-04',
+    'potion-05', 'potion-06', 'potion-07',
+    'potion-08', 'potion-09', 'potion-10',
+    'potion-11', 'potion-12', 'potion-13',
+    'potion-14', 'potion-15', 'potion-16',
+    'healing-amplifier-apothecary-ring', 'healing-amplifier-healer-gloves', 'spell-damage-amulet-storm-diversion',
+    'spell-damage-wristband-charcoal-trail',
+    'faceless-mask', 'frontier-ranger-bow', 'shepherd-sling',
+    'road-mentor-staff', 'forestry-guild-axe', 'monster-hunter-boar-spear',
+    'mushroom-gatherer-outfit', 'city-messenger-outfit', 'dockworker-outfit',
+    'night-watch-gambeson', 'stone-trail-boots', 'lore-goods-05',
+    'sealed-smoke-pot', 'artifact-01', 'artifact-03',
+    'artifact-04', 'artifact-07', 'artifact-08',
+    'artifact-09', 'artifact-10', 'artifact-11',
+    'artifact-12', 'lore-goods-02', 'lore-goods-03',
+    'lore-goods-04', 'lore-goods-06', 'lore-goods-07',
+    'lore-goods-08', 'lore-goods-09', 'lore-goods-10',
+    'lore-goods-11', 'lore-goods-12', 'lore-goods-13',
+    'lore-goods-14', 'lore-goods-15', 'lore-goods-16',
+    'lore-goods-17', 'quiet-hive-honeybread', 'lore-goods-19',
+    'lore-goods-20',
+    'road-brigandine', 'quiet-hive-shield', 'swamp-tracker-cloak',
+    'levoshlak-antidote', 'clear-eye-tonic', 'upperland-rations',
+    'smokeless-lantern', 'healer-kit', 'consecrated-salt',
+    'runic-ward', 'pack-cart', 'kazad-drom-steel',
+    'spell-category-ring-control', 'spell-category-bracers-protection', 'spell-category-gloves-healing',
+    'spell-category-amulet-summon', 'spell-category-belt-movement', 'spell-damage-gorget-funeral-breath',
+    'service-01', 'service-02', 'service-03',
+    'service-04', 'service-05', 'service-06',
+    'service-07', 'service-08', 'service-09',
+    'service-10', 'service-11', 'service-12',
+    'service-bath-laundry', 'service-road-meal-packing', 'service-expedition-check',
+    'service-last-rest-night-door', 'necromancy-01', 'necromancy-02',
+    'necromancy-03', 'necromancy-04', 'necromancy-05',
+    'necromancy-06',
+    'packbreaker-whistle', 'folding-gardener-brazier', 'last-breath-mirror-lantern',
+    'fault-frequency-tuning-fork', 'ash-turn-cloak', 'true-angle-monocle',
+    'hunter-token-cassette', 'black-market-01', 'black-market-02',
+    'black-market-03', 'black-market-04', 'black-market-05',
+    'black-market-06', 'black-market-07', 'black-market-08',
+    'black-market-09', 'black-market-10', 'black-market-11',
+    'black-market-12', 'black-market-13', 'black-market-14',
+    'black-market-15', 'forbidden-good-01', 'forbidden-good-02',
+    'forbidden-good-03', 'forbidden-good-04', 'forbidden-good-05',
+    'forbidden-good-06', 'forbidden-good-07', 'forbidden-good-08',
+    'forbidden-good-09', 'forbidden-good-10', 'forbidden-good-11',
+    'forbidden-good-12', 'thief-gear-01', 'thief-gear-02',
+    'thief-gear-03', 'thief-gear-04', 'thief-gear-05',
+    'thief-gear-06',
+    'field-brotherhood-war-sickle', 'watch-smith-hammer', 'mine-guard-war-pick',
+    'short-chain-morningstar', 'harbor-watch-batons', 'coastal-hundred-longsword',
+    'caravan-guard-falchion', 'gate-guard-berdiche', 'reed-village-war-flail',
+    'guild-duelist-estoc', 'narrow-shore-throwing-hammer', 'port-throwing-knives',
+    'marsh-hunter-darts', 'steppe-guest-composite-bow', 'herbalist-blowgun',
+    'deepwater-hunter-harpoon', 'tide-guard-trident', 'barracks-pattern-halberd',
+    'white-iron-ritual-blade', 'weapon-greatbow-01', 'weapon-heavy-crossbow-01',
+    'weapon-ninth-answer', 'weapon-mountain-echo', 'weapon-moonless-tide',
+    'weapon-root-pledge-axe', 'weapon-stone-verdict-axe', 'weapon-quiet-boundary-bow',
+    'weapon-thunder-slope-bow', 'weapon-ebb-thread-bow', 'dagger-ropewright',
+    'dagger-road-guard', 'dagger-silent-debt', 'dagger-glass-ebb',
+    'ammunition-arrow-01', 'ammunition-bolt-01', 'field-reagent-case',
+    'mirror-foil-sheet', 'curse-binding-seal', 'memory-track-dust',
+    'seven-knot-binding-chain',
+    'peacekeeper-weighted-net', 'polar-grounding-stakes', 'reverse-name-nails',
+    'charcoal-resin-weapon-oil', 'white-iron-weapon-oil', 'copper-storm-weapon-oil',
+    'cold-iron-weapon-oil', 'frost-edge-weapon-oil', 'hunter-salt-weapon-oil',
+    'clear-contour-weapon-oil', 'red-thread-weapon-oil', 'limeburst-flask',
+    'funeral-chime-grenade', 'lodestone-sand-bomb', 'anchor-smoke-vial',
+    'countercurrent-jar', 'scalecracker-clay-bomb', 'whistling-beast-lure',
+    'peacekeeper-bola', 'shock-salt-packet', 'ammunition-arrow-02',
+    'ammunition-arrow-03', 'ammunition-arrow-04', 'ammunition-bolt-02',
+    'ammunition-bolt-03', 'ammunition-bolt-04', 'poison-01',
+    'poison-02', 'poison-03', 'poison-04',
+    'poison-05', 'poison-06', 'poison-07',
+    'poison-08', 'poison-09', 'poison-10',
+    'poison-11', 'poison-12', 'minor-healing-potion',
+    'safe-room-key',
+    'smuggler-hand-crossbow', 'weapon-dead-calm-axe', 'weapon-through-argument-crossbow',
+    'dagger-moreles-throwing-leaf', 'siege-weapon-01', 'siege-weapon-02',
+    'siege-weapon-03', 'siege-weapon-04', 'lore-goods-18',
+    'wanderer-dagger', 'moreles-sabre', 'heavy-crossbow'
+  ].forEach(function (slug) {
+    var aliases = ['images/shop/' + slug + '.png', 'images/shop/thumbs/' + slug + '.jpg'];
+    if (shopIconAliases[slug]) aliases.push(BASE + shopIconAliases[slug] + '.png');
+    registerPainting(slug, aliases);
+  });
+
+  function assetPath(path) {
+    if (!path || path.startsWith('data:') || path.startsWith('blob:')) return;
+    if (appBase && path.startsWith(appBase.href)) path = path.slice(appBase.href.length);
+    else if (appBase && path.startsWith(appBase.pathname) && !path.startsWith('//')) path = path.slice(appBase.pathname.length);
+    return path.replace(/^\.\//, '').split(/[?#]/, 1)[0];
+  }
+
+  // Several village finds used the same stock icon. Only upgrade a saved copy of that find.
+  function registerItemPainting(id, previous, full, thumb) {
+    var art = {full:full, thumb:thumb};
+    itemPaintings.set(id, {art:art, previous:previous, previousArt:paintedPaths.get(previous)});
+    paintedPaths.set(full, art);
+    paintedPaths.set(thumb, art);
+  }
+
+  function paintingAt(path, entry) {
+    var key = assetPath(path);
+    if (!key) return;
+    var art = paintedPaths.get(key);
+    if (entry && (key === entry.previous || (art && art === entry.previousArt))) return entry.art;
+    return art;
+  }
+
+  function imageSources(image, thumbnail, item) {
+    image = String(image || '');
+    thumbnail = String(thumbnail || '');
+    var entry = item && itemPaintings.get(item.definitionId || item.catalogItemId || item.id || item.key);
+    var fullArt = paintingAt(image || thumbnail, entry);
+    var smallArt = thumbnail && thumbnail !== image ? paintingAt(thumbnail, entry) : fullArt;
+    return {
+      full: fullArt ? fullArt.full : image || thumbnail,
+      thumb: smallArt ? smallArt.thumb : thumbnail || image
+    };
+  }
+
   var legacy = {
     '📦':'backpack','🗃️':'toolkit','⚔️':'sword','⚔':'sword','🗡️':'dagger','🏹':'bow','🪓':'axe','🔨':'hammer','🔱':'spear',
     '🛡️':'shield','🛡':'shield','🧥':'armor','🥋':'armor','⛑️':'helmet','🧤':'gloves','👢':'boots','🧣':'cloak',
@@ -95,14 +394,15 @@
   function markup(valueOrItem, options) {
     options = options || {};
     var item = typeof valueOrItem === 'object' && valueOrItem ? valueOrItem : null;
-    var source = item && String(item.imageThumb || item.image || '');
-    if (!source) source = pathFor(valueOrItem);
+    var source = imageSources(item && item.image, item && item.imageThumb, item).thumb || imageSources(pathFor(valueOrItem)).thumb;
     var label = item && (item.name || item.title) || byKey[resolveKey(valueOrItem)].label || 'Предмет';
     return '<img src="' + esc(source) + '" alt="' + esc(options.alt === false ? '' : label) + '" loading="' + (options.eager ? 'eager' : 'lazy') + '" decoding="async" style="width:100%;height:100%;object-fit:' + (options.fit || 'contain') + ';display:block;' + esc(options.style || '') + '">';
   }
 
   global.ZargotaItemIcons = {
     catalog:catalog,
+    imageSources:imageSources,
+    registerItemPainting:registerItemPainting,
     byKey:byKey,
     resolveKey:resolveKey,
     valueFor:valueFor,

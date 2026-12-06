@@ -23,7 +23,7 @@ const assert=require('node:assert/strict');
     assert.equal(await page.locator('.zgmi-rarity').innerText(),locale==='ru'?'Редкое':'Рідкісне');
     assert.equal(await page.locator('.zgmi-detail-page').getAttribute('data-rarity'),'rare');
     const g=await page.locator('.zgmi-detail-page').evaluate(el=>{const img=el.querySelector('[data-zgmi-full]'),heading=el.querySelector('.zgmi-detail-heading');return {mask:getComputedStyle(img).maskImage,color:el.style.getPropertyValue('--zgmi-rarity'),overlap:img.getBoundingClientRect().bottom>heading.getBoundingClientRect().top+1,overflow:el.scrollWidth>el.clientWidth+1};});
-    assert.match(g.mask,/item-arrival-edge/);assert.equal(g.color,'122,154,224');assert.equal(g.overlap,false);assert.equal(g.overflow,false);
+    assert.match(g.mask,/linear-gradient/);assert.match(g.mask,/radial-gradient/);assert.equal(g.color,'122,154,224');assert.equal(g.overlap,false);assert.equal(g.overflow,false);
     if(locale==='ru'&&width===390)await page.screenshot({path:'/private/tmp/inventory-rarity-review.png'});
     await page.locator('[data-zgmi=art]').click();assert.equal(await page.locator('#zgmi-art-viewer img').evaluate(img=>getComputedStyle(img).maskImage),'none','inspection retains the complete original');
     await page.locator('[data-zgmi=art-close]').click();await page.locator('#zgmi-dialog [data-zgmi=close]').click();

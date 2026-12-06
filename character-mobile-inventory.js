@@ -61,13 +61,14 @@
   return out;
  }
  function selected(c){var v=state(),list=rows(c).filter(function(row){return row.equipped===(v.group==='equipment');});if(v.sort==='name')list.sort(function(a,b){return name(c,a).localeCompare(name(c,b),t('ru','uk'));});if(v.sort==='qty')list.sort(function(a,b){return (Number(b.item.qty)||1)-(Number(a.item.qty)||1);});return list;}
- function artSources(row){
+ function artSources(row,shopItems){
   var item=row.item,source=String(item.image||item.imageThumb||''),thumb=String(item.imageThumb||item.image||''),icon=String(item.icon||item.iconKey||''),catalog=w.ZargotaItemIcons;
   if(!source&&catalog&&catalog.byKey[icon.replace(/^art:/,'')])source=catalog.pathFor(icon);
-  if(!source&&typeof w.loadShopItems==='function'){var shop=w.loadShopItems().find(function(x){return String(x.id||'')===String(item.definitionId||item.catalogItemId||'')||String(x.name||'').trim().toLowerCase()===String(item.name||'').trim().toLowerCase();});if(shop){source=String(shop.image||shop.imageThumb||'');thumb=String(shop.imageThumb||shop.image||'');}}
+  if(!source&&typeof w.loadShopItems==='function'){var shop=(shopItems||w.loadShopItems()).find(function(x){return String(x.id||'')===String(item.definitionId||item.catalogItemId||'')||String(x.name||'').trim().toLowerCase()===String(item.name||'').trim().toLowerCase();});if(shop){source=String(shop.image||shop.imageThumb||'');thumb=String(shop.imageThumb||shop.image||'');}}
   // Infer only an unambiguous noun in legacy names, never descriptions or generic bags.
   if(!source&&catalog){var title=String(item.name||item.text||'').toLowerCase(),rules=[[/посох|staff/,'staff'],[/бурдюк|waterskin/,'waterskin'],[/топор|сокир/,'axe'],[/флакон/,'vial'],[/кинжал|кинджал/,'dagger'],[/свиток|сувій/,'scroll'],[/гр[иі]муар/,'spellbook'],[/картошк|картопл/,'hero-esteros-large-potatoes']];for(var i=0;i<rules.length;i++)if(rules[i][0].test(title)){source=catalog.pathFor(rules[i][1]);break;}}
-  return {full:source,thumb:thumb||source,icon:icon&&!/^art:/.test(icon)?icon:'◇'};
+  var art=catalog?.imageSources?.(source,thumb,item)||{full:source,thumb:thumb||source};
+  return {full:art.full,thumb:art.thumb,icon:icon&&!/^art:/.test(icon)?icon:'◇'};
  }
  function art(c,row,full){var sources=artSources(row);if(sources.full){if(full)return '<span class="zgmi-image-stage">'+(sources.thumb!==sources.full?'<img class="zgmi-image-preview" src="'+e(sources.thumb)+'" alt="" aria-hidden="true">':'')+'<img data-zgmi-full src="'+e(sources.full)+'" alt="'+e(name(c,row))+'" decoding="async"></span>';return '<img src="'+e(sources.thumb)+'" alt="'+e(name(c,row))+'" decoding="async">';}return '<span class="zgmi-art-symbol" aria-label="'+e(name(c,row))+'">'+e(sources.icon)+'</span>';}
  function readyArt(){document.querySelectorAll('#zgmi-dialog img[data-zgmi-full]').forEach(function(img){if(img.dataset.readyBound){if(img.complete&&img.naturalWidth){img.classList.add('is-loaded');img.parentElement.classList.add('is-loaded');}return;}img.dataset.readyBound='true';function loaded(){if(!img.isConnected)return;img.classList.add('is-loaded');img.parentElement.classList.add('is-loaded');}function failed(){if(!img.isConnected)return;img.hidden=true;img.parentElement.classList.add('is-failed');if(!img.parentElement.querySelector('.zgmi-image-preview')){var text=document.createElement('span');text.className='zgmi-image-error';text.textContent=t('Изображение недоступно','Зображення недоступне');img.parentElement.appendChild(text);}}img.addEventListener('load',loaded,{once:true});img.addEventListener('error',failed,{once:true});if(img.complete){if(img.naturalWidth)loaded();else failed();}});}
@@ -89,8 +90,7 @@
  }
  function card(c,row){var view=displayRow(row),qty=Math.max(1,parseInt(row.item.qty,10)||1),primary=primaryProperty(c,view);return button('item',name(c,view),'<span class="zgmi-art">'+art(c,view)+'</span><span class="zgmi-card-copy"><strong>'+e(name(c,view).replace(/^(?:\p{Extended_Pictographic}|\uFE0F|\s)+/u,''))+'</strong><span class="zgmi-card-meta"><span>'+e(kind(view))+'</span>'+(primary?'<span class="zgmi-card-property">'+rich(primary)+'</span>':'')+'</span>'+(row.equipped?'<span class="zgmi-card-equipped"><i aria-hidden="true">✓</i>'+t('Экипировано','Споряджено')+'</span>':'')+'</span>'+(qty>1?'<span class="zgmi-qty">×'+qty+'</span>':''),'class="zgmi-card" '+(w.ZargotaGmTable?.isOpen()&&!row.armory?'draggable="true" ':'')+'data-key="'+e(row.key)+'"');}
  function markup(c){
-  const shop=w.ZargotaPersistentCharacters?.shopState?.(c.id);
-  const shopLabel=shop?.role==='player'&&shop.visit?t('Лавка','Крамниця'):t('Из товаров','З товарів');
+  const shopLabel=t('Лавка','Крамниця');
   var v=state(),list=selected(c),pages=pageSlices(c,list),count=pages.length;v.page=Math.min(v.page,count-1);
   var cards=pages[v.page].map(function(row){return card(c,row);});
   if(!cards.length)cards.push(button('add',t('Добавить предмет','Додати предмет'),mark(true)+'<span>'+t('Добавить предмет','Додати предмет')+'</span>','class="zgmi-card zgmi-add"'));
@@ -99,7 +99,7 @@
    '<nav class="zgmi-groups" aria-label="'+t('Разделы инвентаря','Розділи інвентарю')+'">'+[['bag',t('Сумка','Сумка')],['equipment',t('Снаряжение','Спорядження')]].map(function(x){return button('group',x[1],x[1],'data-group="'+x[0]+'" aria-pressed="'+(v.group===x[0])+'"');}).join('')+'</nav>'+
    '<div class="zgmi-tools"><span>'+(v.group==='bag'?(c.inventoryItems||[]).length+' / 20 '+t('мест','місць'):t('Предметов: ','Предметів: ')+list.length)+'</span><label><span class="zgmi-sr">'+t('Сортировка','Сортування')+'</span><select data-zgmi-sort aria-label="'+t('Сортировка','Сортування')+'">'+[['manual',t('По добавлению','За додаванням')],['name',t('По названию','За назвою')],['qty',t('По количеству','За кількістю')]].map(function(x){return '<option value="'+x[0]+'"'+(v.sort===x[0]?' selected':'')+'>'+x[1]+'</option>';}).join('')+'</select></label></div>'+
    '<div class="zgmi-grid" aria-label="'+t('Предметы','Предмети')+'">'+cards.join('')+'</div>'+
-   '<footer class="zgmi-footer">'+button('prev',t('Предыдущие предметы','Попередні предмети'),'‹',v.page?'':'disabled style="visibility:hidden"')+'<div>'+button('shop',shopLabel,shopLabel+' ›')+(count>1?'<small aria-live="polite">'+(v.page+1)+' / '+count+'</small>':'')+'</div>'+button('next',t('Следующие предметы','Наступні предмети'),'›',v.page<count-1?'':'disabled style="visibility:hidden"')+'</footer></section>';
+   '<footer class="zgmi-footer">'+button('prev',t('Предыдущие предметы','Попередні предмети'),'‹',v.page?'':'disabled style="visibility:hidden"')+'<div>'+button('storefront',shopLabel,shopLabel+' ›')+(count>1?'<small aria-live="polite">'+(v.page+1)+' / '+count+'</small>':'')+'</div>'+button('next',t('Следующие предметы','Наступні предмети'),'›',v.page<count-1?'':'disabled style="visibility:hidden"')+'</footer></section>';
  }
  function render(c){if(String(current)!==String(c.id))close(true);current=c.id;refresh(c.id);return markup(c);}
  function refresh(id){if(id!=null&&String(id)!==String(current))return;cancelAnimationFrame(frame);frame=requestAnimationFrame(function(){if(!document.body.classList.contains('zg-inventory-view'))return;var c=character(),root=document.querySelector('.zgmi-v2');if(!c||!root)return;w.ZargotaMobileSheet.updateMarkup(root.parentElement,markup(c));observeGrid();if(pageDirection){var grid=document.querySelector('.zgmi-grid');if(!w.matchMedia('(prefers-reduced-motion: reduce)').matches&&grid&&grid.animate)grid.animate([{opacity:.35,transform:'translateX('+(pageDirection*22)+'px)'},{opacity:1,transform:'translateX(0)'}],{duration:210,easing:'cubic-bezier(.2,.7,.2,1)'});pageDirection=0;}if(detail&&!itemDraft&&!catalogView&&!imageView)updateDetail();});}
@@ -208,7 +208,7 @@
   source.parentElement.appendChild(el);source.setAttribute('aria-expanded','true');
  }
  function changePage(delta){var c=character();if(!c||document.getElementById('zgmi-dialog'))return;var v=state(),next=Math.max(0,Math.min(pageSlices(c,selected(c)).length-1,v.page+delta));if(next===v.page||next<0)return;v.page=next;pageDirection=delta;refresh();}
- function add(source){close();returnFocus=source;present(t('Добавить предмет','Додати предмет'),'<header><h2>'+t('Добавить предмет','Додати предмет')+'</h2>'+button('close',t('Закрыть','Закрити'),'×')+'</header><div class="zgmi-add-choices">'+button('shop',t('Из товаров','З товарів'),'<b>'+t('Из товаров','З товарів')+'</b><span>'+t('Выбрать предмет из каталога','Вибрати предмет із каталогу')+'</span><i aria-hidden="true">›</i>')+button('create',t('Создать предмет','Створити предмет'),'<b>'+t('Создать предмет','Створити предмет')+'</b><span>'+t('Название, описание и изображение','Назва, опис та зображення')+'</span><i aria-hidden="true">+</i>')+'</div>');}
+ function add(source){if(w.ZargotaLiveShop?.openPlayer(current))return;close();returnFocus=source;present(t('Добавить предмет','Додати предмет'),'<header><h2>'+t('Добавить предмет','Додати предмет')+'</h2>'+button('close',t('Закрыть','Закрити'),'×')+'</header><div class="zgmi-add-choices">'+button('shop',t('Из товаров','З товарів'),'<b>'+t('Из товаров','З товарів')+'</b><span>'+t('Выбрать предмет из каталога','Вибрати предмет із каталогу')+'</span><i aria-hidden="true">›</i>')+button('create',t('Создать предмет','Створити предмет'),'<b>'+t('Создать предмет','Створити предмет')+'</b><span>'+t('Название, описание и изображение','Назва, опис та зображення')+'</span><i aria-hidden="true">+</i>')+'</div>');}
  function categoryOf(item){var key=String(item.cat||item.category||'other');return ['weapon','armor','potion','food','magic','tool','mount','property','service','material','contraband'].indexOf(key)>=0?key:({shield:'armor',accessory:'armor',artifact:'magic',consumable:'potion',equipment:'tool'}[key]||'other');}
  function categoryName(key){var names={weapon:['Оружие','Зброя'],armor:['Броня и одежда','Броня й одяг'],potion:['Зелья','Зілля'],food:['Еда и быт','Їжа й побут'],magic:['Магическое','Магічне'],tool:['Инструменты','Інструменти'],mount:['Транспорт','Транспорт'],property:['Жильё','Житло'],service:['Услуги','Послуги'],material:['Материалы','Матеріали'],contraband:['Подпольное','Підпільне'],other:['Разное','Різне']};var pair=names[key]||names.other;return t(pair[0],pair[1]);}
  function catalogItems(){return (typeof w.loadShopItems==='function'?w.loadShopItems():[]).filter(function(item){return item&&item.id&&!(item.tags||[]).includes('non-inventory');});}
@@ -322,6 +322,7 @@
   else if(a==='form-icons'){var options=document.querySelector('.zgmi-icon-options');options.hidden=!options.hidden;b.setAttribute('aria-expanded',String(!options.hidden));}
   else if(a==='form-icon'){itemDraft.imageRequest=(itemDraft.imageRequest||0)+1;itemDraft.loading=false;formError('');itemDraft.icon='art:'+b.dataset.icon;itemDraft.image='images/ui/item-icons/'+b.dataset.icon+'.png';itemDraft.imageThumb=itemDraft.image;itemDraft.artChanged=true;previewDraft();document.querySelector('.zgmi-icon-options').hidden=true;document.querySelector('[data-zgmi=form-icons]').setAttribute('aria-expanded','false');}
   else if(a==='form-plus'||a==='form-minus'){itemDraft.qty=Math.max(1,itemDraft.qty+(a==='form-plus'?1:-1));document.querySelector('.zgmi-form-quantity output').textContent=itemDraft.qty;}
+  else if(a==='storefront')w.ZargotaLiveShop.openStorefront(current);
   else if(a==='shop')openCatalog(b);
   else if(a==='catalog-item'){catalogView.selected=catalogView.items.find(function(x){return String(x.id)===b.dataset.id;});catalogView.qty=1;showCatalogItem();}
   else if(a==='catalog-back'){catalogView.selected=null;showCatalog();}
@@ -350,5 +351,13 @@
  w.addEventListener('resize',resizeInventory);
  if(w.visualViewport)w.visualViewport.addEventListener('resize',resizeInventory);
  document.addEventListener('DOMContentLoaded',function(){if(w.ZG_APP_CHANGELOG?.[0]){w.ZG_APP_CHANGELOG[0].notes+=' В просмотре предметов инвентаря показана редкость, добавлены мягкие неровные края изображения и подсветка по редкости.';w.ZG_APP_CHANGELOG[0].notesUk+=' У перегляді предметів інвентарю показано рідкість, додано м’які нерівні краї зображення та підсвічування за рідкістю.';}});
- w.ZargotaMobileInventory={preloadImages:function(c){return rows(c).map(function(row){return artSources(row).thumb;});},previewMarkup:function(item){return itemPage({}, {item:item,catalog:true},false);},render:render,refresh:refresh,setActive:active,rows:rows};
+ function preloadImages(c){
+  var catalog=typeof w.loadShopItems==='function'?w.loadShopItems():[];
+  var model=w.ZargotaItemDetailContent;
+  return rows(c).map(function(row){
+   var item=model?model.resolve(row.item,catalog,c):row.item;
+   return artSources({item:item},catalog).thumb;
+  });
+ }
+ w.ZargotaMobileInventory={preloadImages:preloadImages,previewMarkup:function(item){return itemPage({}, {item:item,catalog:true},false);},render:render,refresh:refresh,setActive:active,rows:rows};
 })(window);

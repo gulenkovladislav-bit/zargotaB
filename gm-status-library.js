@@ -202,7 +202,7 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
   function catalog(section){if((section||kind)==='people')return templates().filter(function(d){return d._special==='person'&&!d.archived;});if((section||kind)==='maps'){seedVillageMap();return templates().filter(function(d){return d._special==='document'&&['place','map'].includes(d.document?.kind);});}if((section||kind)==='spells')return abilityCatalog().filter(function(d){return !['document','person'].includes(d._special);});if((section||kind)==='documents'){return templates().filter(function(d){return d._special==='document';});}if((section||kind)==='items')return gmItems().filter(function(i){return i&&i.id&&i.name&&!['service','services'].includes(i.category||i.cat);}).map(function(i){return Object.assign({},i,{key:String(i.id),label:i.name,labelUk:i.nameUk,description:i.description||i.desc||'',_item:true});});var states=(w.zgGmStatusCatalog?.()||[]).filter(function(s){return s&&s.key&&s.enabled!==false;});return (section||kind)==='special'?[lockGame].concat(states.filter(function(s){return s.key==='exhausted';})).concat(w.ZargotaCharacterSpecial.catalog(w.ZARGOTA_INJURY_TABLE)):states;}
   function lookup(section,key){return w.ZargotaTableObjects?.snapshotDefinition(section,key)||(section==='people'?templates().find(s=>s._special==='person'&&s.key===key):catalog(section).find(s=>s.key===key));}
   function definition(key){return catalog().find(function(s){return s.key===key;});}
-  function glyph(s){
+  function glyph(s,fullSize){
     if(s._special){
       var artwork=s.iconPath;
       if(s.document?.kind==='note')artwork='images/ui/character-lore/handwritten-note-v1.webp';
@@ -212,7 +212,10 @@ d.querySelector('[data-close]').onclick=function(){d.remove();};d.oncancel=funct
     }
     if(s.key==='exhausted')return '<img class="gms-icon" src="images/ui/character-mobile/exhaustion-traveller-v2.png" alt="" draggable="false">';
     if(s._item){
-      var src=s.imageThumb||s.image||w.ZargotaItemIcons?.pathFor(s)||'';
+      var icons=w.ZargotaItemIcons;
+      var full=s.image||s.imageThumb||icons?.pathFor(s)||'';
+      var art=icons?.imageSources?.(full,s.imageThumb,s)||{full:full,thumb:s.imageThumb||full};
+      var src=fullSize===true?art.full:art.thumb;
       return /^(https?:\/\/|images\/|assets\/|data:image\/)/i.test(src)?'<img class="gms-icon gms-item-art" src="'+esc(src)+'" alt="" draggable="false">':'<span class="gms-icon">◇</span>';
     }
     return w.zgStatusGlyphMarkup?.(s,label(s),'gms-icon')||'<span class="gms-icon">'+esc(s.icon||'✦')+'</span>';

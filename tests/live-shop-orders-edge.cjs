@@ -3,6 +3,15 @@ const assert=require('node:assert/strict');
 module.exports=async function(gm,player,out){
   await gm.waitForFunction(()=>ZargotaGmTable.targets().some(h=>h.shared&&h.ready&&h.sheetId==='test-esteros'));
   const hero=await gm.evaluate(()=>ZargotaGmTable.targets().find(h=>h.sheetId==='test-esteros').name);
+  async function inventory(){await player.evaluate(()=>{window._charSheetTab='inventory';showPage('characters');openCharSheet(characters.find(h=>h.campaignKey==='esteros').id);});}
+  await inventory();
+  const openShop=()=>player.locator('.zgmi-footer [data-zgmi=storefront]').click();
+  await player.locator('.zgmi-toolbar [data-zgmi=add]').click();
+  await player.getByText(/Лавка пока закрыта/).waitFor();
+  await player.locator('.zshop[open]').getByRole('button',{name:'Закрыть'}).click();
+  assert.match(await player.locator('.zgmi-footer [data-zgmi=storefront]').innerText(),/Лавка/);
+  await openShop();
+  await player.getByText(/Лавка пока закрыта/).waitFor();
   await gm.evaluate(()=>ZargotaMapWorkspace.open(ZargotaGmStatusLibrary.preparedMap('document:morelesye-lighthouse-v1')));
   await gm.locator('[data-pin=shop]').press('Enter');
   await gm.locator('[data-shop-stock]').click();
@@ -13,10 +22,6 @@ module.exports=async function(gm,player,out){
   await g.getByRole('button',{name:'Добавить · 2'}).click();
   await gm.locator('[data-shop-invite]').click();await g.getByRole('button',{name:hero,exact:true}).click();
   await player.waitForFunction(()=>characters.find(h=>h.campaignKey==='esteros')?.shopVisit?.stock.some(i=>i.key==='morelesye-wormwood'));
-  async function inventory(){await player.evaluate(()=>{window._charSheetTab='inventory';showPage('characters');openCharSheet(characters.find(h=>h.campaignKey==='esteros').id);});}
-  await inventory();
-  const openShop=()=>player.locator('.zgmi-footer [data-zgmi=shop]').click();
-  await openShop();
   const shelfPrice=p.locator('.zshop-row').filter({hasText:'Полынь'}).locator('.zshop-coin[data-coin=sr]');
   assert.equal(await shelfPrice.locator('img').getAttribute('src'),'images/ui/coins/silver-sm.webp');
   for(const name of ['Полынь','Полынь','Пепельная мята'])await p.getByRole('button',{name:'Добавить · '+name,exact:true}).click();
