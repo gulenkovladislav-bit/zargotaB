@@ -27329,8 +27329,9 @@ document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { p
 })();
 </script>
 <link rel="stylesheet" href="mobile-shell.css?v=2026-11-05.3">
+<link rel="stylesheet" href="bestiary-mobile-catalog.css?v=fit7">
 <link rel="stylesheet" href="spell-mobile-catalog.css?v=13">
-<script src="spell-mobile-catalog.js?v=12"></script>
+<script src="spell-mobile-catalog.js?v=13"></script>
 <link rel="stylesheet" href="bestiary-mobile-detail.css?v=starter1">
 <link rel="stylesheet" href="bestiary-mobile-skills.css?v=brush1">
 <script defer src="bestiary-mobile-skills.js?v=brush2-20261204"></script>
@@ -38980,6 +38981,7 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
       <div style="margin-left:auto;display:flex;gap:6px;align-items:center">
         <button class="btn btn-dim btn-sm" id="beast-actions-toggle" onclick="openBeastMenu(this)" aria-expanded="false" aria-controls="beast-actions-menu" aria-label="Действия бестиария" style="padding:0 10px;height:34px">⋯</button>
         <div id="beast-actions-menu" role="menu" style="display:none;position:fixed;right:12px;top:98px;z-index:999;background:#0e0a06;border:1px solid #3a2918;border-radius:10px;padding:4px 0;min-width:160px;box-shadow:0 8px 32px #000c">
+          <button class="bc-mobile bc-menu-create" onclick="closeBeastMenu();openBeastEditor(null)">＋ Создать существо</button>
           <button onclick="exportBeasts();closeBeastMenu()" style="display:flex;align-items:center;gap:8px;width:100%;padding:9px 14px;background:transparent;border:none;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit">⬇ Экспорт</button>
           <button onclick="document.getElementById('beast-import').click();closeBeastMenu()" style="display:flex;align-items:center;gap:8px;width:100%;padding:9px 14px;background:transparent;border:none;color:var(--text);font-size:12px;cursor:pointer;font-family:inherit">⬆ Импорт</button>
         </div>
@@ -38989,6 +38991,7 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
     <div class="page-inner">
       <!-- Bestiary views -->
       <div id="bestiary-list-view">
+        <div class="bc-mobile" id="bc-heading"></div>
         <!-- Stats bar -->
         <div class="beast-stats-bar" id="beast-stats-bar"></div>
 
@@ -38999,17 +39002,20 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
         </div>
 
         <!-- Filters -->
-        <div class="beast-filter-block">
-          <div class="beast-filter-row">
+        <div class="bc-filter-wrap">
+          <button type="button" class="bc-mobile bc-filter-trigger" id="bc-filter-trigger" aria-controls="bc-filter-panel" aria-expanded="false" onclick="toggleBeastCatalogFilters()"></button>
+          <div class="beast-filter-block" id="bc-filter-panel" data-facet="type">
+          <div class="bc-facet-tabs" id="bc-facet-tabs"></div>
+          <div class="beast-filter-row" id="bc-facet-type">
             <span class="beast-filter-label">Тип</span>
             <div class="filter-pills" id="beast-type-pills"></div>
           </div>
-          <div class="beast-filter-row">
+          <div class="beast-filter-row" id="bc-facet-size">
             <span class="beast-filter-label">Размер</span>
             <div class="filter-pills" id="beast-size-pills"></div>
           </div>
           <div class="beast-filter-row compact-row">
-            <div class="beast-filter-pair">
+            <div class="beast-filter-pair" id="bc-facet-level">
               <span class="beast-filter-label">Уровень</span>
               <div class="filter-pills">
                 <select class="level-select" id="beast-level-filter" onchange="renderBeastiary()">
@@ -39019,10 +39025,10 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
                   <option value="7">7</option><option value="8">8</option><option value="9">9</option>
                   <option value="10">10</option>
                   <option value="Абсолют">✦ Абсолют</option>
-                </select>
+                </select><div id="bc-level-options"></div>
               </div>
             </div>
-            <div class="beast-filter-pair">
+            <div class="beast-filter-pair" id="bc-facet-threat">
               <span class="beast-filter-label">Угроза</span>
               <div class="beast-threat-select" id="beast-threat-select">
                 <input type="hidden" id="beast-threat-filter" value="all">
@@ -39038,9 +39044,10 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
           <button class="btn btn-dim btn-sm" onclick="resetBeastFilters()">✕ Сбросить фильтры</button>
           <span id="beast-filter-count" style="font-family:&#39;Cinzel&#39;,serif;font-size:11px;color:var(--dim)"></span>
         </div>
+        </div>
 
         <!-- Actions -->
-        <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
+        <div class="bc-create" style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
           <button class="btn btn-gold" onclick="openBeastEditor(null)" style="background:linear-gradient(135deg,#c04040,#8a2020);border-color:#c04040">
             ＋ Создать существо
           </button>
@@ -39048,6 +39055,11 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
 
         <!-- Grid -->
         <div class="beast-grid" id="beast-grid"></div>
+        <nav id="bc-pages" hidden>
+          <button type="button" onclick="turnBeastSpread(-1)">‹</button>
+          <output aria-live="polite"></output>
+          <button type="button" onclick="turnBeastSpread(1)">›</button>
+        </nav>
         <div id="beast-empty" style="display:none;text-align:center;padding:60px 20px">
           <div style="font-size:48px;margin-bottom:16px">🐉</div>
           <div style="font-family:&#39;Cinzel&#39;,serif;font-size:16px;color:var(--dim);margin-bottom:8px">Бестиарий пуст</div>
@@ -60062,12 +60074,13 @@ function closeBeastMenu() {
   var menu = document.getElementById('beast-actions-menu');
   var button = document.getElementById('beast-actions-toggle');
   if (menu) menu.style.display = 'none';
+  document.querySelector('.bc-catalog-tab')?.setAttribute('aria-expanded','false');
   if (button) button.setAttribute('aria-expanded', 'false');
 }
 document.addEventListener('click', function(event) {
   var menu = document.getElementById('beast-actions-menu');
   var button = document.getElementById('beast-actions-toggle');
-  if (!menu || menu.style.display !== 'block' || event.target === button || button && button.contains(event.target) || menu.contains(event.target)) return;
+  if (!menu || menu.style.display !== 'block' || event.target.closest('.bc-catalog-tab') || event.target === button || button && button.contains(event.target) || menu.contains(event.target)) return;
   closeBeastMenu();
 });
 
@@ -60107,10 +60120,71 @@ function showBeastView(v) {
 // Stats bar
 var beastStatsOpen = false;
 
+function toggleBeastCatalogFilters(open) {
+  var button = document.getElementById('bc-filter-trigger');
+  if (!button) return;
+  button.setAttribute('aria-expanded', String(open === undefined ? button.getAttribute('aria-expanded') !== 'true' : open));
+}
+document.addEventListener('pointerdown', function(event) {
+  if (!event.target.closest('.bc-filter-wrap')) toggleBeastCatalogFilters(false);
+});
+document.addEventListener('keydown', function(event) {
+  var button = document.getElementById('bc-filter-trigger');
+  if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
+    toggleBeastCatalogFilters(false);
+    button.focus();
+  }
+});
+function renderBeastFacetOptions(uk) {
+  var panel=document.getElementById('bc-filter-panel');
+  var facets=[
+    ['type','Тип',zgBeastTypeIcon('beast','mini')],
+    ['size',uk?'Розмір':'Размер',zgBeastBadgeIcon('size')],
+    ['level',uk?'Рівень':'Уровень',zgBeastBadgeIcon('level')],
+    ['threat',uk?'Загроза':'Угроза',zgBeastThreatIcon('personal')]
+  ];
+  document.getElementById('bc-facet-tabs').innerHTML=facets.map(function(f){
+    return '<button type="button" data-facet-key="'+f[0]+'" aria-controls="bc-facet-'+f[0]+'" aria-pressed="'+(panel.dataset.facet===f[0])+'">'+f[2]+'<span>'+f[1]+'</span></button>';
+  }).join('');
+  var select=document.getElementById('beast-level-filter');
+  document.getElementById('bc-level-options').innerHTML=Array.from(select.options,function(opt){
+    var label=opt.value==='all'?(uk?'Усі':'Все'):opt.textContent;
+    return '<button type="button" data-level="'+escHTML(opt.value)+'">'+escHTML(label)+'</button>';
+  }).join('');
+  syncBeastFacets();
+}
+function syncBeastFacets(){
+  var values={type:bfType,size:bfSize,level:bfLevel,threat:bfThreat};
+  document.querySelectorAll('#bc-facet-tabs button').forEach(function(btn){btn.toggleAttribute('data-applied',values[btn.dataset.facetKey]!=='all');});
+  document.querySelectorAll('#bc-level-options button').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.level===bfLevel));});
+}
+document.getElementById('bc-filter-panel').addEventListener('click',function(ev){
+  var facet=ev.target.closest('[data-facet-key]');
+  if(facet){
+    this.dataset.facet=facet.dataset.facetKey;
+    this.querySelectorAll('[data-facet-key]').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn===facet));});
+    this.scrollTop=0;
+  }
+  var level=ev.target.closest('[data-level]');
+  if(level){document.getElementById('beast-level-filter').value=level.dataset.level;beastCurrentPage=1;renderBeastiary();}
+});
+function renderBeastCatalogHeading(total) {
+  var uk = window.ZargotaI18n?.getLocale() === 'uk';
+  renderBeastFacetOptions(uk);
+  var title = uk ? 'Бестіарій' : 'Бестиарий';
+  var form = new Intl.PluralRules(uk?'uk':'ru').select(total);
+  var noun = (uk ? {one:'істота',few:'істоти',many:'істот'} : {one:'существо',few:'существа',many:'существ'})[form];
+  document.querySelector('.bc-menu-create').textContent = uk ? '＋ Створити істоту' : '＋ Создать существо';
+  if (matchMedia('(max-width:820px)').matches) document.getElementById('beast-search').placeholder = uk ? 'Знайти істоту…' : 'Найти существо…';
+  document.getElementById('bc-heading').innerHTML = '<h1>'+title+'</h1><small>'+total+' '+noun+'</small>'+
+    '<nav><button type="button" class="bc-catalog-tab" aria-haspopup="menu" aria-controls="beast-actions-menu" aria-expanded="false" onclick="openBeastMenu(this)">Каталог</button><button type="button" onclick="zgBeastTypesGuide()">'+(uk?'Слабкості й тактика':'Слабости и тактика')+' ›<small>'+(uk?'Пам’ятка за типами істот':'Памятка по типам существ')+'</small></button></nav>';
+  document.getElementById('bc-filter-trigger').innerHTML = '<b>'+(uk?'Фільтри':'Фильтры')+' ›</b><small>'+(uk?'Тип · Розмір · Рівень · Загроза':'Тип · Размер · Уровень · Угроза')+'</small>';
+}
 function renderBeastStats() {
   var bar = document.getElementById('beast-stats-bar');
   if (!bar) return;
   var total = beasts.length;
+  renderBeastCatalogHeading(total);
   if (!total) { bar.innerHTML = ''; return; }
   var typeCounts = {}, sizeCounts = {}, threatCounts = {}, levelCounts = {};
   var dmgCounts = {}, totalHP = 0, totalAC = 0, totalInit = 0;
@@ -60318,11 +60392,73 @@ document.addEventListener('click', function(){ var root=document.getElementById(
 // Render catalog
 var beastCurrentPage = 1;
 var BEAST_PAGE_SIZE = 8;
+var beastCatalogMobile = matchMedia('(max-width:820px), (max-height:560px) and (pointer:coarse)');
+beastCatalogMobile.addEventListener('change', function(){
+  if (document.querySelector('#page-bestiary.active') && beastView === 'list') renderBeastiary();
+});
 
+var beastSpreads = [], beastSpreadIndex = 0, beastSpreadQuery = '', beastFitFrame = 0;
+function showBeastSpread(direction) {
+  var grid = document.getElementById('beast-grid'), pager = document.getElementById('bc-pages');
+  var spread = beastSpreads[beastSpreadIndex];
+  if (!spread) return;
+  Array.from(grid.children).forEach(function(card,i){card.hidden = i < spread.start || i >= spread.end;});
+  pager.hidden = beastSpreads.length < 2;
+  pager.firstElementChild.disabled = beastSpreadIndex === 0;
+  pager.lastElementChild.disabled = beastSpreadIndex === beastSpreads.length-1;
+  var uk = window.ZargotaI18n?.getLocale() === 'uk';
+  pager.firstElementChild.setAttribute('aria-label',uk?'Попередня сторінка':'Предыдущая страница');
+  pager.lastElementChild.setAttribute('aria-label',uk?'Наступна сторінка':'Следующая страница');
+  pager.querySelector('output').textContent = (beastSpreadIndex+1)+' / '+beastSpreads.length;
+  if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    grid.getAnimations().forEach(function(animation){animation.cancel();});
+    grid.animate([{opacity:.4,transform:'translateX('+direction*14+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.18,.72,.25,1)'});
+  }
+}
+function turnBeastSpread(delta) {
+  var next = beastSpreadIndex+delta;
+  if (next<0 || next>=beastSpreads.length) return;
+  beastSpreadIndex=next;
+  showBeastSpread(delta);
+}
+function fitBeastSpreads() {
+  var grid=document.getElementById('beast-grid'),page=document.getElementById('page-bestiary'),pager=document.getElementById('bc-pages');
+  if (!beastCatalogMobile.matches || !grid.clientWidth || !grid.firstElementChild?.classList.contains('beast-card')) return;
+  var cards=Array.from(grid.children), anchor=beastSpreads[beastSpreadIndex]?.start||0;
+  cards.forEach(function(card){card.hidden=false;});
+  pager.hidden=false;
+  var gap=parseFloat(getComputedStyle(grid).rowGap)||0;
+  var bottom=page.getBoundingClientRect().bottom-parseFloat(getComputedStyle(page.querySelector('.page-inner')).paddingBottom);
+  var available=bottom-grid.getBoundingClientRect().top-page.scrollTop;
+  var rows=[];
+  for(var i=0;i<cards.length;i+=2) rows.push(Math.max(cards[i].offsetHeight,cards[i+1]?.offsetHeight||0));
+  var total=rows.reduce(function(sum,h){return sum+h;},0)+gap*(rows.length-1);
+  if(total>available) available-=pager.offsetHeight;
+  var start=0,used=0;
+  beastSpreads=[];
+  rows.forEach(function(h,row){
+    if(used && used+gap+h>available+.5){beastSpreads.push({start:start,end:row*2});start=row*2;used=0;}
+    used+=h+(used?gap:0);
+  });
+  beastSpreads.push({start:start,end:cards.length});
+  beastSpreadIndex=Math.max(0,beastSpreads.findIndex(function(s){return s.end>anchor;}));
+  showBeastSpread(0);
+}
+function scheduleBeastFit(){
+  cancelAnimationFrame(beastFitFrame);
+  beastFitFrame=requestAnimationFrame(fitBeastSpreads);
+}
+var beastFitObserver = new ResizeObserver(scheduleBeastFit);
+['bc-heading', 'beast-grid', 'page-bestiary'].forEach(function(id) {
+  beastFitObserver.observe(document.getElementById(id));
+});
+window.addEventListener('resize',scheduleBeastFit);
+document.fonts?.ready.then(scheduleBeastFit);
 function renderBeastiary() {
   bfSearch = (document.getElementById('beast-search').value||'').toLowerCase();
   bfLevel = document.getElementById('beast-level-filter').value;
   bfThreat = document.getElementById('beast-threat-filter').value;
+  syncBeastFacets();
   applyBeastThreatFilterColor();
   var filtered = beasts.filter(function(b){
     if (bfSearch) {
@@ -60337,13 +60473,20 @@ function renderBeastiary() {
     if (bfThreat !== 'all' && (b.threat || 'group') !== bfThreat) return false;
     return true;
   });
+  var mobileCatalog = beastCatalogMobile.matches;
+  if (mobileCatalog) {
+    var coverOrder = new Map(['1775678137839.5496','1775678137839.9426','1775678137839.945','1775684206087'].map(function(id,index){return [id,index];}));
+    filtered.sort(function(a,b){return (coverOrder.get(String(a.id)) ?? 4) - (coverOrder.get(String(b.id)) ?? 4);});
+  }
   var hasFilter = bfSearch || bfType!=='all' || bfSize!=='all' || bfLevel!=='all' || bfThreat!=='all';
   var resetDiv = document.getElementById('beast-filter-reset');
   resetDiv.style.display = hasFilter ? 'flex' : 'none';
+  resetDiv.parentElement.classList.toggle('bc-has-filter',Boolean(hasFilter));
   document.getElementById('beast-filter-count').textContent = filtered.length + ' из ' + beasts.length;
 
   var grid = document.getElementById('beast-grid');
   var empty = document.getElementById('beast-empty');
+  document.getElementById('bc-pages').hidden = true;
   if (beasts.length === 0) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
   empty.style.display = 'none';
   if (filtered.length === 0) {
@@ -60352,11 +60495,20 @@ function renderBeastiary() {
   }
 
   // Сбрасываем страницу если фильтр изменился и текущая страница вышла за пределы
-  var totalPages = Math.ceil(filtered.length / BEAST_PAGE_SIZE);
+  if (mobileCatalog) {
+    var query=JSON.stringify([bfSearch,bfLevel,bfType,bfSize,bfThreat]);
+    if(query!==beastSpreadQuery){beastSpreads=[];beastSpreadIndex=0;beastSpreadQuery=query;}
+    grid.innerHTML = filtered.map(beastCardHTML).join('');
+    fitBeastSpreads();
+    scheduleBeastFit();
+    return;
+  }
+  var pageSize = BEAST_PAGE_SIZE;
+  var totalPages = Math.ceil(filtered.length / pageSize);
   if (beastCurrentPage > totalPages) beastCurrentPage = 1;
 
-  var start = (beastCurrentPage - 1) * BEAST_PAGE_SIZE;
-  var pageItems = filtered.slice(start, start + BEAST_PAGE_SIZE);
+  var start = (beastCurrentPage - 1) * pageSize;
+  var pageItems = filtered.slice(start, start + pageSize);
 
   var pagination = '';
   if (totalPages > 1) {
@@ -60372,7 +60524,7 @@ function renderBeastiary() {
       '<button onclick="beastGoPage(' + Math.max(1, beastCurrentPage-1) + ')" style="padding:5px 12px;border:1px solid #2a2a2a;border-radius:5px;background:transparent;color:#555;font-size:11px;cursor:pointer;font-family:\'Cinzel\',serif' + (beastCurrentPage===1 ? ';opacity:.3;pointer-events:none' : '') + '">← Назад</button>' +
       pages +
       '<button onclick="beastGoPage(' + Math.min(totalPages, beastCurrentPage+1) + ')" style="padding:5px 12px;border:1px solid #2a2a2a;border-radius:5px;background:transparent;color:#555;font-size:11px;cursor:pointer;font-family:\'Cinzel\',serif' + (beastCurrentPage===totalPages ? ';opacity:.3;pointer-events:none' : '') + '">Вперёд →</button>' +
-      '<span style="font-size:11px;color:var(--dim);margin-left:8px">' + (start+1) + '–' + Math.min(start+BEAST_PAGE_SIZE, filtered.length) + ' из ' + filtered.length + '</span>' +
+      '<span style="font-size:11px;color:var(--dim);margin-left:8px">' + (start+1) + '–' + Math.min(start+pageSize, filtered.length) + ' из ' + filtered.length + '</span>' +
     '</div>';
   }
 
@@ -60410,8 +60562,15 @@ function beastCardHTML(b) {
   var sparkLayer = threat.key === 'region'
     ? '<div class="beast-sparks"><span class="beast-spark s1"></span><span class="beast-spark s2"></span><span class="beast-spark s3"></span><span class="beast-spark s4"></span><span class="beast-spark s5"></span></div>'
     : '';
+  var catalogArt = b.portraitFocusX == null && b.portraitFocusY == null && ({
+    'images/beasts/beast_1775678137839.5496.png':'images/ui/bestiary/catalog/skeleton.webp',
+    'images/beasts/beast_1775678137839.9426.png':'images/ui/bestiary/catalog/wolf.webp',
+    'images/beasts/beast_1775678137839.945.png':'images/ui/bestiary/catalog/treant.webp',
+    'images/beasts/beast_1775684206087.png':'images/ui/bestiary/catalog/golem.webp'
+  })[b.portrait];
+  var mobileSource = catalogArt ? '<source media="(max-width:820px), (max-height:560px) and (pointer:coarse)" srcset="'+catalogArt+'">' : '';
   var portrait = b.portrait
-    ? '<div class="beast-card-portrait"><img loading="lazy" decoding="async" src="' + b.portrait + '" alt="" style="--beast-portrait-pos:' + (parseInt(b.portraitFocusX, 10) || 50) + '% ' + (parseInt(b.portraitFocusY, 10) || 50) + '%"></div>'
+    ? '<div class="beast-card-portrait"><picture>'+mobileSource+'<img loading="lazy" decoding="async" src="' + b.portrait + '" alt="" style="--beast-portrait-pos:' + (parseInt(b.portraitFocusX, 10) || 50) + '% ' + (parseInt(b.portraitFocusY, 10) || 50) + '%"></picture></div>'
     : '<div class="beast-card-portrait"><div class="beast-card-portrait-fallback">' + zgBeastTypeIcon(t.key,'large') + '</div></div>';
   return '<div class="beast-card' + (threat.key === 'region' ? ' region-threat' : '') + '" onclick="openBeastDetail('+b.id+')">' +
     sparkLayer +
@@ -76295,6 +76454,7 @@ ZG_APP_CHANGELOG[0].notes += ' В учебнике Лин’Ин доступн�
 ZG_APP_CHANGELOG[0].notesUk += ' У підручнику Лін’Ін доступні чотири розвороти з перегортанням, історією Ілаї та вибором домальовок.';
 ZG_APP_CHANGELOG.unshift({v:'2026-12-06.1',notes:'В живой игре мастер открывает игроку лавку с карты. Игрок отправляет корзину из инвентаря, а мастер меняет цены, убирает позиции и подтверждает оплату с выдачей покупок или отклоняет заявку. В корзине цену можно задать в платине, золоте, серебре и меди. Каждый номинал отмечен своей монетой.',notesUk:'У живій грі майстер відкриває гравцеві крамницю з мапи. Гравець надсилає кошик з інвентарю, а майстер змінює ціни, прибирає позиції й підтверджує оплату з видачею покупок або відхиляє заявку. У кошику можна вказати ціну в платині, золоті, сріблі й міді. Кожен номінал позначено своєю монетою.'});
 ZG_APP_CHANGELOG.unshift({v:'2026-12-06.2',notes:'Обновлены рисунки предметов в магазине и инвентаре. В общем листе игрока кнопка «Лавка» видна и до приглашения мастера.',notesUk:'Оновлено малюнки предметів у магазині й інвентарі. У спільному аркуші гравця кнопку «Крамниця» видно й до запрошення майстра.'});
+ZG_APP_CHANGELOG.unshift({v:'2026-12-07.1',notes:'На телефоне удерживайте рисунок заклинания полсекунды, чтобы увидеть подсказку. В бестиарии появились развороты с портретами существ и фильтрами.',notesUk:'На телефоні утримуйте малюнок заклинання пів секунди, щоб побачити підказку. У бестіарії з’явилися розвороти з портретами істот і фільтрами.'});
 </script>
 
 

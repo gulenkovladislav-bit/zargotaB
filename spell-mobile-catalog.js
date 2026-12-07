@@ -94,7 +94,7 @@ const mobileSpellCatalog = (() => {
     press = {id:event.pointerId, x:event.clientX, y:event.clientY, timer:setTimeout(() => {
       heldCard = card;
       showLegend(card);
-    },1000)};
+    }, 500)};
   });
   document.addEventListener('pointermove', event => {
     if (!heldCard && press?.id === event.pointerId && Math.hypot(event.clientX-press.x,event.clientY-press.y)>10) cancelPress();
