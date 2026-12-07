@@ -294,6 +294,9 @@
   ].forEach(function (slug) {
     var aliases = ['images/shop/' + slug + '.png', 'images/shop/thumbs/' + slug + '.jpg'];
     if (shopIconAliases[slug]) aliases.push(BASE + shopIconAliases[slug] + '.png');
+    if (slug === 'spell-damage-amulet-storm-diversion') {
+      aliases.push(BASE + 'campaign-oil-v1/' + slug + '-v2.webp', BASE + 'campaign-oil-v1/thumbs/' + slug + '-v2.webp');
+    }
     registerPainting(slug, aliases);
   });
 

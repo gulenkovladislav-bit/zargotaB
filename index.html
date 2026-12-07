@@ -35,7 +35,7 @@
 <script src="bestiary-starter-encounters.js?v=1"></script>
 <script src="offline-world-format.js"></script>
 <script src="offline-world-sections.js"></script>
-<script src="item-icon-catalog.js?v=2026-12-05-morelesye-art"></script>
+<script src="item-icon-catalog.js?v=2026-12-08-restore"></script>
 <script src="character-store.js?v=2026-08-01.1"></script>
 <script src="character-sync-outbox.js?v=2026-07-27.2"></script>
 <script src="gameplay-operation-outbox.js?v=2026-07-29.1"></script>
@@ -27329,6 +27329,8 @@ document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { p
 })();
 </script>
 <link rel="stylesheet" href="mobile-shell.css?v=2026-11-05.3">
+<link rel="stylesheet" href="shop-mobile.css?v=15">
+<script defer src="shop-mobile.js?v=7"></script>
 <link rel="stylesheet" href="bestiary-mobile-catalog.css?v=fit7">
 <link rel="stylesheet" href="spell-mobile-catalog.css?v=13">
 <script src="spell-mobile-catalog.js?v=13"></script>
@@ -69277,12 +69279,13 @@ function importBeasts(e) {
     });
     if (!hub) return;
     hub.style.display = 'block';
+    document.getElementById('page-arena').dataset.screen='hub';
     hub.innerHTML =
-      '<div style="text-align:center;margin-bottom:32px">'+
+      '<div class="hub-heading" style="text-align:center;margin-bottom:32px">'+
         '<div style="font-family:\'Cinzel Decorative\',serif;font-size:26px;color:#e8c060;letter-spacing:1.5px">'+arenaV2Text('Арена и Товары','Арена й Товари')+'</div>'+
         '<div style="font-size:12px;color:#7a6a48;margin-top:8px;font-family:\'Lora\',serif;font-style:italic">'+arenaV2Text('Выбери, куда войти','Обери, куди увійти')+'</div>'+
       '</div>'+
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">'+
+      '<div class="hub-routes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">'+
         // Квадрат Арена
         '<button onclick="arenaShowTab(\'battle\')" class="arena-hub-card" style="--hub:#c87878">'+
           '<div class="arena-hub-icon"><img src="images/ui/arena-shop/arena.webp?v=2026-08-02.2" alt="" aria-hidden="true" width="192" height="192" decoding="async"></div>'+
@@ -69293,13 +69296,14 @@ function importBeasts(e) {
         // Квадрат Товары
         '<button onclick="arenaShowTab(\'shop\')" class="arena-hub-card" style="--hub:#6fcb83">'+
           '<div class="arena-hub-icon"><img src="images/ui/arena-shop/trade.webp?v=2026-08-02.2" alt="" aria-hidden="true" width="192" height="192" decoding="async"></div>'+
-          '<div class="arena-hub-title">Товары Зарготы</div>'+
+          '<div class="arena-hub-title"><span class="hub-wide-name">Товары Зарготы</span><span class="hub-short-name">'+arenaV2Text('Товары','Товари')+'</span></div>'+
           '<div class="arena-hub-desc">Витрина предметов мира, комплекты снаряжения и памятка по экономике.</div>'+
           '<div class="arena-hub-tags"><span><img class="arena-hub-tag-icon" src="images/ui/arena-shop/showcase.webp?v=2026-08-02.2" alt="" aria-hidden="true" width="72" height="72" decoding="async">Витрина</span><span><img class="arena-hub-tag-icon" src="images/ui/arena-shop/armory.webp?v=2026-08-02.2" alt="" aria-hidden="true" width="72" height="72" decoding="async">Комплекты</span><span><img class="arena-hub-tag-icon" src="images/ui/arena-shop/economy.webp?v=2026-08-02.2" alt="" aria-hidden="true" width="72" height="72" decoding="async">Экономика</span></div>'+
         '</button>'+
       '</div>';
   };
   global.arenaShowTab = function(tab) {
+    document.getElementById('page-arena').dataset.screen=tab==='armory'?'shop':tab;
     // Старые вызовы Оружейной ведут в единый каталог, к комплектам снаряжения.
     if (tab === 'armory') {
       _shopState.tab = 'loadouts';
@@ -71302,9 +71306,13 @@ function shopUiText(value) {
     ? window.ZargotaI18n.translate(source)
     : source;
 }
-function zgShopVisualMarkup(item, fallback, style) {
+function zgShopVisualMarkup(item, fallback, style, responsive) {
   var source = zgShopImageSource(item);
-  if (source) return '<img src="' + escHTML(source) + '" alt="' + escHTML(shopItemText(item, item && item.name || 'Товар')) + '" loading="lazy" decoding="async" style="' + (style || 'width:100%;height:100%;object-fit:cover') + '">';
+  var full = responsive && zgShopFullImageSource(item);
+  var candidates = full && full !== source && !/[\s,]/.test(source + full)
+    ? ' srcset="' + escHTML(source) + ' 1x, ' + escHTML(full) + ' 2x" onerror="this.onerror=null;this.removeAttribute(&quot;srcset&quot;)"'
+    : '';
+  if (source) return '<img src="' + escHTML(source) + '"' + candidates + ' alt="' + escHTML(shopItemText(item, item && item.name || 'Товар')) + '" loading="lazy" decoding="async" style="' + (style || 'width:100%;height:100%;object-fit:cover') + '">';
   return zgItemIconMarkup(item && item.icon, fallback || '📦');
 }
 window.zgShopImageSource = zgShopImageSource;
@@ -72664,6 +72672,10 @@ function renderShopPage() {
   try { zgCleanupLegacyPlayerShopItems(); } catch(e) {}
   if (!_shopState.tab) _shopState.tab = 'showcase';
 
+  var mobileShop = window.ZargotaMobileShop;
+  var mobileCatalog = mobileShop?.layout.matches && _shopState.tab === 'showcase';
+  host.classList.toggle('ms-catalog', Boolean(mobileCatalog));
+
   // Под-табы единого каталога: витрина, комплекты снаряжения и экономика.
   var subtabs =
     '<div class="zg-shop-subtabs" style="display:flex;gap:0;justify-content:center;margin-bottom:22px;border-bottom:1px solid #2a1e10">'+
@@ -72729,10 +72741,26 @@ function renderShopPage() {
 
   var items = loadShopItems();
   var filtered = zgShopSortItems(items.filter(zgShopItemMatchesBrowseFilters));
-  var pageSize = Math.max(1, Number(_shopState.pageSize) || 24);
+  var pageSize = mobileCatalog ? mobileShop.size() : Math.max(1, Number(_shopState.pageSize) || 24);
   var pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   _shopState.page = Math.min(pageCount, Math.max(1, Number(_shopState.page) || 1));
   var pageItems = filtered.slice((_shopState.page - 1) * pageSize, _shopState.page * pageSize);
+
+  if (mobileCatalog) {
+    var live = window.ZargotaLiveShop;
+    var player = !zgMapShopping && live?.catalogAction && live?.catalogQuantity && window.ZargotaPersistentCharacters?.tableIdentity()?.role === 'player';
+    mobileShop.render(host,{
+      state:_shopState, items, pageItems, pages:pageCount, categories:SHOP_CATS, rarities:SHOP_RARITY,
+      bands:ZG_SHOP_PRICE_BANDS, itemText:shopItemText, count:player ? live.catalogQuantity() : zgCartTotal().count,
+      categoryFields:()=>zgShopCategoryFiltersHtml(items), advanced:zgShopBrowseFiltersHtml,
+      currency:zgCurrencyBarHtml, tools:()=>'<button onclick="zgShopEdit(null)">＋ '+shopUiText('Товар')+'</button>'+zgPowerGuideHtml()+zgShopGmStatsToggleHtml()+zgShopGmStatsHtml(items,filtered.length),
+      visual:(item,responsive)=>zgShopVisualMarkup(item,item.icon,'width:100%;height:100%;object-fit:contain',responsive), name:item=>shopItemText(item,item.name),
+      translate:shopUiText, price:shopPriceHtml,
+      add:item=>player ? live.catalogAction(item) : zgCartAdd(item.id),
+      basket:()=>player ? live.catalogAction() : zgRenderCart()
+    });
+    return;
+  }
 
   var head =
     '<div style="text-align:center;margin-bottom:14px">'+
@@ -76455,6 +76483,7 @@ ZG_APP_CHANGELOG[0].notesUk += ' У підручнику Лін’Ін дост�
 ZG_APP_CHANGELOG.unshift({v:'2026-12-06.1',notes:'В живой игре мастер открывает игроку лавку с карты. Игрок отправляет корзину из инвентаря, а мастер меняет цены, убирает позиции и подтверждает оплату с выдачей покупок или отклоняет заявку. В корзине цену можно задать в платине, золоте, серебре и меди. Каждый номинал отмечен своей монетой.',notesUk:'У живій грі майстер відкриває гравцеві крамницю з мапи. Гравець надсилає кошик з інвентарю, а майстер змінює ціни, прибирає позиції й підтверджує оплату з видачею покупок або відхиляє заявку. У кошику можна вказати ціну в платині, золоті, сріблі й міді. Кожен номінал позначено своєю монетою.'});
 ZG_APP_CHANGELOG.unshift({v:'2026-12-06.2',notes:'Обновлены рисунки предметов в магазине и инвентаре. В общем листе игрока кнопка «Лавка» видна и до приглашения мастера.',notesUk:'Оновлено малюнки предметів у магазині й інвентарі. У спільному аркуші гравця кнопку «Крамниця» видно й до запрошення майстра.'});
 ZG_APP_CHANGELOG.unshift({v:'2026-12-07.1',notes:'На телефоне удерживайте рисунок заклинания полсекунды, чтобы увидеть подсказку. В бестиарии появились развороты с портретами существ и фильтрами.',notesUk:'На телефоні утримуйте малюнок заклинання пів секунди, щоб побачити підказку. У бестіарії з’явилися розвороти з портретами істот і фільтрами.'});
+ZG_APP_CHANGELOG.unshift({v:'2026-12-08.1',notes:'Обновлена мобильная витрина товаров. Края рисунков плавно переходят в фон.',notesUk:'Оновлено мобільну вітрину товарів. Краї малюнків плавно переходять у тло.'});
 </script>
 
 
