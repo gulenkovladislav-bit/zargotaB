@@ -11352,6 +11352,8 @@ var ZG_APP_CHANGELOG = [
   { v: '2026-05-09.5', notes: 'Лог боя 180px высоты, 6 событий' },
   { v: '2026-05-09.4', notes: 'Переключатель Гримуар/Все заклинания · «Боевая связка» → лог боя' }
 ];
+ZG_APP_CHANGELOG[0].notes += ' В мобильном каталоге у заклинания теперь три вкладки. В обзоре название лежит поверх иллюстрации, а в описании картину можно раскрыть с отдельной подписью.';
+ZG_APP_CHANGELOG[0].notesUk += ' У мобільному каталозі закляття тепер має три вкладки. В огляді назва розташована поверх ілюстрації, а в описі картину можна розгорнути з окремим підписом.';
 ZG_APP_CHANGELOG[0].notes += ' В листе героя названия состояний с рисованными иконками показываются без дублирующих эмоджи.';
 ZG_APP_CHANGELOG[0].notesUk += ' В аркуші героя назви станів із мальованими іконками відображаються без повторних емоджі.';
 ZG_APP_CHANGELOG[0].notes += ' При успешном вскрытии замка слышен короткий скрип крышки сундука. Звук включается при касании самого замка. После открытия замка или последней поломки игрок возвращается к своему экрану, а мастер видит цветное уведомление о результате.';
@@ -27327,6 +27329,8 @@ document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { p
 })();
 </script>
 <link rel="stylesheet" href="mobile-shell.css?v=2026-11-05.3">
+<link rel="stylesheet" href="spell-mobile-catalog.css?v=13">
+<script src="spell-mobile-catalog.js?v=12"></script>
 <link rel="stylesheet" href="bestiary-mobile-detail.css?v=starter1">
 <link rel="stylesheet" href="bestiary-mobile-skills.css?v=brush1">
 <script defer src="bestiary-mobile-skills.js?v=brush2-20261204"></script>
@@ -27353,6 +27357,9 @@ document.addEventListener('gestureend', function(e) { e.preventDefault(); }, { p
 <link rel="stylesheet" href="character-mobile-skills.css?v=2026-12-04-brush2">
 <link rel="stylesheet" href="character-spell-detail.css?v=2026-11-17.12">
 <script defer src="spell-detail-content.js?v=2026-11-16.19"></script>
+<link rel="stylesheet" href="spell-mobile-detail.css?v=memo1">
+<script defer src="spell-art-quotes.js?v=memo1"></script>
+<script defer src="spell-mobile-detail.js?v=memo1"></script>
 <script defer src="character-mobile-skills.js?v=2026-12-04-warmup"></script>
 </head>
 <body>
@@ -38519,6 +38526,8 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
       <div id="grimoire-stats-detail" hidden=""></div>
     </aside>
     <div class="catalog-main">
+    <header class="sc-only sc-heading"><h1 id="sc-title"></h1><small id="sc-count"></small><nav id="sc-books"></nav></header>
+
 
     <!-- Search -->
     <div class="search-wrap">
@@ -38529,6 +38538,7 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
     <!-- Filters -->
     <div class="filter-block">
 
+      <button type="button" class="sc-only" id="sc-trigger" aria-controls="filter-block-inner" aria-expanded="false"><b id="sc-filter"></b><em id="sc-hint"></em></button>
       <!-- Mobile toggle -->
       <button id="filter-mobile-toggle" onclick="toggleMobileFilters()">
         <span>🔽 Фильтры</span>
@@ -38556,9 +38566,9 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
           <span class="filter-label">Вид</span>
           <div class="filter-pills" id="filter-type-pills">
             <button class="pill active-gold" data-val="all" aria-pressed="true" onclick="setFType(this)">Все</button>
-            <button class="pill" data-val="kodex" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#d1b178"><img class="catalog-filter-art" src="images/ui/combat-generated/codex.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Боевой Кодекс</span></button>
-            <button class="pill" data-val="folio" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#5a9ae0"><img class="catalog-filter-art" src="images/ui/combat-generated/folio.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Фолиант</span></button>
-            <button class="pill" data-val="obrad" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#c94848"><img class="catalog-filter-art" src="images/ui/combat-generated/ritual.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Кровавый Обрядник</span></button>
+            <button class="pill" data-val="kodex" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#d1b178"><img class="catalog-filter-art" src="images/ui/mobile-skills/source-codex-v2.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Боевой Кодекс</span></button>
+            <button class="pill" data-val="folio" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#5a9ae0"><img class="catalog-filter-art" src="images/ui/mobile-skills/source-folio-v2.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Фолиант</span></button>
+            <button class="pill" data-val="obrad" aria-pressed="false" onclick="setFType(this)" style="--cat-c:#c94848"><img class="catalog-filter-art" src="images/ui/mobile-skills/source-ritual-v2.png" alt="" aria-hidden="true"><span class="catalog-pill-label">Кровавый Обрядник</span></button>
           </div>
         </div>
       </div>
@@ -38593,6 +38603,7 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
 
     <!-- Cards -->
     <div id="cards-grid"></div>
+    <nav class="sc-only" id="sc-pages"><button type="button" id="sc-prev">‹</button><output></output><button type="button" id="sc-next">›</button></nav>
     <div id="empty-state">
       <div class="empty-icon">📖</div>
       <div class="empty-title">Каталог пуст</div>
@@ -39133,9 +39144,9 @@ ZG_APP_CHANGELOG[0].notesUk += ' Наближення й віддалення д
 //  DATA
 // ─────────────────────────────────────────────────────────────
 const SPELL_TYPES = [
-  { key:"kodex", icon:"🥋", label:"Боевой Кодекс", asset:"images/ui/combat-generated/codex.png" },
-  { key:"folio", icon:"📖", label:"Фолиант", asset:"images/ui/combat-generated/folio.png" },
-  { key:"obrad", icon:"🩸", label:"Кровавый Обрядник", asset:"images/ui/combat-generated/ritual.png" },
+  { key:"kodex", icon:"🥋", label:"Боевой Кодекс", asset:"images/ui/mobile-skills/source-codex-v2.png" },
+  { key:"folio", icon:"📖", label:"Фолиант", asset:"images/ui/mobile-skills/source-folio-v2.png" },
+  { key:"obrad", icon:"🩸", label:"Кровавый Обрядник", asset:"images/ui/mobile-skills/source-ritual-v2.png" },
 ];
 
 const SCHOOLS_BASE = {
@@ -43868,6 +43879,7 @@ function pageScrollElement(page) {
 }
 
 function showPage(name) {
+  if (name !== 'detail') document.getElementById('sm-painting')?.close();
   if(window.ZargotaGmTable?.isOpen())window.ZargotaGmTable.unmount();
   if(name !== "characters" && window.ZargotaMobileSheet) window.ZargotaMobileSheet.setInventoryActive(false);
   if(name !== "characters" && window.ZargotaMobileLore) window.ZargotaMobileLore.setActive(false);
@@ -47852,6 +47864,8 @@ function renderCatalog() {
   const grid = document.getElementById('cards-grid');
   const empty = document.getElementById('empty-state');
 
+  if (mobileSpellCatalog.render(filtered)) return;
+
   if (entries.length === 0) {
     grid.innerHTML = ''; empty.style.display = 'block';
     document.getElementById('nav-count').textContent = `(0)`;
@@ -47875,9 +47889,9 @@ document.addEventListener('zargota:localechange', function() {
 });
 
 // Artwork is resolved at display time so cached catalogs and existing sheets use the same art.
-function spellArtworkMarkup(item, detail) {
+function spellArtworkMarkup(item, detail, eager = false) {
   var src = window.ZargotaSpellArt && window.ZargotaSpellArt.resolve(item);
-  return src ? '<img class="zg-spell-art-' + (detail ? 'detail' : 'thumb') + '" src="' + escHTML(src) + '" alt="" loading="lazy" decoding="async" draggable="false">' : '';
+  return src ? '<img class="zg-spell-art-' + (detail ? 'detail' : 'thumb') + '" src="' + escHTML(src) + '" alt="" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" draggable="false">' : '';
 }
 
 function cardHTML(e) {
@@ -47934,9 +47948,21 @@ function cardHTML(e) {
 //  DETAIL
 // ─────────────────────────────────────────────────────────────
 function openDetail(id) {
-  detailId = id;
-  const e = entries.find(x => x.id === id);
+  const page = document.getElementById('page-detail');
+  const memo = window.ZargotaMobileSpellDetail;
+  const e = entries.find(x => String(x.id) === String(id));
   if (!e) return;
+  id = e.id;
+  const previousTab = detailId === id && page.classList.contains('active') ? memo?.selectedTab() : null;
+  detailId = id;
+  document.getElementById('sm-painting')?.close();
+  const useMemo = !!(memo?.layout.matches && window.ZargotaSpellDetailContent);
+  page.classList.toggle('sm-open',useMemo);
+  if (useMemo) {
+    memo.render(e,previousTab);
+    showPage('detail');
+    return;
+  }
 
   const cats = CATEGORIES.filter(c => (e.categories||[]).includes(c.key));
   const dmgs = DAMAGE_TYPES.filter(d => (e.damageTypes||[]).includes(d.key));
@@ -58680,7 +58706,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var cardsGrid = document.getElementById('cards-grid');
   if (cardsGrid) cardsGrid.addEventListener('click', function(e) {
     const card = e.target.closest('.spell-card');
-    if (card && card.dataset.id) openDetail(parseInt(card.dataset.id));
+    if (card && card.dataset.id) openDetail(card.dataset.id);
   });
   // Also bind all static nav buttons explicitly (belt-and-suspenders for mobile)
   bind('nav-home',     function(){ showPage('home'); });
